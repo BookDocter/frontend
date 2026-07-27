@@ -1,0 +1,98 @@
+import { useState, useEffect } from 'react'
+import LandingPage from './pages/LandingPage'
+import RegisterPage from './pages/RegisterPage'
+import LoginPage from './pages/LoginPage'
+import DoctorListingPage from './pages/DoctorListingPage'
+import DoctorDetailPage from './pages/DoctorDetailPage'
+import PatientDashboard from './pages/PatientDashboard'
+import DoctorDashboard from './pages/DoctorDashboard'
+import AdminDashboard from './pages/AdminDashboard'
+import ComponentLibrary from './pages/ComponentLibrary'
+
+import { AuthProvider, useAuth } from './context/AuthContext'
+import ToastContainer from './components/ToastContainer'
+
+export type Page =
+  | 'landing'
+  | 'register'
+  | 'login'
+  | 'doctors'
+  | 'doctor-detail'
+  | 'patient-dashboard'
+  | 'doctor-dashboard'
+  | 'admin-dashboard'
+  | 'components'
+
+function AppContent() {
+  const [page, setPage] = useState<Page>('landing')
+  const [selectedDoctorId, setSelectedDoctorId] = useState<string | null>(null) // State to pass to DoctorDetailPage
+  const { user, token, showToast, loading } = useAuth()
+
+  const navigate = (p: Page, extraParams?: { doctorId?: string }) => {
+    // 1. Authentication and Role Checks
+    if (p === 'patient-dashboard' && (!token || user?.role !== 'PATIENT')) {
+      showToast('Please sign in as a Patient to access the dashboard.', 'error')
+      setPage('login')
+      return
+    }
+
+    if (p === 'doctor-dashboard' && (!token || user?.role !== 'DOCTOR')) {
+      showToast('Please sign in as a Doctor to access the management panel.', 'error')
+      setPage('login')
+      return
+    }
+
+    if (p === 'admin-dashboard' && (!token || user?.role !== 'ADMIN')) {
+      showToast('Access denied: Administrator permissions required.', 'error')
+      setPage('login')
+      return
+    }
+
+    // Capture extra parameters (e.g. which doctor's detail page to open)
+    if (extraParams?.doctorId) {
+      setSelectedDoctorId(extraParams.doctorId)
+    }
+
+    setPage(p)
+    window.scrollTo({ top: 0, behavior: 'smooth' })
+  }
+
+
+
+  if (loading) {
+    return (
+      <div style={{ minHeight: '100vh', display: 'flex', justifyContent: 'center', alignItems: 'center', background: '#F8FAFC', fontFamily: "'Inter', sans-serif" }}>
+        <div style={{ textAlign: 'center' }}>
+          <div style={{ fontSize: '1.5rem', fontWeight: 600, color: '#2F6FED', marginBottom: 12 }}>MediBook</div>
+          <div style={{ color: '#64748B', fontSize: 14 }}>Retrieving secure session context...</div>
+        </div>
+      </div>
+    )
+  }
+
+  return (
+    <div style={{ minHeight: '100vh', fontFamily: "'Inter', sans-serif" }}>
+
+
+      {page === 'landing' && <LandingPage navigate={navigate} />}
+      {page === 'register' && <RegisterPage navigate={navigate} />}
+      {page === 'login' && <LoginPage navigate={navigate} />}
+      {page === 'doctors' && <DoctorListingPage navigate={navigate} />}
+      {page === 'doctor-detail' && <DoctorDetailPage navigate={navigate} doctorId={selectedDoctorId} />}
+      {page === 'patient-dashboard' && <PatientDashboard navigate={navigate} />}
+      {page === 'doctor-dashboard' && <DoctorDashboard navigate={navigate} />}
+      {page === 'admin-dashboard' && <AdminDashboard navigate={navigate} />}
+      {page === 'components' && <ComponentLibrary navigate={navigate} />}
+      
+      <ToastContainer />
+    </div>
+  )
+}
+
+export default function App() {
+  return (
+    <AuthProvider>
+      <AppContent />
+    </AuthProvider>
+  )
+}
