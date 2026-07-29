@@ -1,13 +1,6 @@
 pipeline {
     agent any
 
-    tools {
-        // Configures the Node.js version. 
-        // Ensure that a NodeJS installation named 'node' is configured under 
-        // Jenkins -> Manage Jenkins -> Global Tool Configuration.
-        // If not using the NodeJS plugin, you can comment this block out.
-        nodejs 'node'
-    }
 
     environment {
         // Shared Netlify authentication token from Jenkins credentials
