@@ -20,12 +20,26 @@ pipeline {
         stage('Install Dependencies & Build') {
             steps {
                 script {
-                    if (isUnix()) {
-                        sh "npm install"
-                        sh "npm run build"
-                    } else {
-                        bat "npm install"
-                        bat "npm run build"
+                    // Dynamically set VITE_API_BASE_URL depending on the target branch
+                    def apiUrl = 'http://localhost:8080'
+                    if (env.GIT_BRANCH?.endsWith('/dev') || env.GIT_BRANCH == 'dev' || env.BRANCH_NAME == 'dev') {
+                        apiUrl = 'https://backend-x8ms.onrender.com'
+                    } else if (env.GIT_BRANCH?.endsWith('/main') || env.GIT_BRANCH == 'main' || 
+                               env.GIT_BRANCH?.endsWith('/master') || env.GIT_BRANCH == 'master' || 
+                               env.BRANCH_NAME == 'main' || env.BRANCH_NAME == 'master') {
+                        apiUrl = 'https://doctor-backend-prod.onrender.com'
+                    }
+                    
+                    echo "Injecting backend API URL: ${apiUrl}"
+                    
+                    withEnv(["VITE_API_BASE_URL=${apiUrl}"]) {
+                        if (isUnix()) {
+                            sh "npm install"
+                            sh "npm run build"
+                        } else {
+                            bat "npm install"
+                            bat "npm run build"
+                        }
                     }
                 }
             }
