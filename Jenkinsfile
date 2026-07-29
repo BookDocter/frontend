@@ -47,7 +47,10 @@ pipeline {
 
         stage('Deploy to Netlify (Dev)') {
             when {
-                branch 'dev'
+                anyOf {
+                    branch 'dev'
+                    expression { return env.GIT_BRANCH?.endsWith('/dev') || env.GIT_BRANCH == 'dev' }
+                }
             }
             environment {
                 NETLIFY_SITE_ID = credentials('NETLIFY_SITE_ID_DEV')
@@ -69,6 +72,10 @@ pipeline {
                 anyOf {
                     branch 'main'
                     branch 'master'
+                    expression { 
+                        return env.GIT_BRANCH?.endsWith('/main') || env.GIT_BRANCH == 'main' || 
+                               env.GIT_BRANCH?.endsWith('/master') || env.GIT_BRANCH == 'master'
+                    }
                 }
             }
             environment {
