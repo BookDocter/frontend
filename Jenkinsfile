@@ -5,6 +5,8 @@ pipeline {
     environment {
         // Shared Netlify authentication token from Jenkins credentials
         NETLIFY_AUTH_TOKEN = credentials('NETLIFY_AUTH_TOKEN')
+        // Add default Node.js installation paths on Windows to PATH
+        PATH = "C:\\Program Files\\nodejs;C:\\Program Files (x86)\\nodejs;${env.PATH}"
     }
 
     stages {
