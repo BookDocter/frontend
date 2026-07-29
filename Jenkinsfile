@@ -20,26 +20,12 @@ pipeline {
         stage('Install Dependencies & Build') {
             steps {
                 script {
-                    def packageManager = 'npm'
-                    try {
-                        // Check if pnpm is available on the Jenkins agent
-                        if (isUnix()) {
-                            sh 'pnpm --version'
-                        } else {
-                            bat 'pnpm --version'
-                        }
-                        packageManager = 'pnpm'
-                        echo "Found pnpm, using it for package installation and build."
-                    } catch (Exception e) {
-                        echo "pnpm not found, falling back to npm."
-                    }
-
                     if (isUnix()) {
-                        sh "${packageManager} install"
-                        sh "${packageManager} run build"
+                        sh "npm install"
+                        sh "npm run build"
                     } else {
-                        bat "${packageManager} install"
-                        bat "${packageManager} run build"
+                        bat "npm install"
+                        bat "npm run build"
                     }
                 }
             }
