@@ -2,12 +2,12 @@ pipeline {
     agent any
 
     tools {
-        // Must match the name configured in Manage Jenkins → Tools
         nodejs 'NodeJS'
     }
 
     environment {
         NETLIFY_AUTH_TOKEN = credentials('NETLIFY_AUTH_TOKEN')
+        NETLIFY_SITE_ID    = credentials('NETLIFY_SITE_ID_MAIN')
     }
 
     stages {
@@ -22,13 +22,8 @@ pipeline {
             steps {
                 script {
 
-                    def apiUrl = 'http://localhost:8080'
-
-                    if (env.BRANCH_NAME == 'dev') {
-                        apiUrl = 'https://backend-x8ms.onrender.com'
-                    } else if (env.BRANCH_NAME == 'main' || env.BRANCH_NAME == 'master') {
-                        apiUrl = 'https://doctor-backend-prod.onrender.com'
-                    }
+                    // Since this job builds main, use production backend.
+                    def apiUrl = 'https://doctor-backend-prod.onrender.com'
 
                     echo "Using API URL: ${apiUrl}"
 
@@ -46,42 +41,9 @@ pipeline {
             }
         }
 
-        stage('Deploy to Netlify (Dev)') {
-            when {
-                branch 'dev'
-            }
-
-            environment {
-                NETLIFY_SITE_ID = credentials('NETLIFY_SITE_ID_DEV')
-            }
-
+        stage('Deploy to Netlify') {
             steps {
-                echo 'Deploying Dev...'
-
-                script {
-                    if (isUnix()) {
-                        sh 'npx netlify-cli deploy --dir=dist --prod --site=$NETLIFY_SITE_ID --auth=$NETLIFY_AUTH_TOKEN'
-                    } else {
-                        bat 'npx netlify-cli deploy --dir=dist --prod --site=%NETLIFY_SITE_ID% --auth=%NETLIFY_AUTH_TOKEN%'
-                    }
-                }
-            }
-        }
-
-        stage('Deploy to Netlify (Production)') {
-            when {
-                anyOf {
-                    branch 'main'
-                    branch 'master'
-                }
-            }
-
-            environment {
-                NETLIFY_SITE_ID = credentials('NETLIFY_SITE_ID_MAIN')
-            }
-
-            steps {
-                echo 'Deploying Production...'
+                echo 'Deploying to Netlify...'
 
                 script {
                     if (isUnix()) {
