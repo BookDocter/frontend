@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react'
+import { useState, type ReactNode, Component } from 'react'
 import LandingPage from './pages/LandingPage'
 import RegisterPage from './pages/RegisterPage'
 import LoginPage from './pages/LoginPage'
@@ -11,6 +11,32 @@ import ComponentLibrary from './pages/ComponentLibrary'
 
 import { AuthProvider, useAuth } from './context/AuthContext'
 import ToastContainer from './components/ToastContainer'
+
+class AppErrorBoundary extends Component<
+  { children: ReactNode },
+  { hasError: boolean }
+> {
+  state = { hasError: false }
+
+  static getDerivedStateFromError() {
+    return { hasError: true }
+  }
+
+  render() {
+    if (this.state.hasError) {
+      return (
+        <div style={{ minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: "'Inter', sans-serif" }}>
+          <div style={{ textAlign: 'center', padding: 24 }}>
+            <h2 style={{ margin: 0, color: '#1F2937' }}>Something went wrong.</h2>
+            <p style={{ marginTop: 12, color: '#64748B' }}>Please refresh the app and try again.</p>
+          </div>
+        </div>
+      )
+    }
+
+    return this.props.children
+  }
+}
 
 export type Page =
   | 'landing'
@@ -91,8 +117,10 @@ function AppContent() {
 
 export default function App() {
   return (
-    <AuthProvider>
-      <AppContent />
-    </AuthProvider>
+    <AppErrorBoundary>
+      <AuthProvider>
+        <AppContent />
+      </AuthProvider>
+    </AppErrorBoundary>
   )
 }
