@@ -53,6 +53,30 @@ interface AuthContextType {
   setUser: React.Dispatch<React.SetStateAction<User | null>>;
 }
 
+const fallbackAuthContext: AuthContextType = {
+  user: null,
+  token: typeof window !== 'undefined' ? localStorage.getItem('token') : null,
+  loading: false,
+  login: async () => {
+    console.warn('AuthProvider is missing. Wrap the app in <AuthProvider>.');
+    return null;
+  },
+  register: async () => {
+    console.warn('AuthProvider is missing. Wrap the app in <AuthProvider>.');
+    return null;
+  },
+  logout: () => {
+    console.warn('AuthProvider is missing. Wrap the app in <AuthProvider>.');
+  },
+  showToast: () => {},
+  toasts: [],
+  updateUserProfile: async () => {
+    console.warn('AuthProvider is missing. Wrap the app in <AuthProvider>.');
+    return null;
+  },
+  setUser: () => undefined,
+};
+
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
 export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
@@ -147,9 +171,12 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
 
 export const useAuth = () => {
   const context = useContext(AuthContext);
+
   if (!context) {
-    throw new Error('useAuth must be used within an AuthProvider');
+    console.warn('useAuth called outside AuthProvider. Returning fallback auth state.');
+    return fallbackAuthContext;
   }
+
   return context;
 };
 
