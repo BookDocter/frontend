@@ -1,10 +1,5 @@
 {
-  "description": "Streamlines doctor appointment booking with patient and doctor dashboards, real-time slot management, and admin controls for efficient healthcare scheduling.",
-  "robots": {
-    "index": false
-  },
-  "accessibility": {
-    "addBypassLinks": false,
-    "ignoreReducedMotion": false
-  }
+  "siteName": "figma-make-app",
+  "version": 1,
+  "defaultRoute": "/"
 }
