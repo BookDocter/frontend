@@ -383,7 +383,7 @@ export default function LandingPage({ navigate }: Props) {
               </span>
             </div>
 
-            {/* <h1
+            <h1
               style={{
                 fontFamily: "'Poppins', sans-serif",
                 fontSize: 'clamp(36px, 5vw, 60px)',
@@ -396,7 +396,7 @@ export default function LandingPage({ navigate }: Props) {
             >
               Your Health,{' '}
               <span style={{ color: '#2F6FED' }}>Our Priority</span>
-            </h1> */}
+            </h1>
 
             <p
               style={{
