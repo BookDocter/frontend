@@ -322,7 +322,7 @@ export default function RegisterPage({ navigate }: Props) {
             <svg width="16" height="16" fill="none" viewBox="0 0 24 24" style={{ flexShrink: 0, marginTop: 1 }}>
               <path d="M12 8v4m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z" stroke="#F59E0B" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
             </svg>
-            <p style={{ fontSize: 12, color: '#92400E', margin: 0, lineHeight: 1.5 }}>
+            <p style={{ fontSize: 12, color: '#92400E', margin: 0, lineHeight: 1.5, wordBreak: 'break-word' }}>
               Doctor accounts require admin verification before going live. A default admin will review and approve the request.
             </p>
           </div>
