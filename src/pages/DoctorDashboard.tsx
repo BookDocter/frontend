@@ -262,11 +262,11 @@ export default function DoctorDashboard({ navigate }: Props) {
               </div>
 
               {/* Filters */}
-              <div style={{ display: 'flex', gap: 8 }}>
+              <div className="mb-filter-group">
                 <select
                   value={statusFilter}
                   onChange={(e) => setStatusFilter(e.target.value)}
-                  style={{ padding: '8px 12px', borderRadius: 8, border: '1.5px solid #E2E8F0', fontSize: 13, color: '#475569', background: '#fff', outline: 'none', cursor: 'pointer', fontFamily: "'Inter', sans-serif" }}
+                  style={{ flex: '1 1 140px', padding: '8px 12px', borderRadius: 8, border: '1.5px solid #E2E8F0', fontSize: 13, color: '#475569', background: '#fff', outline: 'none', cursor: 'pointer', fontFamily: "'Inter', sans-serif" }}
                 >
                   <option value="">All Statuses</option>
                   <option value="PENDING">Pending</option>
@@ -279,7 +279,7 @@ export default function DoctorDashboard({ navigate }: Props) {
                   type="date"
                   value={dateFilter}
                   onChange={(e) => setDateFilter(e.target.value)}
-                  style={{ padding: '7px 12px', borderRadius: 8, border: '1.5px solid #E2E8F0', fontSize: 13, color: '#475569', background: '#fff', outline: 'none', fontFamily: "'Inter', sans-serif" }}
+                  style={{ flex: '1 1 140px', padding: '7px 12px', borderRadius: 8, border: '1.5px solid #E2E8F0', fontSize: 13, color: '#475569', background: '#fff', outline: 'none', fontFamily: "'Inter', sans-serif" }}
                 />
               </div>
             </div>
