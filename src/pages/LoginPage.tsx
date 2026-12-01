@@ -54,7 +54,7 @@ export default function LoginPage({ navigate }: Props) {
     <div className="mb-auth-page">
       {/* Logo */}
       <div
-        style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 32, cursor: 'pointer' }}
+        style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 24, cursor: 'pointer' }}
         onClick={() => navigate('landing')}
       >
         <div style={{ width: 36, height: 36, background: '#2F6FED', borderRadius: 10, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
@@ -138,16 +138,17 @@ export default function LoginPage({ navigate }: Props) {
               <button
                 type="button"
                 onClick={() => setShowPassword(!showPassword)}
+                aria-label={showPassword ? 'Hide password' : 'Show password'}
                 style={{
                   position: 'absolute',
-                  right: 12,
+                  right: 6,
                   top: '50%',
                   transform: 'translateY(-50%)',
                   background: 'none',
                   border: 'none',
                   cursor: 'pointer',
                   color: '#94A3B8',
-                  padding: 0,
+                  padding: 8,
                   display: 'flex',
                   alignItems: 'center',
                 }}
