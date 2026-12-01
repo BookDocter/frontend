@@ -379,14 +379,7 @@ export default function LandingPage({ navigate }: Props) {
       </nav>
 
       {/* Hero Section */}
-      <section
-        style={{
-          background: 'linear-gradient(135deg, #EBF1FD 0%, #F0F9FF 50%, #F8FAFC 100%)',
-          padding: '80px 24px 96px',
-          overflow: 'hidden',
-          position: 'relative',
-        }}
-      >
+      <section className="mb-hero">
         {/* Decorative circles */}
         <div
           style={{
@@ -413,16 +406,7 @@ export default function LandingPage({ navigate }: Props) {
           }}
         />
 
-        <div
-          style={{
-            maxWidth: 1280,
-            margin: '0 auto',
-            display: 'grid',
-            gridTemplateColumns: '1fr 1fr',
-            gap: 64,
-            alignItems: 'center',
-          }}
-        >
+        <div className="mb-hero-grid">
           {/* Left: Copy */}
           <div>
             <div
