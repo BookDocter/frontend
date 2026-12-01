@@ -229,7 +229,7 @@ export default function DoctorDetailPage({ navigate, doctorId }: Props) {
             <p style={{ fontSize: 13, color: '#F59E0B', fontStyle: 'italic', marginBottom: 20 }}>No consultation slots published by doctor.</p>
           ) : (
             <>
-              <div style={{ display: 'flex', gap: 8, overflowX: 'auto', paddingBottom: 8, marginBottom: 20 }}>
+              <div style={{ display: 'flex', gap: 8, overflowX: 'auto', WebkitOverflowScrolling: 'touch', paddingBottom: 8, marginBottom: 20 }}>
                 {availableDates.map((d) => (
                   <button
                     key={d}
@@ -255,7 +255,7 @@ export default function DoctorDetailPage({ navigate, doctorId }: Props) {
 
               {/* Time Slots grid for selected date */}
               <label style={{ display: 'block', fontSize: 13, fontWeight: 600, color: '#475569', marginBottom: 10 }}>Select Time Slot</label>
-              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10, marginBottom: 24 }}>
+              <div className="mb-slot-grid">
                 {activeSlots.map((s) => {
                   const isSlotBooked = s.isBooked || s.booked
                   return (
