@@ -3,6 +3,7 @@ import type { Page } from '../App'
 import API from '../services/api'
 import { useAuth } from '../context/AuthContext'
 import DashboardLayout from '../components/DashboardLayout'
+import StatusBadge from '../components/StatusBadge'
 
 interface Props {
   navigate: (p: Page, params?: { doctorId?: string }) => void
@@ -25,37 +26,6 @@ interface AppointmentDto {
   notes: string
   createdAt: string
   updatedAt: string
-}
-
-const statusConfig: Record<Status, { label: string; bg: string; color: string; dot: string }> = {
-  PENDING: { label: 'Pending Approval', bg: '#FEF3C7', color: '#92400E', dot: '#F59E0B' },
-  CONFIRMED: { label: 'Confirmed', bg: '#DBEAFE', color: '#1E40AF', dot: '#2F6FED' },
-  COMPLETED: { label: 'Completed', bg: '#D1FAE5', color: '#065F46', dot: '#10B981' },
-  CANCELLED: { label: 'Cancelled', bg: '#FEE2E2', color: '#991B1B', dot: '#EF4444' },
-  REJECTED: { label: 'Rejected', bg: '#FEE2E2', color: '#991B1B', dot: '#EF4444' },
-}
-
-function StatusBadge({ status }: { status: Status }) {
-  const cfg = statusConfig[status] || statusConfig.PENDING
-  return (
-    <span
-      style={{
-        display: 'inline-flex',
-        alignItems: 'center',
-        gap: 6,
-        padding: '4px 12px',
-        borderRadius: 20,
-        background: cfg.bg,
-        color: cfg.color,
-        fontSize: 12,
-        fontWeight: 600,
-        whiteSpace: 'nowrap',
-      }}
-    >
-      <span style={{ width: 6, height: 6, borderRadius: '50%', background: cfg.dot, flexShrink: 0 }} />
-      {cfg.label}
-    </span>
-  )
 }
 
 export default function PatientDashboard({ navigate }: Props) {
