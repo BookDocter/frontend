@@ -8,6 +8,7 @@ const figmaSiteConfigPath = path.resolve(__dirname, '.figma/make/site.json')
 const figmaSiteConfig = fs.existsSync(figmaSiteConfigPath)
   ? JSON.parse(fs.readFileSync(figmaSiteConfigPath, 'utf-8'))
   : { siteName: 'figma-make-app', version: 1, defaultRoute: '/' }
+void figmaSiteConfig
 
 // Vite config — https://vitejs.dev/config/
 export default defineConfig(({ mode }) => {
