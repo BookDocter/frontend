@@ -901,7 +901,7 @@ export default function LandingPage({ navigate }: Props) {
               Join 50,000+ patients who trust MediBook for their healthcare needs.
             </p>
           </div>
-          <div style={{ display: 'flex', gap: 12 }}>
+          <div className="mb-cta-actions">
             <button
               onClick={() => navigate('register')}
               style={{
