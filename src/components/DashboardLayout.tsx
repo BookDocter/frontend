@@ -16,6 +16,7 @@ interface DashboardLayoutProps {
   onSelectNav: (id: string) => void
   onLogout: () => void
   sidebarFooter?: ReactNode
+  mobileHeaderAction?: ReactNode
   children: ReactNode
 }
 
@@ -27,6 +28,7 @@ export default function DashboardLayout({
   onSelectNav,
   onLogout,
   sidebarFooter,
+  mobileHeaderAction,
   children,
 }: DashboardLayoutProps) {
   const [drawerOpen, setDrawerOpen] = useState(false)
@@ -77,6 +79,7 @@ export default function DashboardLayout({
             <span style={{ fontFamily: "'Poppins', sans-serif", fontWeight: 700, fontSize: 16, color: '#0F172A' }}>MediBook</span>
           </div>
         </div>
+        {mobileHeaderAction}
       </header>
 
       {drawerOpen && (
