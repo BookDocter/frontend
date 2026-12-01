@@ -286,7 +286,7 @@ export default function DoctorListingPage({ navigate }: Props) {
                       }}
                     />
                   </div>
-                  <div style={{ flex: 1, paddingLeft: 16 }}>
+                  <div style={{ flex: 1, minWidth: 0, paddingLeft: 14 }}>
                     <h3 style={{ fontFamily: "'Poppins', sans-serif", fontSize: 15, fontWeight: 700, color: '#0F172A', margin: '0 0 3px' }}>{doc.name}</h3>
                     <p style={{ fontSize: 13, color: '#2F6FED', fontWeight: 500, margin: '0 0 6px' }}>{doc.specialization}</p>
                     <div style={{ display: 'flex', gap: 4, flexWrap: 'wrap' }}>
@@ -305,7 +305,7 @@ export default function DoctorListingPage({ navigate }: Props) {
                     <svg width="13" height="13" fill="none" viewBox="0 0 24 24">
                       <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z" fill="#94A3B8" />
                     </svg>
-                    <span style={{ fontSize: 12, color: '#64748B' }}>{doc.clinicAddress || 'Clinic Address'}</span>
+                    <span style={{ fontSize: 12, color: '#64748B', wordBreak: 'break-word' }}>{doc.clinicAddress || 'Clinic Address'}</span>
                   </div>
                   <StarRating rating={doc.rating} />
                 </div>
