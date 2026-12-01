@@ -167,10 +167,10 @@ export default function DoctorListingPage({ navigate }: Props) {
         </div>
       </div>
 
-      <div style={{ maxWidth: 1280, margin: '0 auto', padding: '32px 24px 120px' }}>
+      <div className="mb-page-main">
         {/* Heading */}
         <div style={{ marginBottom: 24 }}>
-          <h1 style={{ fontFamily: "'Poppins', sans-serif", fontSize: 28, fontWeight: 700, color: '#0F172A', margin: '0 0 4px', letterSpacing: '-0.3px' }}>Find a Doctor</h1>
+          <h1 style={{ fontFamily: "'Poppins', sans-serif", fontSize: 'clamp(22px, 4vw, 28px)', fontWeight: 700, color: '#0F172A', margin: '0 0 4px', letterSpacing: '-0.3px' }}>Find a Doctor</h1>
           <p style={{ fontSize: 14, color: '#64748B', margin: 0 }}>{doctors.length} verified practitioners available</p>
         </div>
 
