@@ -313,7 +313,54 @@ export default function DoctorDashboard({ navigate }: Props) {
                   <p style={{ margin: 0 }}>No consultations scheduled matching the filters.</p>
                 </div>
               ) : (
-                <div style={{ overflowX: 'auto' }}>
+                <>
+                <div className="mb-cards-mobile">
+                  {appointments.map((apt) => (
+                    <div
+                      key={apt.id}
+                      style={{ border: '1px solid #E2E8F0', borderRadius: 12, padding: 14, background: '#fff', display: 'flex', flexDirection: 'column', gap: 10 }}
+                    >
+                      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 10, flexWrap: 'wrap' }}>
+                        <div style={{ display: 'flex', alignItems: 'center', gap: 10, minWidth: 0 }}>
+                          <div style={{ width: 36, height: 36, borderRadius: '50%', background: '#EBF1FD', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 13, fontWeight: 700, color: '#2F6FED', flexShrink: 0 }}>
+                            {apt.patientName.split(' ').map((n) => n[0]).join('')}
+                          </div>
+                          <div style={{ minWidth: 0 }}>
+                            <div style={{ fontSize: 14, fontWeight: 600, color: '#0F172A' }}>{apt.patientName}</div>
+                            <div style={{ fontSize: 12, color: '#64748B' }}>{apt.patientPhone || 'N/A'}</div>
+                          </div>
+                        </div>
+                        <StatusBadge status={apt.status} compact />
+                      </div>
+                      <div style={{ fontSize: 13, color: '#475569', display: 'flex', gap: 12, flexWrap: 'wrap' }}>
+                        <span>📅 {apt.date}</span>
+                        <span>🕒 {apt.timeSlot}</span>
+                      </div>
+                      <div style={{ fontSize: 13, color: '#64748B', wordBreak: 'break-word' }}>
+                        <strong style={{ color: '#0F172A' }}>Reason:</strong> {apt.reason}
+                      </div>
+                      <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', paddingTop: 6, borderTop: '1px solid #F1F5F9' }}>
+                        {apt.status === 'PENDING' && (
+                          <>
+                            <button onClick={() => handleUpdateStatus(apt.id, 'CONFIRMED')} style={{ flex: 1, padding: '8px 12px', borderRadius: 6, border: 'none', background: '#D1FAE5', color: '#065F46', fontSize: 12, fontWeight: 600, cursor: 'pointer', fontFamily: "'Inter', sans-serif" }}>Confirm</button>
+                            <button onClick={() => handleUpdateStatus(apt.id, 'REJECTED')} style={{ flex: 1, padding: '8px 12px', borderRadius: 6, border: 'none', background: '#FEE2E2', color: '#991B1B', fontSize: 12, fontWeight: 600, cursor: 'pointer', fontFamily: "'Inter', sans-serif" }}>Reject</button>
+                          </>
+                        )}
+                        {apt.status === 'CONFIRMED' && (
+                          <>
+                            <button onClick={() => openCompleteModal(apt.id)} style={{ flex: 1, padding: '8px 12px', borderRadius: 6, border: 'none', background: '#DBEAFE', color: '#1E40AF', fontSize: 12, fontWeight: 600, cursor: 'pointer', fontFamily: "'Inter', sans-serif" }}>Complete</button>
+                            <button onClick={() => handleUpdateStatus(apt.id, 'CANCELLED')} style={{ flex: 1, padding: '8px 12px', borderRadius: 6, border: 'none', background: '#FEE2E2', color: '#991B1B', fontSize: 12, fontWeight: 600, cursor: 'pointer', fontFamily: "'Inter', sans-serif" }}>Cancel</button>
+                          </>
+                        )}
+                        {(apt.status === 'CANCELLED' || apt.status === 'REJECTED' || apt.status === 'COMPLETED') && (
+                          <button onClick={() => handleDeleteAppointment(apt.id)} style={{ padding: '7px 12px', borderRadius: 6, border: '1.5px solid #FEE2E2', background: '#FFF5F5', color: '#EF4444', fontSize: 12, fontWeight: 600, cursor: 'pointer', fontFamily: "'Inter', sans-serif" }}>Delete Log</button>
+                        )}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+
+                <div className="mb-table-desktop" style={{ overflowX: 'auto' }}>
                   <table style={{ width: '100%', borderCollapse: 'collapse' }}>
                     <thead>
                       <tr style={{ background: '#F8FAFC' }}>
@@ -375,6 +422,7 @@ export default function DoctorDashboard({ navigate }: Props) {
                     </tbody>
                   </table>
                 </div>
+                </>
               )}
             </div>
           </div>
