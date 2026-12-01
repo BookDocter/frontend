@@ -434,7 +434,7 @@ export default function DoctorDashboard({ navigate }: Props) {
             <h1 style={{ fontFamily: "'Poppins', sans-serif", fontSize: 26, fontWeight: 700, color: '#0F172A', margin: '0 0 8px', letterSpacing: '-0.3px' }}>Manage Availability</h1>
             <p style={{ fontSize: 14, color: '#64748B', margin: '0 0 28px' }}>Publish available dates and times for patients to schedule consultations</p>
 
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr 360px', gap: 24 }}>
+            <div className="mb-slots-grid">
               {/* Current Published Slots */}
               <div style={{ background: '#fff', borderRadius: 14, border: '1px solid #E2E8F0', padding: '24px', boxShadow: '0 1px 3px rgba(0,0,0,0.04)' }}>
                 <h3 style={{ fontFamily: "'Poppins', sans-serif", fontSize: 16, fontWeight: 600, color: '#0F172A', margin: '0 0 6px' }}>Published Time Slots</h3>
@@ -451,6 +451,8 @@ export default function DoctorDashboard({ navigate }: Props) {
                           gap: 8,
                           padding: '8px 14px',
                           borderRadius: 24,
+                          maxWidth: '100%',
+                          flexWrap: 'wrap',
                           background: isBooked ? '#F1F5F9' : '#EBF1FD',
                           border: isBooked ? '1.5px solid #CBD5E1' : '1.5px solid #BFDBFE',
                           fontSize: 13,
