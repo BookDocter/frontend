@@ -24,8 +24,8 @@ export default function ToastContainer() {
             gap: 10,
           }}
         >
-          <span>{t.type === 'success' ? '✓' : '⚠️'}</span>
-          <span>{t.message}</span>
+          <span style={{ flexShrink: 0 }}>{t.type === 'success' ? '✓' : '⚠️'}</span>
+          <span style={{ wordBreak: 'break-word', lineHeight: 1.4 }}>{t.message}</span>
         </div>
       ))}
     </div>
