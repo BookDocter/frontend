@@ -342,7 +342,7 @@ export default function DoctorDetailPage({ navigate, doctorId }: Props) {
                 />
               </div>
 
-              <div style={{ display: 'flex', gap: 12, justifyContent: 'flex-end' }}>
+              <div className="mb-modal-actions">
                 <button
                   type="button"
                   onClick={() => setShowModal(false)}
