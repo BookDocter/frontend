@@ -951,3 +951,73 @@ img {
     width: 100%;
   }
 }
+
+.mb-table-scroll {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.mb-table-desktop {
+  display: block;
+}
+
+.mb-cards-mobile {
+  display: none;
+}
+
+.mb-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.6);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  padding: 24px;
+}
+
+.mb-modal-card {
+  background: #fff;
+  border-radius: 16px;
+  width: 100%;
+  padding: 32px;
+  border: 1px solid #E2E8F0;
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+  max-height: 90dvh;
+  overflow-y: auto;
+  animation: fadeIn 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.mb-modal-actions {
+  display: flex;
+  gap: 12px;
+  justify-content: flex-end;
+}
+
+@media (max-width: 768px) {
+  .mb-table-desktop {
+    display: none;
+  }
+  .mb-cards-mobile {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 14px;
+  }
+}
+
+@media (max-width: 480px) {
+  .mb-modal-overlay {
+    padding: 14px;
+  }
+  .mb-modal-card {
+    padding: 20px;
+  }
+  .mb-modal-actions {
+    flex-direction: column-reverse;
+  }
+  .mb-modal-actions > button {
+    width: 100%;
+  }
+}
