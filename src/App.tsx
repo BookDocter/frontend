@@ -97,7 +97,7 @@ function AppContent() {
   }
 
   return (
-    <div style={{ minHeight: '100vh', fontFamily: "'Inter', sans-serif" }}>
+    <div style={{ minHeight: '100vh', fontFamily: "'Inter', sans-serif", overflowX: 'hidden', width: '100%' }}>
 
 
       {page === 'landing' && <LandingPage navigate={navigate} />}
