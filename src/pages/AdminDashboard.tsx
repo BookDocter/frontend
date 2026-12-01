@@ -200,25 +200,12 @@ export default function AdminDashboard({ navigate }: Props) {
             ) : (
               <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
                 {pendingRequests.map((req) => (
-                  <div
-                    key={req.id}
-                    style={{
-                      background: '#fff',
-                      borderRadius: 14,
-                      border: '1px solid #E2E8F0',
-                      padding: '20px 24px',
-                      display: 'flex',
-                      alignItems: 'center',
-                      gap: 16,
-                      boxShadow: '0 1px 3px rgba(0,0,0,0.04)',
-                      flexWrap: 'wrap',
-                    }}
-                  >
+                  <div key={req.id} className="mb-appt-card">
                     <div style={{ width: 64, height: 64, borderRadius: 14, background: '#EBF1FD', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '2rem', flexShrink: 0 }}>
                       👨‍⚕️
                     </div>
 
-                    <div style={{ flex: 1, minWidth: 180 }}>
+                    <div style={{ flex: '1 1 200px', minWidth: 0 }}>
                       <h3 style={{ fontFamily: "'Poppins', sans-serif", fontSize: 16, fontWeight: 700, color: '#0F172A', margin: '0 0 3px' }}>{req.name}</h3>
                       <p style={{ fontSize: 13, color: '#2F6FED', fontWeight: 500, margin: '0 0 8px' }}>{req.specialization} · {req.experience} Years exp</p>
                       <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap' }}>
@@ -231,7 +218,7 @@ export default function AdminDashboard({ navigate }: Props) {
                       </div>
                     </div>
 
-                    <div style={{ display: 'flex', gap: 10, alignItems: 'center' }}>
+                    <div style={{ display: 'flex', gap: 10, alignItems: 'center', flexWrap: 'wrap' }}>
                       <button
                         onClick={() => handleApprove(req.userId)}
                         style={{ padding: '9px 20px', borderRadius: 8, border: 'none', background: '#D1FAE5', color: '#065F46', fontSize: 13, fontWeight: 700, cursor: 'pointer', fontFamily: "'Inter', sans-serif", display: 'flex', alignItems: 'center', gap: 6 }}
