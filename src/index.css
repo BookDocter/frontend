@@ -479,3 +479,46 @@ img {
     margin-bottom: 32px;
   }
 }
+
+.mb-auth-page {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #EBF1FD 0%, #F0F9FF 50%, #F8FAFC 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 24px 80px;
+}
+
+.mb-auth-card {
+  background: #fff;
+  border-radius: 20px;
+  padding: 40px 44px;
+  width: 100%;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06), 0 16px 40px rgba(0, 0, 0, 0.06);
+  border: 1px solid #E2E8F0;
+}
+
+.mb-auth-name-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+@media (max-width: 640px) {
+  .mb-auth-page {
+    padding: 28px 16px 48px;
+    justify-content: flex-start;
+  }
+  .mb-auth-card {
+    padding: 28px 20px;
+    border-radius: 16px;
+  }
+}
+
+@media (max-width: 480px) {
+  .mb-auth-name-grid {
+    grid-template-columns: 1fr;
+  }
+}
