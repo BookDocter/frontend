@@ -15,6 +15,7 @@ interface DashboardLayoutProps {
   activeNav: string
   onSelectNav: (id: string) => void
   onLogout: () => void
+  sidebarFooter?: ReactNode
   children: ReactNode
 }
 
@@ -25,6 +26,7 @@ export default function DashboardLayout({
   activeNav,
   onSelectNav,
   onLogout,
+  sidebarFooter,
   children,
 }: DashboardLayoutProps) {
   const [drawerOpen, setDrawerOpen] = useState(false)
@@ -135,11 +137,19 @@ export default function DashboardLayout({
             >
               <span style={{ color: activeNav === item.id ? '#2F6FED' : '#94A3B8', display: 'flex', alignItems: 'center' }}>{item.icon}</span>
               <span>{item.label}</span>
+              {item.badge !== undefined && item.badge > 0 && (
+                <span style={{ marginLeft: 'auto', background: item.badgeColor || '#F59E0B', color: '#fff', fontSize: 11, fontWeight: 700, padding: '1px 7px', borderRadius: 20 }}>
+                  {item.badge}
+                </span>
+              )}
             </button>
           ))}
 
           <button
-            onClick={onLogout}
+            onClick={() => {
+              setDrawerOpen(false)
+              onLogout()
+            }}
             style={{
               width: '100%',
               display: 'flex',
@@ -164,6 +174,11 @@ export default function DashboardLayout({
             Logout
           </button>
         </nav>
+        {sidebarFooter && (
+          <div style={{ padding: '16px 12px', borderTop: '1px solid #E2E8F0' }}>
+            {sidebarFooter}
+          </div>
+        )}
       </aside>
 
       <main className="mb-dashboard-main">
