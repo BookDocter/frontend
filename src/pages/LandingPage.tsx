@@ -521,7 +521,7 @@ export default function LandingPage({ navigate }: Props) {
               <img
                 src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=700&h=500&fit=crop&auto=format"
                 alt="Doctor with patient in a bright, modern clinic"
-                style={{ width: '100%', height: 440, objectFit: 'cover', display: 'block', background: '#EBF1FD' }}
+                className="mb-hero-img"
               />
               <div
                 style={{
@@ -533,21 +533,7 @@ export default function LandingPage({ navigate }: Props) {
             </div>
 
             {/* Floating card: next appointment */}
-            <div
-              style={{
-                position: 'absolute',
-                bottom: -20,
-                left: -28,
-                background: '#fff',
-                borderRadius: 16,
-                padding: '16px 20px',
-                boxShadow: '0 8px 32px rgba(0,0,0,0.12)',
-                display: 'flex',
-                alignItems: 'center',
-                gap: 12,
-                minWidth: 220,
-              }}
-            >
+            <div className="mb-hero-float-appt">
               <div
                 style={{
                   width: 44,
@@ -573,18 +559,7 @@ export default function LandingPage({ navigate }: Props) {
             </div>
 
             {/* Floating card: rating */}
-            <div
-              style={{
-                position: 'absolute',
-                top: 20,
-                right: -20,
-                background: '#fff',
-                borderRadius: 12,
-                padding: '12px 16px',
-                boxShadow: '0 8px 32px rgba(0,0,0,0.12)',
-                textAlign: 'center',
-              }}
-            >
+            <div className="mb-hero-float-rating">
               <div style={{ fontSize: 22, fontWeight: 800, color: '#0F172A', fontFamily: "'Poppins', sans-serif" }}>4.9</div>
               <div style={{ display: 'flex', gap: 2, justifyContent: 'center', margin: '4px 0' }}>
                 {[1, 2, 3, 4, 5].map((i) => (
