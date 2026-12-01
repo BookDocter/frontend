@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react'
 import type { Page } from '../App'
 import API from '../services/api'
 import { useAuth, Slot } from '../context/AuthContext'
+import DashboardLayout from '../components/DashboardLayout'
 
 interface Props {
   navigate: (p: Page) => void
@@ -246,94 +247,28 @@ export default function DoctorDashboard({ navigate }: Props) {
   const slotsList: Slot[] = user?.profile?.availableSlots || []
 
   return (
-    <div style={{ minHeight: '100vh', background: '#F8FAFC', display: 'flex' }}>
-      {/* Sidebar */}
-      <aside style={{ width: 260, background: '#fff', borderRight: '1px solid #E2E8F0', display: 'flex', flexDirection: 'column', flexShrink: 0, position: 'sticky', top: 0, height: '100vh', overflowY: 'auto' }}>
-        <div style={{ padding: '20px 24px', borderBottom: '1px solid #E2E8F0', display: 'flex', alignItems: 'center', gap: 10, cursor: 'pointer' }} onClick={() => navigate('landing')}>
-          <div style={{ width: 32, height: 32, background: '#2F6FED', borderRadius: 8, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-            <svg width="18" height="18" fill="none" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16" stroke="#fff" strokeWidth="2.5" strokeLinecap="round" /></svg>
-          </div>
-          <span style={{ fontFamily: "'Poppins', sans-serif", fontWeight: 700, fontSize: 18, color: '#0F172A' }}>MediBook</span>
-        </div>
-
-        <div style={{ padding: '20px 24px', borderBottom: '1px solid #E2E8F0' }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-            {user?.profile?.photoUrl ? (
-              <img src={user.profile.photoUrl} alt={user.name} style={{ width: 44, height: 44, borderRadius: '50%', objectFit: 'cover', background: '#EBF1FD' }} />
-            ) : (
-              <div style={{ width: 44, height: 44, borderRadius: '50%', background: '#EBF1FD', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '1.25rem' }}>👨‍⚕️</div>
-            )}
-            <div>
-              <div style={{ fontSize: 14, fontWeight: 600, color: '#0F172A', maxWidth: 140, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{user?.name || 'Doctor'}</div>
-              <div style={{ fontSize: 12, color: user?.profile?.isApproved ? '#10B981' : '#F59E0B', fontWeight: 500 }}>
-                {user?.profile?.isApproved ? '● Active Partner' : '● Awaiting Approval'}
-              </div>
+    <DashboardLayout
+      onLogoClick={() => navigate('landing')}
+      navItems={navItems}
+      activeNav={activeNav}
+      onSelectNav={(id) => setActiveNav(id as 'appointments' | 'slots' | 'profile')}
+      onLogout={handleLogout}
+      userSlot={
+        <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+          {user?.profile?.photoUrl ? (
+            <img src={user.profile.photoUrl} alt={user.name} style={{ width: 44, height: 44, borderRadius: '50%', objectFit: 'cover', background: '#EBF1FD', flexShrink: 0 }} />
+          ) : (
+            <div style={{ width: 44, height: 44, borderRadius: '50%', background: '#EBF1FD', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '1.25rem', flexShrink: 0 }}>👨‍⚕️</div>
+          )}
+          <div style={{ minWidth: 0 }}>
+            <div style={{ fontSize: 14, fontWeight: 600, color: '#0F172A', maxWidth: 140, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{user?.name || 'Doctor'}</div>
+            <div style={{ fontSize: 12, color: user?.profile?.isApproved ? '#10B981' : '#F59E0B', fontWeight: 500 }}>
+              {user?.profile?.isApproved ? '● Active Partner' : '● Awaiting Approval'}
             </div>
           </div>
         </div>
-
-        <nav style={{ flex: 1, padding: '12px 12px' }}>
-          {navItems.map((item) => (
-            <button
-              key={item.id}
-              onClick={() => setActiveNav(item.id as any)}
-              style={{
-                width: '100%',
-                display: 'flex',
-                alignItems: 'center',
-                gap: 12,
-                padding: '10px 14px',
-                borderRadius: 8,
-                border: 'none',
-                background: activeNav === item.id ? '#EBF1FD' : 'transparent',
-                color: activeNav === item.id ? '#2F6FED' : '#475569',
-                fontSize: 14,
-                fontWeight: activeNav === item.id ? 600 : 400,
-                cursor: 'pointer',
-                fontFamily: "'Inter', sans-serif",
-                textAlign: 'left',
-                marginBottom: 2,
-                transition: 'all 0.15s',
-              }}
-            >
-              <span style={{ color: activeNav === item.id ? '#2F6FED' : '#94A3B8' }}>{item.icon}</span>
-              {item.label}
-              {item.badge > 0 && (
-                <span style={{ marginLeft: 'auto', background: '#F59E0B', color: '#fff', fontSize: 11, fontWeight: 700, padding: '1px 7px', borderRadius: 20 }}>{item.badge}</span>
-              )}
-            </button>
-          ))}
-
-          <button
-            onClick={handleLogout}
-            style={{
-              width: '100%',
-              display: 'flex',
-              alignItems: 'center',
-              gap: 12,
-              padding: '10px 14px',
-              borderRadius: 8,
-              border: 'none',
-              background: 'transparent',
-              color: '#EF4444',
-              fontSize: 14,
-              fontWeight: 500,
-              cursor: 'pointer',
-              fontFamily: "'Inter', sans-serif",
-              textAlign: 'left',
-              marginTop: 20,
-            }}
-          >
-            <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
-              <path strokeLinecap="round" strokeLinejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
-            </svg>
-            Logout
-          </button>
-        </nav>
-      </aside>
-
-      {/* Main content body */}
-      <main style={{ flex: 1, padding: '32px', overflowY: 'auto', minWidth: 0 }}>
+      }
+    >
         {/* TAB 1: Appointments Log */}
         {activeNav === 'appointments' && (
           <div>
@@ -725,8 +660,6 @@ export default function DoctorDashboard({ navigate }: Props) {
             )}
           </div>
         )}
-      </main>
-
       {/* Modal for consultation notes */}
       {noteAppointmentId && (
         <div
@@ -823,6 +756,6 @@ export default function DoctorDashboard({ navigate }: Props) {
           </div>
         </div>
       )}
-    </div>
+    </DashboardLayout>
   )
 }
