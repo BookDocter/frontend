@@ -103,7 +103,7 @@ export default function RegisterPage({ navigate }: Props) {
           <h1
             style={{
               fontFamily: "'Poppins', sans-serif",
-              fontSize: 26,
+              fontSize: 'clamp(22px, 4vw, 26px)',
               fontWeight: 700,
               color: '#0F172A',
               margin: '0 0 6px',
@@ -288,7 +288,8 @@ export default function RegisterPage({ navigate }: Props) {
             disabled={submitting}
             style={{
               width: '100%',
-              padding: '14px',
+              minHeight: 46,
+              padding: '13px 16px',
               borderRadius: 10,
               border: 'none',
               background: 'linear-gradient(135deg, #2F6FED, #1E56C8)',
