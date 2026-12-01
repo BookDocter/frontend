@@ -1,0 +1,109 @@
+import type { ReactNode } from 'react'
+
+export interface DashboardNavItem {
+  id: string
+  label: string
+  icon: ReactNode
+  badge?: number
+  badgeColor?: string
+}
+
+interface DashboardLayoutProps {
+  onLogoClick: () => void
+  userSlot: ReactNode
+  navItems: DashboardNavItem[]
+  activeNav: string
+  onSelectNav: (id: string) => void
+  onLogout: () => void
+  children: ReactNode
+}
+
+export default function DashboardLayout({
+  onLogoClick,
+  userSlot,
+  navItems,
+  activeNav,
+  onSelectNav,
+  onLogout,
+  children,
+}: DashboardLayoutProps) {
+  return (
+    <div className="mb-dashboard-shell">
+      <aside className="mb-sidebar">
+        <div
+          style={{ padding: '20px 24px', borderBottom: '1px solid #E2E8F0', display: 'flex', alignItems: 'center', gap: 10, cursor: 'pointer' }}
+          onClick={onLogoClick}
+        >
+          <div style={{ width: 32, height: 32, background: '#2F6FED', borderRadius: 8, display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+            <svg width="18" height="18" fill="none" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16" stroke="#fff" strokeWidth="2.5" strokeLinecap="round" /></svg>
+          </div>
+          <span style={{ fontFamily: "'Poppins', sans-serif", fontWeight: 700, fontSize: 18, color: '#0F172A' }}>MediBook</span>
+        </div>
+
+        <div style={{ padding: '18px 24px', borderBottom: '1px solid #E2E8F0' }}>
+          {userSlot}
+        </div>
+
+        <nav style={{ flex: 1, padding: '12px' }}>
+          {navItems.map((item) => (
+            <button
+              key={item.id}
+              onClick={() => onSelectNav(item.id)}
+              style={{
+                width: '100%',
+                display: 'flex',
+                alignItems: 'center',
+                gap: 12,
+                padding: '10px 14px',
+                borderRadius: 8,
+                border: 'none',
+                background: activeNav === item.id ? '#EBF1FD' : 'transparent',
+                color: activeNav === item.id ? '#2F6FED' : '#475569',
+                fontSize: 14,
+                fontWeight: activeNav === item.id ? 600 : 400,
+                cursor: 'pointer',
+                fontFamily: "'Inter', sans-serif",
+                textAlign: 'left',
+                marginBottom: 2,
+                transition: 'all 0.15s',
+              }}
+            >
+              <span style={{ color: activeNav === item.id ? '#2F6FED' : '#94A3B8', display: 'flex', alignItems: 'center' }}>{item.icon}</span>
+              <span>{item.label}</span>
+            </button>
+          ))}
+
+          <button
+            onClick={onLogout}
+            style={{
+              width: '100%',
+              display: 'flex',
+              alignItems: 'center',
+              gap: 12,
+              padding: '10px 14px',
+              borderRadius: 8,
+              border: 'none',
+              background: 'transparent',
+              color: '#EF4444',
+              fontSize: 14,
+              fontWeight: 500,
+              cursor: 'pointer',
+              fontFamily: "'Inter', sans-serif",
+              textAlign: 'left',
+              marginTop: 20,
+            }}
+          >
+            <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
+              <path strokeLinecap="round" strokeLinejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
+            </svg>
+            Logout
+          </button>
+        </nav>
+      </aside>
+
+      <main className="mb-dashboard-main">
+        {children}
+      </main>
+    </div>
+  )
+}
