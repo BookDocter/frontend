@@ -248,16 +248,16 @@ export default function AdminDashboard({ navigate }: Props) {
                 <h1 style={{ fontFamily: "'Poppins', sans-serif", fontSize: 26, fontWeight: 700, color: '#0F172A', margin: '0 0 4px', letterSpacing: '-0.3px' }}>User Management Directory</h1>
                 <p style={{ fontSize: 14, color: '#64748B', margin: 0 }}>{filteredUsers.length} active registered listings</p>
               </div>
-              <div style={{ display: 'flex', gap: 10 }}>
+              <div className="mb-filter-group">
                 {/* Search */}
-                <div style={{ display: 'flex', alignItems: 'center', gap: 8, background: '#fff', border: '1.5px solid #E2E8F0', borderRadius: 8, padding: '0 12px' }}>
-                  <svg width="15" height="15" fill="none" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7" stroke="#94A3B8" strokeWidth="2"/><path d="M20 20l-3-3" stroke="#94A3B8" strokeWidth="2" strokeLinecap="round"/></svg>
+                <div style={{ flex: '1 1 200px', minWidth: 0, display: 'flex', alignItems: 'center', gap: 8, background: '#fff', border: '1.5px solid #E2E8F0', borderRadius: 8, padding: '0 12px' }}>
+                  <svg width="15" height="15" fill="none" viewBox="0 0 24 24" style={{ flexShrink: 0 }}><circle cx="11" cy="11" r="7" stroke="#94A3B8" strokeWidth="2"/><path d="M20 20l-3-3" stroke="#94A3B8" strokeWidth="2" strokeLinecap="round"/></svg>
                   <input
                     type="text"
                     placeholder="Search users by name..."
                     value={userSearch}
                     onChange={(e) => setUserSearch(e.target.value)}
-                    style={{ padding: '9px 0', border: 'none', outline: 'none', fontSize: 13, fontFamily: "'Inter', sans-serif", background: 'transparent', width: 180 }}
+                    style={{ padding: '9px 0', border: 'none', outline: 'none', fontSize: 13, fontFamily: "'Inter', sans-serif", background: 'transparent', width: '100%', minWidth: 0 }}
                   />
                 </div>
                 {/* Role filter */}
