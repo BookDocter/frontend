@@ -178,7 +178,8 @@ export default function LoginPage({ navigate }: Props) {
             disabled={submitting}
             style={{
               width: '100%',
-              padding: '14px',
+              minHeight: 46,
+              padding: '13px 16px',
               borderRadius: 10,
               border: 'none',
               background: 'linear-gradient(135deg, #2F6FED, #1E56C8)',
