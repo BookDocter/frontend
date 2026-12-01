@@ -285,7 +285,7 @@ export default function DoctorDashboard({ navigate }: Props) {
             </div>
 
             {/* Stats */}
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 16, marginBottom: 28 }}>
+            <div className="mb-stats-3">
               {[
                 { label: 'Pending Bookings', val: counts.pending, bg: '#FEF3C7', color: '#92400E', border: '#FDE68A' },
                 { label: 'Confirmed Schedule', val: counts.confirmed, bg: '#DBEAFE', color: '#1E40AF', border: '#BFDBFE' },
