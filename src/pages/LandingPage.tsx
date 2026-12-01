@@ -825,6 +825,8 @@ export default function LandingPage({ navigate }: Props) {
                         display: 'flex',
                         alignItems: 'center',
                         justifyContent: 'space-between',
+                        gap: 10,
+                        flexWrap: 'wrap',
                         paddingTop: 14,
                         borderTop: '1px solid #F1F5F9',
                       }}
