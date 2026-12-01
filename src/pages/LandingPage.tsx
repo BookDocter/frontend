@@ -635,40 +635,12 @@ export default function LandingPage({ navigate }: Props) {
             </h2>
           </div>
 
-          <div
-            style={{
-              display: 'grid',
-              gridTemplateColumns: 'repeat(3, 1fr)',
-              gap: 32,
-              position: 'relative',
-            }}
-          >
+          <div className="mb-steps-grid">
             {/* Connector line */}
-            <div
-              style={{
-                position: 'absolute',
-                top: 44,
-                left: '16.67%',
-                right: '16.67%',
-                height: 2,
-                background: 'linear-gradient(90deg, #2F6FED 0%, #10B981 100%)',
-                opacity: 0.2,
-                borderRadius: 1,
-              }}
-            />
+            <div className="mb-steps-connector" />
 
             {steps.map((step, i) => (
-              <div
-                key={i}
-                style={{
-                  background: '#fff',
-                  borderRadius: 16,
-                  padding: '36px 32px',
-                  boxShadow: '0 1px 3px rgba(0,0,0,0.06), 0 4px 16px rgba(0,0,0,0.06)',
-                  position: 'relative',
-                  textAlign: 'center',
-                }}
-              >
+              <div key={i} className="mb-step-card">
                 <div
                   style={{
                     width: 64,
