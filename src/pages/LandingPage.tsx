@@ -575,7 +575,7 @@ export default function LandingPage({ navigate }: Props) {
       </section>
 
       {/* Specialty chips */}
-      <section style={{ padding: '48px 24px', borderBottom: '1px solid #F1F5F9' }}>
+      <section id="specialists" className="mb-section-compact">
         <div style={{ maxWidth: 1280, margin: '0 auto' }}>
           <p style={{ textAlign: 'center', fontSize: 13, fontWeight: 500, color: '#94A3B8', textTransform: 'uppercase', letterSpacing: '1px', marginBottom: 20 }}>
             Browse by Specialty
