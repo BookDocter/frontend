@@ -157,7 +157,7 @@ export default function AdminDashboard({ navigate }: Props) {
         {activeNav === 'overview' && (
           <div>
             <h1 style={{ fontFamily: "'Poppins', sans-serif", fontSize: 26, fontWeight: 700, color: '#0F172A', margin: '0 0 28px', letterSpacing: '-0.3px' }}>Administrator Panel</h1>
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(200px, 1fr))', gap: 16, marginBottom: 32 }}>
+            <div className="mb-stats-4">
               {stats.map((s) => (
                 <div key={s.label} style={{ background: s.bg, border: `1px solid ${s.border}`, borderRadius: 14, padding: '20px 22px' }}>
                   <div style={{ fontFamily: "'Poppins', sans-serif", fontSize: 32, fontWeight: 800, color: s.color }}>{s.val}</div>
@@ -168,7 +168,7 @@ export default function AdminDashboard({ navigate }: Props) {
 
             {pendingCount > 0 && (
               <div
-                style={{ background: '#FFF7ED', border: '1px solid #FED7AA', borderRadius: 12, padding: '16px 20px', display: 'flex', alignItems: 'center', gap: 12, cursor: 'pointer' }}
+                style={{ background: '#FFF7ED', border: '1px solid #FED7AA', borderRadius: 12, padding: '16px 20px', display: 'flex', alignItems: 'center', gap: 12, flexWrap: 'wrap', cursor: 'pointer' }}
                 onClick={() => setActiveNav('approvals')}
               >
                 <svg width="20" height="20" fill="none" viewBox="0 0 24 24">
