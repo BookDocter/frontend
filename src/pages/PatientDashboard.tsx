@@ -186,7 +186,7 @@ export default function PatientDashboard({ navigate }: Props) {
             </div>
 
             {/* Filter tabs */}
-            <div style={{ display: 'flex', gap: 6, marginBottom: 20, background: '#F1F5F9', borderRadius: 10, padding: 4, width: 'fit-content' }}>
+            <div className="mb-tabs-scroll">
               {([
                 { key: 'all', label: 'All' },
                 { key: 'PENDING', label: 'Pending' },
