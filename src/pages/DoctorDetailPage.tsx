@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react'
 import type { Page } from '../App'
 import API from '../services/api'
 import { useAuth, Slot } from '../context/AuthContext'
+import ModalDialog from '../components/ModalDialog'
 
 interface Props {
   navigate: (p: Page) => void
@@ -311,34 +312,7 @@ export default function DoctorDetailPage({ navigate, doctorId }: Props) {
 
       {/* Booking Form Dialog Modal */}
       {showModal && selectedSlot && (
-        <div
-          style={{
-            position: 'fixed',
-            top: 0,
-            left: 0,
-            right: 0,
-            bottom: 0,
-            background: 'rgba(15,23,42,0.6)',
-            backdropFilter: 'blur(4px)',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            zIndex: 9999,
-            padding: 24,
-          }}
-        >
-          <div
-            style={{
-              background: '#fff',
-              borderRadius: 16,
-              width: '100%',
-              maxWidth: 480,
-              padding: 32,
-              border: '1px solid #E2E8F0',
-              boxShadow: '0 20px 25px -5px rgba(0,0,0,0.1), 0 10px 10px -5px rgba(0,0,0,0.04)',
-              animation: 'fadeIn 0.25s cubic-bezier(0.16, 1, 0.3, 1)',
-            }}
-          >
+        <ModalDialog maxWidth={480} onClose={() => setShowModal(false)}>
             <h3 style={{ fontFamily: "'Poppins', sans-serif", fontSize: 20, fontWeight: 700, color: '#0F172A', marginBottom: 8 }}>Consultation Details</h3>
             <p style={{ fontSize: 13, color: '#64748B', marginBottom: 20 }}>
               You are requesting an appointment with **{doctor.name}** on **{selectedSlot.date}** at **{selectedSlot.time}**.
@@ -405,8 +379,7 @@ export default function DoctorDetailPage({ navigate, doctorId }: Props) {
                 </button>
               </div>
             </form>
-          </div>
-        </div>
+        </ModalDialog>
       )}
     </div>
   )
