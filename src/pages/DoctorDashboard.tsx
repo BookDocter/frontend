@@ -360,7 +360,7 @@ export default function DoctorDashboard({ navigate }: Props) {
                   ))}
                 </div>
 
-                <div className="mb-table-desktop" style={{ overflowX: 'auto' }}>
+                <div className="mb-table-desktop mb-table-scroll">
                   <table style={{ width: '100%', borderCollapse: 'collapse' }}>
                     <thead>
                       <tr style={{ background: '#F8FAFC' }}>
@@ -392,7 +392,7 @@ export default function DoctorDashboard({ navigate }: Props) {
                           <td style={{ padding: '16px 20px', fontSize: 13, color: '#475569', fontWeight: 500, whiteSpace: 'nowrap' }}>{apt.date}</td>
                           <td style={{ padding: '16px 20px', fontSize: 13, color: '#475569', fontWeight: 500, whiteSpace: 'nowrap' }}>{apt.timeSlot}</td>
                           <td style={{ padding: '16px 20px', fontSize: 13, color: '#64748B', maxWidth: 200, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{apt.reason}</td>
-                          <td style={{ padding: '16px 20px' }}><StatusBadge status={apt.status} /></td>
+                          <td style={{ padding: '16px 20px' }}><StatusBadge status={apt.status} compact /></td>
                           <td style={{ padding: '16px 20px' }}>
                             <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
                               {apt.status === 'PENDING' && (
