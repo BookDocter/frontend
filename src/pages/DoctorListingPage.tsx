@@ -97,8 +97,8 @@ export default function DoctorListingPage({ navigate }: Props) {
   return (
     <div style={{ minHeight: '100vh', background: '#F8FAFC' }}>
       {/* Top bar */}
-      <div style={{ background: '#fff', borderBottom: '1px solid #E2E8F0', padding: '0 24px', position: 'sticky', top: 0, zIndex: 50 }}>
-        <div style={{ maxWidth: 1280, margin: '0 auto', height: 64, display: 'flex', alignItems: 'center', gap: 16, justifyContent: 'space-between' }}>
+      <div className="mb-listing-bar">
+        <div className="mb-listing-bar-inner">
           <div style={{ display: 'flex', alignItems: 'center', gap: 10, cursor: 'pointer' }} onClick={() => navigate('landing')}>
             <div style={{ width: 32, height: 32, background: '#2F6FED', borderRadius: 8, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
               <svg width="18" height="18" fill="none" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16" stroke="#fff" strokeWidth="2.5" strokeLinecap="round" /></svg>
