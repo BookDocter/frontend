@@ -262,7 +262,7 @@ export default function PatientDashboard({ navigate }: Props) {
                       </div>
                     </div>
 
-                    <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-end', gap: 10 }}>
+                    <div className="mb-appt-actions">
                       <StatusBadge status={apt.status} />
                       <div style={{ display: 'flex', gap: 8 }}>
                         {(apt.status === 'PENDING' || apt.status === 'CONFIRMED') && (
