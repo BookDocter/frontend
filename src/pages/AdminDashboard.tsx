@@ -314,7 +314,7 @@ export default function AdminDashboard({ navigate }: Props) {
                   <div style={{ padding: '32px 16px', textAlign: 'center', fontSize: 14, color: '#94A3B8' }}>No user records match search parameters</div>
                 )}
               </div>
-              <div className="mb-table-desktop" style={{ overflowX: 'auto' }}>
+              <div className="mb-table-desktop mb-table-scroll">
                 <table style={{ width: '100%', borderCollapse: 'collapse' }}>
                   <thead>
                     <tr style={{ background: '#F8FAFC' }}>
