@@ -4,6 +4,7 @@ import API from '../services/api'
 import { useAuth, Slot } from '../context/AuthContext'
 import DashboardLayout from '../components/DashboardLayout'
 import StatusBadge from '../components/StatusBadge'
+import ModalDialog from '../components/ModalDialog'
 
 interface Props {
   navigate: (p: Page) => void
@@ -695,33 +696,7 @@ export default function DoctorDashboard({ navigate }: Props) {
         )}
       {/* Modal for consultation notes */}
       {noteAppointmentId && (
-        <div
-          style={{
-            position: 'fixed',
-            top: 0,
-            left: 0,
-            right: 0,
-            bottom: 0,
-            background: 'rgba(15,23,42,0.6)',
-            backdropFilter: 'blur(4px)',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            zIndex: 9999,
-            padding: 24,
-          }}
-        >
-          <div
-            style={{
-              background: '#fff',
-              borderRadius: 16,
-              width: '100%',
-              maxWidth: 500,
-              padding: 32,
-              border: '1px solid #E2E8F0',
-              boxShadow: '0 20px 25px -5px rgba(0,0,0,0.1)',
-            }}
-          >
+        <ModalDialog maxWidth={500} onClose={() => setNoteAppointmentId(null)}>
             <h3 style={{ fontFamily: "'Poppins', sans-serif", fontSize: 18, fontWeight: 700, color: '#0F172A', marginBottom: 8 }}>Diagnosis & Consultation Notes</h3>
             <p style={{ fontSize: 13, color: '#64748B', marginBottom: 20 }}>
               Provide diagnostic summary, prescription detail, and next steps. This notes card will be sent to the patient's record index.
@@ -750,7 +725,7 @@ export default function DoctorDashboard({ navigate }: Props) {
                 />
               </div>
 
-              <div style={{ display: 'flex', gap: 12, justifyContent: 'flex-end' }}>
+              <div className="mb-modal-actions">
                 <button
                   type="button"
                   onClick={() => setNoteAppointmentId(null)}
@@ -786,8 +761,7 @@ export default function DoctorDashboard({ navigate }: Props) {
                 </button>
               </div>
             </form>
-          </div>
-        </div>
+        </ModalDialog>
       )}
     </DashboardLayout>
   )
