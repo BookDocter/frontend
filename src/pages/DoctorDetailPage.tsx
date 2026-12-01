@@ -220,7 +220,7 @@ export default function DoctorDetailPage({ navigate, doctorId }: Props) {
         </div>
 
         {/* Right column: Scheduling */}
-        <div style={{ background: '#fff', borderRadius: 16, border: '1px solid #E2E8F0', padding: 28, boxShadow: '0 1px 3px rgba(0,0,0,0.05)', position: 'sticky', top: 84 }}>
+        <div className="mb-detail-card mb-detail-booking">
           <h3 style={{ fontFamily: "'Poppins', sans-serif", fontSize: 18, fontWeight: 700, color: '#0F172A', marginBottom: 16 }}>Select Date & Time</h3>
           
           {/* Unique Date Chips */}
