@@ -292,8 +292,90 @@ export default function LandingPage({ navigate }: Props) {
                 </button>
               </>
             )}
+            </div>
+
+            <button
+              type="button"
+              className="mb-mobile-menu-btn"
+              aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+              aria-expanded={mobileMenuOpen}
+              onClick={() => setMobileMenuOpen((prev) => !prev)}
+            >
+              {mobileMenuOpen ? (
+                <svg width="20" height="20" fill="none" viewBox="0 0 24 24">
+                  <path d="M18 6L6 18M6 6l12 12" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+                </svg>
+              ) : (
+                <svg width="20" height="20" fill="none" viewBox="0 0 24 24">
+                  <path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+                </svg>
+              )}
+            </button>
           </div>
         </div>
+
+        {mobileMenuOpen && (
+          <div className="mb-mobile-drawer">
+            {['Find Doctors', 'How It Works', 'Specialists'].map((link) => (
+              <button
+                key={link}
+                type="button"
+                onClick={() => {
+                  setMobileMenuOpen(false)
+                  if (link === 'Find Doctors') navigate('doctors')
+                  else if (link === 'How It Works') document.getElementById('how-it-works')?.scrollIntoView({ behavior: 'smooth' })
+                  else if (link === 'Specialists') document.getElementById('specialists')?.scrollIntoView({ behavior: 'smooth' })
+                }}
+                style={{
+                  textAlign: 'left',
+                  background: 'transparent',
+                  border: 'none',
+                  padding: '8px 4px',
+                  fontSize: 15,
+                  fontWeight: 500,
+                  color: '#334155',
+                  cursor: 'pointer',
+                  fontFamily: "'Inter', sans-serif",
+                }}
+              >
+                {link}
+              </button>
+            ))}
+            <div style={{ display: 'flex', gap: 10, paddingTop: 8, borderTop: '1px solid #F1F5F9' }}>
+              {token && user ? (
+                <>
+                  <button
+                    onClick={() => { setMobileMenuOpen(false); handleGoToDashboard() }}
+                    style={{ flex: 1, padding: '10px 14px', borderRadius: 8, border: 'none', background: '#2F6FED', fontSize: 14, fontWeight: 600, color: '#fff', cursor: 'pointer' }}
+                  >
+                    Dashboard
+                  </button>
+                  <button
+                    onClick={() => { setMobileMenuOpen(false); handleLogout() }}
+                    style={{ flex: 1, padding: '10px 14px', borderRadius: 8, border: '1.5px solid #E2E8F0', background: '#fff', fontSize: 14, fontWeight: 500, color: '#475569', cursor: 'pointer' }}
+                  >
+                    Logout
+                  </button>
+                </>
+              ) : (
+                <>
+                  <button
+                    onClick={() => { setMobileMenuOpen(false); navigate('login') }}
+                    style={{ flex: 1, padding: '10px 14px', borderRadius: 8, border: '1.5px solid #E2E8F0', background: '#fff', fontSize: 14, fontWeight: 500, color: '#475569', cursor: 'pointer' }}
+                  >
+                    Login
+                  </button>
+                  <button
+                    onClick={() => { setMobileMenuOpen(false); navigate('register') }}
+                    style={{ flex: 1, padding: '10px 14px', borderRadius: 8, border: 'none', background: '#2F6FED', fontSize: 14, fontWeight: 600, color: '#fff', cursor: 'pointer' }}
+                  >
+                    Get Started
+                  </button>
+                </>
+              )}
+            </div>
+          </div>
+        )}
       </nav>
 
       {/* Hero Section */}
