@@ -43,7 +43,7 @@ function Section({ title, children }: { title: string; children: React.ReactNode
 function ShowBox({ children, label }: { children: React.ReactNode; label: string }) {
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
-      <div style={{ background: '#F8FAFC', borderRadius: 12, padding: '28px', border: '1px solid #E2E8F0', display: 'flex', flexWrap: 'wrap', gap: 12, alignItems: 'center' }}>
+      <div className="mb-comp-showbox">
         {children}
       </div>
       <div style={{ fontSize: 11, color: '#94A3B8', fontWeight: 500, textTransform: 'uppercase', letterSpacing: '0.5px', paddingLeft: 4 }}>{label}</div>
@@ -71,7 +71,7 @@ export default function ComponentLibrary({ navigate }: Props) {
   return (
     <div style={{ minHeight: '100vh', background: '#F8FAFC' }}>
       {/* Header */}
-      <div style={{ background: '#fff', borderBottom: '1px solid #E2E8F0', padding: '0 40px', position: 'sticky', top: 0, zIndex: 50 }}>
+      <div className="mb-comp-header">
         <div style={{ maxWidth: 1200, margin: '0 auto', height: 64, display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: 10, cursor: 'pointer' }} onClick={() => navigate('landing')}>
             <div style={{ width: 32, height: 32, background: '#2F6FED', borderRadius: 8, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
@@ -83,7 +83,7 @@ export default function ComponentLibrary({ navigate }: Props) {
         </div>
       </div>
 
-      <div style={{ maxWidth: 1200, margin: '0 auto', padding: '48px 40px 120px' }}>
+      <div className="mb-comp-main">
         <div style={{ marginBottom: 48 }}>
           <h1 style={{ fontFamily: "'Poppins', sans-serif", fontSize: 32, fontWeight: 800, color: '#0F172A', margin: '0 0 8px', letterSpacing: '-0.5px' }}>MediBook Design System</h1>
           <p style={{ fontSize: 16, color: '#64748B', margin: 0 }}>Reusable components, tokens, and patterns for the MediBook platform.</p>
