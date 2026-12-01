@@ -659,8 +659,8 @@ export default function DoctorDashboard({ navigate }: Props) {
                 </button>
               </form>
             ) : (
-              <div style={{ background: '#fff', borderRadius: 16, border: '1px solid #E2E8F0', padding: '28px', maxWidth: 640 }}>
-                <div style={{ display: 'flex', alignItems: 'center', gap: 20, marginBottom: 24, paddingBottom: 20, borderBottom: '1px solid #E2E8F0' }}>
+              <div className="mb-profile-card">
+                <div className="mb-profile-header">
                   {user?.profile?.photoUrl ? (
                     <img src={user.profile.photoUrl} alt={user.name} style={{ width: 72, height: 72, borderRadius: '50%', objectFit: 'cover', background: '#EBF1FD' }} />
                   ) : (
@@ -684,9 +684,9 @@ export default function DoctorDashboard({ navigate }: Props) {
                   { label: 'Phone', val: user?.phone || 'N/A' },
                   { label: 'Bio / About', val: user?.profile?.bio || 'N/A' },
                 ].map((f) => (
-                  <div key={f.label} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', padding: '14px 0', borderBottom: '1px solid #F1F5F9' }}>
+                  <div key={f.label} className="mb-profile-row">
                     <span style={{ fontSize: 13, fontWeight: 500, color: '#64748B', width: 160, flexShrink: 0 }}>{f.label}</span>
-                    <span style={{ fontSize: 14, color: '#0F172A', fontWeight: 500, textAlign: 'right', wordBreak: 'break-word' }}>{f.val}</span>
+                    <span className="mb-profile-value">{f.val}</span>
                   </div>
                 ))}
               </div>
