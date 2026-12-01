@@ -175,7 +175,7 @@ export default function DoctorListingPage({ navigate }: Props) {
         </div>
 
         {/* Specialty chips */}
-        <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginBottom: 20 }}>
+        <div className="mb-listing-chips">
           {specialties.map((s) => (
             <button
               key={s}
