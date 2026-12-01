@@ -166,17 +166,17 @@ export default function DoctorDetailPage({ navigate, doctorId }: Props) {
       <div className="mb-detail-grid">
         {/* Left column: Profile Details */}
         <div>
-          <div style={{ background: '#fff', borderRadius: 16, padding: '28px', border: '1px solid #E2E8F0', marginBottom: 20, boxShadow: '0 1px 3px rgba(0,0,0,0.05)' }}>
+          <div className="mb-detail-card" style={{ marginBottom: 20 }}>
             <div style={{ display: 'flex', gap: 24, alignItems: 'flex-start', flexWrap: 'wrap' }}>
               <div style={{ position: 'relative', flexShrink: 0 }}>
                 {doctor.photoUrl ? (
                   <img
                     src={doctor.photoUrl}
                     alt={doctor.name}
-                    style={{ width: 140, height: 140, borderRadius: 20, objectFit: 'cover', display: 'block', background: '#EBF1FD' }}
+                    className="mb-detail-avatar"
                   />
                 ) : (
-                  <div style={{ width: 140, height: 140, borderRadius: 20, background: '#EBF1FD', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '3.5rem' }}>
+                  <div className="mb-detail-avatar" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '3rem' }}>
                     👨‍⚕️
                   </div>
                 )}
