@@ -234,7 +234,7 @@ export default function ComponentLibrary({ navigate }: Props) {
         <Section title="Doctor Card">
           <ShowBox label="Card with photo, specialty, rating, fee, CTA">
             <div
-              style={{ background: '#fff', borderRadius: 14, border: '1px solid #E2E8F0', overflow: 'hidden', width: 280, boxShadow: '0 1px 3px rgba(0,0,0,0.05)' }}
+              style={{ background: '#fff', borderRadius: 14, border: '1px solid #E2E8F0', overflow: 'hidden', width: '100%', maxWidth: 280, boxShadow: '0 1px 3px rgba(0,0,0,0.05)' }}
             >
               <div style={{ position: 'relative' }}>
                 <img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?w=400&h=300&fit=crop&auto=format" alt="Dr. Sarah Mitchell" style={{ width: '100%', height: 180, objectFit: 'cover', display: 'block', background: '#EBF1FD' }} />
@@ -285,7 +285,7 @@ export default function ComponentLibrary({ navigate }: Props) {
         {/* Modal */}
         <Section title="Modal / Dialog">
           <ShowBox label="Confirmation modal with header, body, action buttons">
-            <div style={{ background: '#fff', borderRadius: 16, padding: '28px', width: 400, boxShadow: '0 8px 32px rgba(0,0,0,0.12)', border: '1px solid #E2E8F0' }}>
+            <div style={{ background: '#fff', borderRadius: 16, padding: '24px', width: '100%', maxWidth: 400, boxShadow: '0 8px 32px rgba(0,0,0,0.12)', border: '1px solid #E2E8F0' }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: 16 }}>
                 <div>
                   <h3 style={{ fontFamily: "'Poppins', sans-serif", fontSize: 18, fontWeight: 700, color: '#0F172A', margin: '0 0 4px' }}>Confirm Appointment</h3>
@@ -307,14 +307,14 @@ export default function ComponentLibrary({ navigate }: Props) {
         {/* Navbar */}
         <Section title="Navbar">
           <ShowBox label="Sticky top navigation with logo, links, auth buttons">
-            <div style={{ background: '#fff', border: '1px solid #E2E8F0', borderRadius: 12, padding: '0 24px', width: '100%', height: 60, display: 'flex', alignItems: 'center', justifyContent: 'space-between', boxShadow: '0 1px 4px rgba(0,0,0,0.06)' }}>
+            <div style={{ background: '#fff', border: '1px solid #E2E8F0', borderRadius: 12, padding: '12px 20px', width: '100%', minHeight: 60, display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 12, boxShadow: '0 1px 4px rgba(0,0,0,0.06)' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
                 <div style={{ width: 30, height: 30, background: '#2F6FED', borderRadius: 8, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                   <svg width="16" height="16" fill="none" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16" stroke="#fff" strokeWidth="2.5" strokeLinecap="round" /></svg>
                 </div>
                 <span style={{ fontFamily: "'Poppins', sans-serif", fontWeight: 700, fontSize: 17, color: '#0F172A' }}>MediBook</span>
               </div>
-              <div style={{ display: 'flex', gap: 24 }}>
+              <div className="hidden-mobile" style={{ display: 'flex', gap: 24 }}>
                 {['Find Doctors', 'Specialists', 'How It Works'].map((l) => (
                   <a key={l} href="#" style={{ fontSize: 13, color: '#475569', textDecoration: 'none', fontWeight: 500 }}>{l}</a>
                 ))}
@@ -330,7 +330,7 @@ export default function ComponentLibrary({ navigate }: Props) {
         {/* Sidebar */}
         <Section title="Sidebar Navigation">
           <ShowBox label="Dashboard sidebar with nav items and active state">
-            <div style={{ background: '#fff', border: '1px solid #E2E8F0', borderRadius: 12, width: 220, overflow: 'hidden' }}>
+            <div style={{ background: '#fff', border: '1px solid #E2E8F0', borderRadius: 12, width: '100%', maxWidth: 220, overflow: 'hidden' }}>
               <div style={{ padding: '16px', borderBottom: '1px solid #E2E8F0', display: 'flex', alignItems: 'center', gap: 8 }}>
                 <div style={{ width: 28, height: 28, background: '#2F6FED', borderRadius: 6, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                   <svg width="16" height="16" fill="none" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16" stroke="#fff" strokeWidth="2" strokeLinecap="round" /></svg>
@@ -372,6 +372,7 @@ export default function ComponentLibrary({ navigate }: Props) {
                     border: `1px solid ${toast.border}`,
                     borderRadius: 10,
                     boxShadow: '0 4px 16px rgba(0,0,0,0.08)',
+                    width: '100%',
                     maxWidth: 380,
                   }}
                 >
