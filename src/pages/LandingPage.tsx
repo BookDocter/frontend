@@ -161,14 +161,7 @@ export default function LandingPage({ navigate }: Props) {
           </div>
 
           {/* Desktop nav links */}
-          <div
-            style={{
-              display: 'flex',
-              alignItems: 'center',
-              gap: 32,
-            }}
-            className="hidden-mobile"
-          >
+          <div className="mb-nav-links">
             {['Find Doctors', 'How It Works', 'Specialists'].map((link) => (
               <a
                 key={link}
@@ -176,6 +169,8 @@ export default function LandingPage({ navigate }: Props) {
                 onClick={(e) => {
                   e.preventDefault()
                   if (link === 'Find Doctors') navigate('doctors')
+                  else if (link === 'How It Works') document.getElementById('how-it-works')?.scrollIntoView({ behavior: 'smooth' })
+                  else if (link === 'Specialists') document.getElementById('specialists')?.scrollIntoView({ behavior: 'smooth' })
                 }}
                 style={{
                   fontSize: 14,
@@ -198,7 +193,8 @@ export default function LandingPage({ navigate }: Props) {
           </div>
 
           {/* Auth buttons */}
-          <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+            <div className="mb-nav-actions">
             {token && user ? (
               <>
                 <button
