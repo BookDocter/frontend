@@ -171,7 +171,7 @@ export default function PatientDashboard({ navigate }: Props) {
             </div>
 
             {/* Summary cards */}
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 16, marginBottom: 28 }}>
+            <div className="mb-stats-4">
               {[
                 { label: 'Total Visits', val: counts.all, bg: '#F8FAFC', color: '#0F172A', border: '#E2E8F0' },
                 { label: 'Pending Approval', val: counts.pending, bg: '#FEF3C7', color: '#92400E', border: '#FDE68A' },
