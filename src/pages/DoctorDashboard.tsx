@@ -551,7 +551,7 @@ export default function DoctorDashboard({ navigate }: Props) {
         {/* TAB 3: Edit Profile */}
         {activeNav === 'profile' && (
           <div>
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 28 }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 28, flexWrap: 'wrap', gap: 12 }}>
               <h1 style={{ fontFamily: "'Poppins', sans-serif", fontSize: 26, fontWeight: 700, color: '#0F172A', margin: 0, letterSpacing: '-0.3px' }}>Practice Credentials</h1>
               <button
                 type="button"
@@ -563,8 +563,8 @@ export default function DoctorDashboard({ navigate }: Props) {
             </div>
 
             {editingProfile ? (
-              <form onSubmit={handleSaveProfile} style={{ background: '#fff', borderRadius: 16, border: '1px solid #E2E8F0', padding: 28, maxWidth: 640 }}>
-                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12, marginBottom: 14 }}>
+              <form onSubmit={handleSaveProfile} className="mb-profile-card">
+                <div className="mb-form-2col">
                   <div>
                     <label style={{ display: 'block', fontSize: 13, fontWeight: 500, color: '#374151', marginBottom: 6 }}>Specialization</label>
                     <select
@@ -594,7 +594,7 @@ export default function DoctorDashboard({ navigate }: Props) {
                   </div>
                 </div>
 
-                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12, marginBottom: 14 }}>
+                <div className="mb-form-2col">
                   <div>
                     <label style={{ display: 'block', fontSize: 13, fontWeight: 500, color: '#374151', marginBottom: 6 }}>Experience (Years)</label>
                     <input
