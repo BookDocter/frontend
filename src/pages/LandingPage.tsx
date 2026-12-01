@@ -615,7 +615,7 @@ export default function LandingPage({ navigate }: Props) {
       </section>
 
       {/* How it works */}
-      <section style={{ padding: '96px 24px', background: '#F8FAFC' }}>
+      <section id="how-it-works" className="mb-section" style={{ background: '#F8FAFC' }}>
         <div style={{ maxWidth: 1280, margin: '0 auto' }}>
           <div style={{ textAlign: 'center', marginBottom: 64 }}>
             <p style={{ fontSize: 13, fontWeight: 500, color: '#2F6FED', textTransform: 'uppercase', letterSpacing: '1.5px', marginBottom: 12 }}>
