@@ -334,3 +334,64 @@ img {
     padding: 12px 14px;
   }
 }
+
+.mb-section {
+  padding: 96px 24px;
+}
+
+.mb-section-compact {
+  padding: 48px 24px;
+  border-bottom: 1px solid #F1F5F9;
+}
+
+.mb-steps-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px;
+  position: relative;
+}
+
+.mb-steps-connector {
+  position: absolute;
+  top: 44px;
+  left: 16.67%;
+  right: 16.67%;
+  height: 2px;
+  background: linear-gradient(90deg, #2F6FED 0%, #10B981 100%);
+  opacity: 0.2;
+  border-radius: 1px;
+}
+
+.mb-step-card {
+  background: #fff;
+  border-radius: 16px;
+  padding: 36px 32px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06), 0 4px 16px rgba(0, 0, 0, 0.06);
+  position: relative;
+  text-align: center;
+}
+
+@media (max-width: 900px) {
+  .mb-section {
+    padding: 64px 20px;
+  }
+  .mb-steps-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  .mb-steps-connector {
+    display: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .mb-section {
+    padding: 48px 16px;
+  }
+  .mb-section-compact {
+    padding: 32px 16px;
+  }
+  .mb-step-card {
+    padding: 28px 20px;
+  }
+}
