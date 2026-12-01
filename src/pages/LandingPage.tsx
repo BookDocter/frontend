@@ -101,6 +101,7 @@ function StarRating({ rating }: { rating: number }) {
 
 export default function LandingPage({ navigate }: Props) {
   const [searchQuery, setSearchQuery] = useState('')
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   const { token, user, logout } = useAuth()
   const [dbDoctors, setDbDoctors] = useState<any[]>([])
 
@@ -127,27 +128,8 @@ export default function LandingPage({ navigate }: Props) {
   return (
     <div style={{ background: '#fff', minHeight: '100vh' }}>
       {/* Navbar */}
-      <nav
-        style={{
-          position: 'sticky',
-          top: 0,
-          zIndex: 100,
-          background: 'rgba(255,255,255,0.95)',
-          backdropFilter: 'blur(12px)',
-          borderBottom: '1px solid #E2E8F0',
-          padding: '0 24px',
-        }}
-      >
-        <div
-          style={{
-            maxWidth: 1280,
-            margin: '0 auto',
-            height: 68,
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'space-between',
-          }}
-        >
+      <nav className="mb-nav">
+        <div className="mb-nav-inner">
           {/* Logo */}
           <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
             <div
