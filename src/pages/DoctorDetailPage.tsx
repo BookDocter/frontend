@@ -185,7 +185,7 @@ export default function DoctorDetailPage({ navigate, doctorId }: Props) {
                 </div>
               </div>
               <div style={{ flex: 1, minWidth: 200 }}>
-                <h1 style={{ fontFamily: "'Poppins', sans-serif", fontSize: 26, fontWeight: 700, color: '#0F172A', margin: '0 0 4px', letterSpacing: '-0.3px' }}>{doctor.name}</h1>
+                <h1 style={{ fontFamily: "'Poppins', sans-serif", fontSize: 'clamp(22px, 4vw, 26px)', fontWeight: 700, color: '#0F172A', margin: '0 0 4px', letterSpacing: '-0.3px' }}>{doctor.name}</h1>
                 <p style={{ fontSize: 15, color: '#2F6FED', fontWeight: 600, margin: '0 0 12px' }}>{doctor.specialization} · {doctor.qualification || 'MBBS, MD'}</p>
 
                 <div style={{ display: 'flex', gap: 20, flexWrap: 'wrap', marginBottom: 16 }}>
@@ -208,7 +208,7 @@ export default function DoctorDetailPage({ navigate, doctorId }: Props) {
           </div>
 
           {/* About Section */}
-          <div style={{ background: '#fff', borderRadius: 16, border: '1px solid #E2E8F0', padding: 28, boxShadow: '0 1px 3px rgba(0,0,0,0.05)', marginBottom: 20 }}>
+          <div className="mb-detail-card" style={{ marginBottom: 20 }}>
             <h3 style={{ fontFamily: "'Poppins', sans-serif", fontSize: 18, fontWeight: 700, color: '#0F172A', marginBottom: 14 }}>Biography</h3>
             <p style={{ fontSize: 14, color: '#475569', lineHeight: 1.6, margin: '0 0 20px', whiteSpace: 'pre-line' }}>
               {doctor.bio || 'Dr. ' + doctor.name + ' is a verified specialist in ' + doctor.specialization + ' offering local virtual and in-clinic consultation bookings.'}
