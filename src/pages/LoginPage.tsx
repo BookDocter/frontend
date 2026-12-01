@@ -51,17 +51,7 @@ export default function LoginPage({ navigate }: Props) {
   })
 
   return (
-    <div
-      style={{
-        minHeight: '100vh',
-        background: 'linear-gradient(135deg, #EBF1FD 0%, #F0F9FF 50%, #F8FAFC 100%)',
-        display: 'flex',
-        flexDirection: 'column',
-        alignItems: 'center',
-        justifyContent: 'center',
-        padding: '40px 24px 120px',
-      }}
-    >
+    <div className="mb-auth-page">
       {/* Logo */}
       <div
         style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 32, cursor: 'pointer' }}
@@ -76,17 +66,7 @@ export default function LoginPage({ navigate }: Props) {
       </div>
 
       {/* Card */}
-      <div
-        style={{
-          background: '#fff',
-          borderRadius: 20,
-          padding: '44px 48px',
-          width: '100%',
-          maxWidth: 440,
-          boxShadow: '0 4px 12px rgba(0,0,0,0.06), 0 16px 40px rgba(0,0,0,0.06)',
-          border: '1px solid #E2E8F0',
-        }}
-      >
+      <div className="mb-auth-card" style={{ maxWidth: 440 }}>
         <div style={{ textAlign: 'center', marginBottom: 32 }}>
           <div
             style={{
