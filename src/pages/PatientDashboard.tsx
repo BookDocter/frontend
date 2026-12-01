@@ -265,7 +265,7 @@ export default function PatientDashboard({ navigate }: Props) {
         {activePage === 'appointments' && (
           <div>
             {/* Header */}
-            <div style={{ display: 'flex', alignItems: 'center', justifyContext: 'space-between', marginBottom: 28, flexWrap: 'wrap', gap: 12 }}>
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 28, flexWrap: 'wrap', gap: 12 }}>
               <div>
                 <h1 style={{ fontFamily: "'Poppins', sans-serif", fontSize: 26, fontWeight: 700, color: '#0F172A', margin: '0 0 4px', letterSpacing: '-0.3px' }}>My Appointments</h1>
                 <p style={{ fontSize: 14, color: '#64748B', margin: 0 }}>Manage and track your healthcare visits</p>
