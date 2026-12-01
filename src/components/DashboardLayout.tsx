@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react'
+import { useState, type ReactNode } from 'react'
 
 export interface DashboardNavItem {
   id: string
@@ -27,9 +27,48 @@ export default function DashboardLayout({
   onLogout,
   children,
 }: DashboardLayoutProps) {
+  const [drawerOpen, setDrawerOpen] = useState(false)
+
+  const handleNavClick = (id: string) => {
+    onSelectNav(id)
+    setDrawerOpen(false)
+  }
+
   return (
     <div className="mb-dashboard-shell">
-      <aside className="mb-sidebar">
+      <header className="mb-mobile-topbar">
+        <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+          <button
+            type="button"
+            aria-label="Open navigation menu"
+            onClick={() => setDrawerOpen(true)}
+            style={{
+              width: 38,
+              height: 38,
+              borderRadius: 8,
+              border: '1.5px solid #E2E8F0',
+              background: '#fff',
+              display: 'inline-flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              cursor: 'pointer',
+              color: '#0F172A',
+            }}
+          >
+            <svg width="18" height="18" fill="none" viewBox="0 0 24 24">
+              <path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+            </svg>
+          </button>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 8, cursor: 'pointer' }} onClick={onLogoClick}>
+            <div style={{ width: 28, height: 28, background: '#2F6FED', borderRadius: 7, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+              <svg width="16" height="16" fill="none" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16" stroke="#fff" strokeWidth="2.5" strokeLinecap="round" /></svg>
+            </div>
+            <span style={{ fontFamily: "'Poppins', sans-serif", fontWeight: 700, fontSize: 16, color: '#0F172A' }}>MediBook</span>
+          </div>
+        </div>
+      </header>
+
+      <aside className={`mb-sidebar${drawerOpen ? ' is-open' : ''}`}>
         <div
           style={{ padding: '20px 24px', borderBottom: '1px solid #E2E8F0', display: 'flex', alignItems: 'center', gap: 10, cursor: 'pointer' }}
           onClick={onLogoClick}
@@ -48,7 +87,7 @@ export default function DashboardLayout({
           {navItems.map((item) => (
             <button
               key={item.id}
-              onClick={() => onSelectNav(item.id)}
+              onClick={() => handleNavClick(item.id)}
               style={{
                 width: '100%',
                 display: 'flex',
