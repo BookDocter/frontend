@@ -240,25 +240,12 @@ export default function PatientDashboard({ navigate }: Props) {
               /* Appointment cards */
               <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
                 {filtered.map((apt) => (
-                  <div
-                    key={apt.id}
-                    style={{
-                      background: '#fff',
-                      borderRadius: 14,
-                      border: '1px solid #E2E8F0',
-                      padding: '20px 24px',
-                      display: 'flex',
-                      alignItems: 'center',
-                      gap: 16,
-                      boxShadow: '0 1px 3px rgba(0,0,0,0.04)',
-                      flexWrap: 'wrap',
-                    }}
-                  >
+                  <div key={apt.id} className="mb-appt-card">
                     <div style={{ width: 56, height: 56, borderRadius: 12, background: '#EBF1FD', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '1.5rem', flexShrink: 0 }}>
                       👨‍⚕️
                     </div>
 
-                    <div style={{ flex: 1, minWidth: 180 }}>
+                    <div style={{ flex: '1 1 180px', minWidth: 0 }}>
                       <div style={{ fontSize: 15, fontWeight: 700, color: '#0F172A', marginBottom: 2, fontFamily: "'Poppins', sans-serif" }}>{apt.doctorName}</div>
                       <div style={{ fontSize: 13, color: '#2F6FED', fontWeight: 500, marginBottom: 6 }}>{apt.doctorSpecialization}</div>
                       <div style={{ fontSize: 13, color: '#64748B' }}>"{apt.reason}"</div>
