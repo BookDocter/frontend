@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react'
 import type { Page } from '../App'
 import API from '../services/api'
 import { useAuth } from '../context/AuthContext'
+import DashboardLayout from '../components/DashboardLayout'
 
 interface Props {
   navigate: (p: Page, params?: { doctorId?: string }) => void
@@ -123,145 +124,72 @@ export default function PatientDashboard({ navigate }: Props) {
     ? user.name.split(' ').map(n => n[0]).join('').slice(0, 2).toUpperCase()
     : 'US'
 
+  const navItems = [
+    {
+      id: 'appointments',
+      label: 'My Appointments',
+      icon: <svg width="18" height="18" fill="none" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="3" stroke="currentColor" strokeWidth="2"/><path d="M3 9h18M8 2v4M16 2v4" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/></svg>,
+      badge: counts.pending,
+    },
+    {
+      id: 'profile',
+      label: 'My Profile',
+      icon: <svg width="18" height="18" fill="none" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4" stroke="currentColor" strokeWidth="2"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/></svg>,
+    },
+  ]
+
   return (
-    <div style={{ minHeight: '100vh', background: '#F8FAFC', display: 'flex' }}>
-      {/* Sidebar */}
-      <aside
-        style={{
-          width: 260,
-          background: '#fff',
-          borderRight: '1px solid #E2E8F0',
-          display: 'flex',
-          flexDirection: 'column',
-          flexShrink: 0,
-          position: 'sticky',
-          top: 0,
-          height: '100vh',
-          overflowY: 'auto',
-        }}
-      >
-        {/* Logo */}
-        <div style={{ padding: '20px 24px', borderBottom: '1px solid #E2E8F0', display: 'flex', alignItems: 'center', gap: 10, cursor: 'pointer' }} onClick={() => navigate('landing')}>
-          <div style={{ width: 32, height: 32, background: '#2F6FED', borderRadius: 8, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-            <svg width="18" height="18" fill="none" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16" stroke="#fff" strokeWidth="2.5" strokeLinecap="round" /></svg>
+    <DashboardLayout
+      onLogoClick={() => navigate('landing')}
+      navItems={navItems}
+      activeNav={activePage}
+      onSelectNav={(id) => setActivePage(id as 'appointments' | 'profile')}
+      onLogout={handleLogout}
+      userSlot={
+        <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+          <div style={{ width: 44, height: 44, borderRadius: '50%', background: 'linear-gradient(135deg, #2F6FED, #1E56C8)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 16, fontWeight: 700, color: '#fff', flexShrink: 0 }}>
+            {initials}
           </div>
-          <span style={{ fontFamily: "'Poppins', sans-serif", fontWeight: 700, fontSize: 18, color: '#0F172A' }}>MediBook</span>
-        </div>
-
-        {/* User info */}
-        <div style={{ padding: '20px 24px', borderBottom: '1px solid #E2E8F0' }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-            <div style={{ width: 44, height: 44, borderRadius: '50%', background: 'linear-gradient(135deg, #2F6FED, #1E56C8)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 16, fontWeight: 700, color: '#fff', flexShrink: 0 }}>
-              {initials}
-            </div>
-            <div>
-              <div style={{ fontSize: 14, fontWeight: 600, color: '#0F172A' }}>{user?.name || 'User'}</div>
-              <div style={{ fontSize: 12, color: '#64748B' }}>Patient Account</div>
-            </div>
+          <div style={{ minWidth: 0 }}>
+            <div style={{ fontSize: 14, fontWeight: 600, color: '#0F172A', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{user?.name || 'User'}</div>
+            <div style={{ fontSize: 12, color: '#64748B' }}>Patient Account</div>
           </div>
         </div>
-
-        {/* Nav */}
-        <nav style={{ flex: 1, padding: '12px 12px' }}>
-          {[
-            {
-              id: 'appointments',
-              label: 'My Appointments',
-              icon: <svg width="18" height="18" fill="none" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="3" stroke="currentColor" strokeWidth="2"/><path d="M3 9h18M8 2v4M16 2v4" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/></svg>,
-            },
-            {
-              id: 'profile',
-              label: 'My Profile',
-              icon: <svg width="18" height="18" fill="none" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4" stroke="currentColor" strokeWidth="2"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/></svg>,
-            },
-          ].map((item) => (
-            <button
-              key={item.id}
-              onClick={() => setActivePage(item.id as any)}
-              style={{
-                width: '100%',
-                display: 'flex',
-                alignItems: 'center',
-                gap: 12,
-                padding: '10px 14px',
-                borderRadius: 8,
-                border: 'none',
-                background: activePage === item.id ? '#EBF1FD' : 'transparent',
-                color: activePage === item.id ? '#2F6FED' : '#475569',
-                fontSize: 14,
-                fontWeight: activePage === item.id ? 600 : 400,
-                cursor: 'pointer',
-                fontFamily: "'Inter', sans-serif",
-                textAlign: 'left',
-                marginBottom: 2,
-                transition: 'all 0.15s',
-              }}
-            >
-              <span style={{ color: activePage === item.id ? '#2F6FED' : '#94A3B8' }}>{item.icon}</span>
-              {item.label}
-              {item.id === 'appointments' && counts.pending > 0 && (
-                <span style={{ marginLeft: 'auto', background: '#F59E0B', color: '#fff', fontSize: 11, fontWeight: 700, padding: '1px 7px', borderRadius: 20 }}>{counts.pending}</span>
-              )}
-            </button>
-          ))}
-
-          <button
-            onClick={handleLogout}
-            style={{
-              width: '100%',
-              display: 'flex',
-              alignItems: 'center',
-              gap: 12,
-              padding: '10px 14px',
-              borderRadius: 8,
-              border: 'none',
-              background: 'transparent',
-              color: '#EF4444',
-              fontSize: 14,
-              fontWeight: 500,
-              cursor: 'pointer',
-              fontFamily: "'Inter', sans-serif",
-              textAlign: 'left',
-              marginTop: 20,
-            }}
-          >
-            <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
-              <path strokeLinecap="round" strokeLinejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
-            </svg>
-            Logout
-          </button>
-        </nav>
-
-        {/* Book new */}
-        <div style={{ padding: '16px 12px', borderTop: '1px solid #E2E8F0' }}>
-          <button
-            onClick={() => navigate('doctors')}
-            style={{
-              width: '100%',
-              padding: '11px',
-              borderRadius: 8,
-              border: 'none',
-              background: 'linear-gradient(135deg, #2F6FED, #1E56C8)',
-              color: '#fff',
-              fontSize: 14,
-              fontWeight: 600,
-              cursor: 'pointer',
-              fontFamily: "'Inter', sans-serif",
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              gap: 8,
-              boxShadow: '0 2px 8px rgba(47,111,237,0.3)',
-            }}
-          >
-            <svg width="16" height="16" fill="none" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16" stroke="#fff" strokeWidth="2.5" strokeLinecap="round"/></svg>
-            Book New Appointment
-          </button>
-        </div>
-      </aside>
-
-      {/* Main content */}
-      <main style={{ flex: 1, padding: '32px', overflowY: 'auto', minWidth: 0 }}>
+      }
+      mobileHeaderAction={
+        <button
+          onClick={() => navigate('doctors')}
+          style={{ padding: '7px 12px', borderRadius: 8, border: 'none', background: '#2F6FED', color: '#fff', fontSize: 12, fontWeight: 600, cursor: 'pointer', fontFamily: "'Inter', sans-serif", whiteSpace: 'nowrap' }}
+        >
+          + Book
+        </button>
+      }
+      sidebarFooter={
+        <button
+          onClick={() => navigate('doctors')}
+          style={{
+            width: '100%',
+            padding: '11px',
+            borderRadius: 8,
+            border: 'none',
+            background: 'linear-gradient(135deg, #2F6FED, #1E56C8)',
+            color: '#fff',
+            fontSize: 14,
+            fontWeight: 600,
+            cursor: 'pointer',
+            fontFamily: "'Inter', sans-serif",
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            gap: 8,
+            boxShadow: '0 2px 8px rgba(47,111,237,0.3)',
+          }}
+        >
+          <svg width="16" height="16" fill="none" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16" stroke="#fff" strokeWidth="2.5" strokeLinecap="round"/></svg>
+          Book New Appointment
+        </button>
+      }
+    >
         {activePage === 'appointments' && (
           <div>
             {/* Header */}
@@ -442,7 +370,6 @@ export default function PatientDashboard({ navigate }: Props) {
             </div>
           </div>
         )}
-      </main>
-    </div>
+    </DashboardLayout>
   )
 }
