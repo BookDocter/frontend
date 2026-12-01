@@ -141,12 +141,13 @@ export default function RegisterPage({ navigate }: Props) {
               onClick={() => setRole(r)}
               style={{
                 flex: 1,
-                padding: '10px',
+                minWidth: 0,
+                padding: '10px 8px',
                 borderRadius: 8,
                 border: 'none',
                 background: role === r ? '#fff' : 'transparent',
                 color: role === r ? '#0F172A' : '#64748B',
-                fontSize: 14,
+                fontSize: 13,
                 fontWeight: role === r ? 600 : 500,
                 cursor: 'pointer',
                 fontFamily: "'Inter', sans-serif",
@@ -155,7 +156,8 @@ export default function RegisterPage({ navigate }: Props) {
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
-                gap: 8,
+                gap: 6,
+                whiteSpace: 'nowrap',
               }}
             >
               {r === 'patient' ? (
