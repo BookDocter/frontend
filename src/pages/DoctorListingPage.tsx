@@ -310,7 +310,7 @@ export default function DoctorListingPage({ navigate }: Props) {
                   <StarRating rating={doc.rating} />
                 </div>
 
-                <div style={{ padding: '14px 20px', borderTop: '1px solid #F1F5F9', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+                <div style={{ padding: '14px 20px', borderTop: '1px solid #F1F5F9', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 10, flexWrap: 'wrap' }}>
                   <div>
                     <span style={{ fontSize: 20, fontWeight: 700, color: '#0F172A', fontFamily: "'Poppins', sans-serif" }}>${doc.consultationFee}</span>
                     <span style={{ fontSize: 12, color: '#94A3B8', marginLeft: 3 }}>/visit</span>
