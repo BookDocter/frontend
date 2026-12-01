@@ -55,7 +55,8 @@ export default function ComponentLibrary({ navigate }: Props) {
   const [focused] = useState<string | null>(null)
 
   const inputStyle = (field: string, error?: boolean): React.CSSProperties => ({
-    width: 240,
+    width: '100%',
+    maxWidth: 240,
     padding: '10px 12px',
     borderRadius: 8,
     border: `1.5px solid ${error ? '#EF4444' : focused === field ? '#2F6FED' : '#E2E8F0'}`,
@@ -123,15 +124,15 @@ export default function ComponentLibrary({ navigate }: Props) {
         <Section title="Typography">
           <div style={{ background: '#fff', borderRadius: 12, padding: '28px', border: '1px solid #E2E8F0', display: 'flex', flexDirection: 'column', gap: 16 }}>
             {[
-              { label: 'Display / H1', style: { fontFamily: "'Poppins', sans-serif", fontSize: 48, fontWeight: 800, color: '#0F172A', letterSpacing: '-1px', lineHeight: 1.1 } },
-              { label: 'H2 Heading', style: { fontFamily: "'Poppins', sans-serif", fontSize: 32, fontWeight: 700, color: '#0F172A', letterSpacing: '-0.5px', lineHeight: 1.2 } },
+              { label: 'Display / H1', style: { fontFamily: "'Poppins', sans-serif", fontSize: 'clamp(28px, 6vw, 48px)', fontWeight: 800, color: '#0F172A', letterSpacing: '-1px', lineHeight: 1.1 } },
+              { label: 'H2 Heading', style: { fontFamily: "'Poppins', sans-serif", fontSize: 'clamp(22px, 4.5vw, 32px)', fontWeight: 700, color: '#0F172A', letterSpacing: '-0.5px', lineHeight: 1.2 } },
               { label: 'H3 Section', style: { fontFamily: "'Poppins', sans-serif", fontSize: 22, fontWeight: 600, color: '#0F172A', lineHeight: 1.3 } },
               { label: 'Body Large', style: { fontSize: 16, color: '#475569', lineHeight: 1.7 } },
               { label: 'Body', style: { fontSize: 14, color: '#475569', lineHeight: 1.65 } },
               { label: 'Caption', style: { fontSize: 12, color: '#94A3B8', lineHeight: 1.5 } },
               { label: 'Label', style: { fontSize: 12, fontWeight: 600, color: '#374151', textTransform: 'uppercase' as const, letterSpacing: '0.5px' } },
             ].map((t) => (
-              <div key={t.label} style={{ display: 'flex', alignItems: 'baseline', gap: 20, borderBottom: '1px solid #F1F5F9', paddingBottom: 12 }}>
+              <div key={t.label} className="mb-comp-type-row">
                 <span style={{ fontSize: 11, color: '#94A3B8', width: 120, flexShrink: 0, fontFamily: 'monospace', paddingTop: 4 }}>{t.label}</span>
                 <span style={t.style}>MediBook Healthcare</span>
               </div>
