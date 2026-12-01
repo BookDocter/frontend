@@ -1,7 +1,8 @@
-import React, { useState, useEffect } from 'react'
+import { useState, useEffect } from 'react'
 import type { Page } from '../App'
 import API from '../services/api'
 import { useAuth } from '../context/AuthContext'
+import DashboardLayout from '../components/DashboardLayout'
 
 interface Props {
   navigate: (p: Page) => void
@@ -25,7 +26,7 @@ export interface DoctorDto {
 }
 
 export default function AdminDashboard({ navigate }: Props) {
-  const { user, logout, showToast } = useAuth()
+  const { logout, showToast } = useAuth()
   const [activeNav, setActiveNav] = useState<'overview' | 'approvals' | 'users'>('overview')
   
   // Data lists
@@ -136,88 +137,22 @@ export default function AdminDashboard({ navigate }: Props) {
   ]
 
   return (
-    <div style={{ minHeight: '100vh', background: '#F8FAFC', display: 'flex' }}>
-      {/* Sidebar */}
-      <aside style={{ width: 260, background: '#fff', borderRight: '1px solid #E2E8F0', display: 'flex', flexDirection: 'column', flexShrink: 0, position: 'sticky', top: 0, height: '100vh', overflowY: 'auto' }}>
-        <div style={{ padding: '20px 24px', borderBottom: '1px solid #E2E8F0', display: 'flex', alignItems: 'center', gap: 10, cursor: 'pointer' }} onClick={() => navigate('landing')}>
-          <div style={{ width: 32, height: 32, background: '#2F6FED', borderRadius: 8, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-            <svg width="18" height="18" fill="none" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16" stroke="#fff" strokeWidth="2.5" strokeLinecap="round" /></svg>
-          </div>
-          <span style={{ fontFamily: "'Poppins', sans-serif", fontWeight: 700, fontSize: 18, color: '#0F172A' }}>MediBook</span>
-        </div>
-
-        <div style={{ padding: '16px 24px', borderBottom: '1px solid #E2E8F0' }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-            <div style={{ width: 40, height: 40, borderRadius: '50%', background: 'linear-gradient(135deg, #7C3AED, #5B21B6)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 14, fontWeight: 700, color: '#fff' }}>AD</div>
-            <div>
-              <div style={{ fontSize: 13, fontWeight: 600, color: '#0F172A' }}>System Admin</div>
-              <div style={{ fontSize: 11, background: '#F3F0FF', color: '#7C3AED', padding: '2px 8px', borderRadius: 20, fontWeight: 600, display: 'inline-block', marginTop: 2 }}>Administrator</div>
-            </div>
+    <DashboardLayout
+      onLogoClick={() => navigate('landing')}
+      navItems={navItems.map((item) => ({ ...item, badgeColor: '#EF4444' }))}
+      activeNav={activeNav}
+      onSelectNav={(id) => setActiveNav(id as 'overview' | 'approvals' | 'users')}
+      onLogout={handleLogout}
+      userSlot={
+        <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+          <div style={{ width: 40, height: 40, borderRadius: '50%', background: 'linear-gradient(135deg, #7C3AED, #5B21B6)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 14, fontWeight: 700, color: '#fff', flexShrink: 0 }}>AD</div>
+          <div>
+            <div style={{ fontSize: 13, fontWeight: 600, color: '#0F172A' }}>System Admin</div>
+            <div style={{ fontSize: 11, background: '#F3F0FF', color: '#7C3AED', padding: '2px 8px', borderRadius: 20, fontWeight: 600, display: 'inline-block', marginTop: 2 }}>Administrator</div>
           </div>
         </div>
-
-        <nav style={{ flex: 1, padding: '12px 12px' }}>
-          {navItems.map((item) => (
-            <button
-              key={item.id}
-              onClick={() => setActiveNav(item.id as any)}
-              style={{
-                width: '100%',
-                display: 'flex',
-                alignItems: 'center',
-                gap: 12,
-                padding: '10px 14px',
-                borderRadius: 8,
-                border: 'none',
-                background: activeNav === item.id ? '#EBF1FD' : 'transparent',
-                color: activeNav === item.id ? '#2F6FED' : '#475569',
-                fontSize: 14,
-                fontWeight: activeNav === item.id ? 600 : 400,
-                cursor: 'pointer',
-                fontFamily: "'Inter', sans-serif",
-                textAlign: 'left',
-                marginBottom: 2,
-                transition: 'all 0.15s',
-              }}
-            >
-              <span style={{ color: activeNav === item.id ? '#2F6FED' : '#94A3B8' }}>{item.icon}</span>
-              {item.label}
-              {'badge' in item && (item as any).badge > 0 && (
-                <span style={{ marginLeft: 'auto', background: '#EF4444', color: '#fff', fontSize: 11, fontWeight: 700, padding: '1px 7px', borderRadius: 20 }}>{(item as any).badge}</span>
-              )}
-            </button>
-          ))}
-
-          <button
-            onClick={handleLogout}
-            style={{
-              width: '100%',
-              display: 'flex',
-              alignItems: 'center',
-              gap: 12,
-              padding: '10px 14px',
-              borderRadius: 8,
-              border: 'none',
-              background: 'transparent',
-              color: '#EF4444',
-              fontSize: 14,
-              fontWeight: 500,
-              cursor: 'pointer',
-              fontFamily: "'Inter', sans-serif",
-              textAlign: 'left',
-              marginTop: 20,
-            }}
-          >
-            <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
-              <path strokeLinecap="round" strokeLinejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
-            </svg>
-            Logout
-          </button>
-        </nav>
-      </aside>
-
-      {/* Main content viewport */}
-      <main style={{ flex: 1, padding: '32px', overflowY: 'auto', minWidth: 0 }}>
+      }
+    >
         {/* VIEW 1: Overview */}
         {activeNav === 'overview' && (
           <div>
@@ -415,7 +350,6 @@ export default function AdminDashboard({ navigate }: Props) {
             </div>
           </div>
         )}
-      </main>
-    </div>
+    </DashboardLayout>
   )
 }
