@@ -163,7 +163,7 @@ export default function DoctorDetailPage({ navigate, doctorId }: Props) {
         </div>
       </nav>
 
-      <div style={{ maxWidth: 1280, margin: '0 auto', padding: '32px 24px 120px', display: 'grid', gridTemplateColumns: '1fr 400px', gap: 32, alignItems: 'start' }}>
+      <div className="mb-detail-grid">
         {/* Left column: Profile Details */}
         <div>
           <div style={{ background: '#fff', borderRadius: 16, padding: '28px', border: '1px solid #E2E8F0', marginBottom: 20, boxShadow: '0 1px 3px rgba(0,0,0,0.05)' }}>
