@@ -940,16 +940,9 @@ export default function LandingPage({ navigate }: Props) {
       </section>
 
       {/* Footer */}
-      <footer style={{ background: '#0F172A', padding: '64px 24px 40px' }}>
+      <footer className="mb-footer">
         <div style={{ maxWidth: 1280, margin: '0 auto' }}>
-          <div
-            style={{
-              display: 'grid',
-              gridTemplateColumns: '2fr 1fr 1fr 1fr',
-              gap: 48,
-              marginBottom: 48,
-            }}
-          >
+          <div className="mb-footer-grid">
             <div>
               <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 16 }}>
                 <div
