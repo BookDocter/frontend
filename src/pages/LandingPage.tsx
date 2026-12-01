@@ -430,27 +430,19 @@ export default function LandingPage({ navigate }: Props) {
             <h1
               style={{
                 fontFamily: "'Poppins', sans-serif",
-                fontSize: 'clamp(36px, 5vw, 60px)',
+                fontSize: 'clamp(32px, 5vw, 60px)',
                 fontWeight: 800,
-                lineHeight: 1.1,
+                lineHeight: 1.12,
                 color: '#0F172A',
-                margin: '0 0 20px',
-                letterSpacing: '-1px',
+                margin: '0 0 18px',
+                letterSpacing: '-0.8px',
               }}
             >
               Your Health,{' '}
               <span style={{ color: '#2F6FED' }}>Our Priority</span>
             </h1>
 
-            <p
-              style={{
-                fontSize: 18,
-                lineHeight: 1.7,
-                color: '#475569',
-                margin: '0 0 40px',
-                maxWidth: 480,
-              }}
-            >
+            <p className="mb-hero-subtitle">
               Book appointments with top-rated specialists in minutes. Real-time availability,
               instant confirmation, and care that comes to you.
             </p>
