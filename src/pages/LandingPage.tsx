@@ -860,16 +860,7 @@ export default function LandingPage({ navigate }: Props) {
       </section>
 
       {/* CTA Banner */}
-      <section
-        style={{
-          margin: '0 24px 96px',
-          borderRadius: 24,
-          background: 'linear-gradient(135deg, #2F6FED 0%, #1E56C8 100%)',
-          padding: '64px 80px',
-          position: 'relative',
-          overflow: 'hidden',
-        }}
-      >
+      <section className="mb-cta-banner">
         <div
           style={{
             position: 'absolute',
