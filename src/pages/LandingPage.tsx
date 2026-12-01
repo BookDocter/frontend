@@ -448,53 +448,35 @@ export default function LandingPage({ navigate }: Props) {
             </p>
 
             {/* Search bar */}
-            <div
-              style={{
-                display: 'flex',
-                gap: 0,
-                background: '#fff',
-                borderRadius: 12,
-                border: '1.5px solid #E2E8F0',
-                boxShadow: '0 4px 24px rgba(0,0,0,0.08)',
-                overflow: 'hidden',
-                marginBottom: 32,
-              }}
-            >
-              <div style={{ display: 'flex', alignItems: 'center', padding: '0 16px', borderRight: '1.5px solid #E2E8F0' }}>
-                <svg width="18" height="18" fill="none" viewBox="0 0 24 24">
-                  <circle cx="11" cy="11" r="7" stroke="#94A3B8" strokeWidth="2" />
-                  <path d="M20 20l-3-3" stroke="#94A3B8" strokeWidth="2" strokeLinecap="round" />
-                </svg>
+            <div className="mb-hero-search">
+              <div className="mb-hero-search-input-wrap">
+                <div style={{ display: 'flex', alignItems: 'center', padding: '0 14px', borderRight: '1.5px solid #E2E8F0' }}>
+                  <svg width="18" height="18" fill="none" viewBox="0 0 24 24">
+                    <circle cx="11" cy="11" r="7" stroke="#94A3B8" strokeWidth="2" />
+                    <path d="M20 20l-3-3" stroke="#94A3B8" strokeWidth="2" strokeLinecap="round" />
+                  </svg>
+                </div>
+                <input
+                  type="text"
+                  placeholder="Search doctors, specialties..."
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  style={{
+                    flex: 1,
+                    minWidth: 0,
+                    padding: '15px 14px',
+                    border: 'none',
+                    outline: 'none',
+                    fontSize: 15,
+                    color: '#0F172A',
+                    background: 'transparent',
+                    fontFamily: "'Inter', sans-serif",
+                  }}
+                />
               </div>
-              <input
-                type="text"
-                placeholder="Search doctors, specialties..."
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                style={{
-                  flex: 1,
-                  padding: '16px 16px',
-                  border: 'none',
-                  outline: 'none',
-                  fontSize: 15,
-                  color: '#0F172A',
-                  background: 'transparent',
-                  fontFamily: "'Inter', sans-serif",
-                }}
-              />
               <button
                 onClick={() => navigate('doctors')}
-                style={{
-                  padding: '14px 28px',
-                  background: '#2F6FED',
-                  border: 'none',
-                  color: '#fff',
-                  fontSize: 15,
-                  fontWeight: 600,
-                  cursor: 'pointer',
-                  fontFamily: "'Inter', sans-serif",
-                  whiteSpace: 'nowrap',
-                }}
+                className="mb-hero-search-btn"
                 onMouseOver={(e) => {
                   e.currentTarget.style.background = '#1E56C8'
                 }}
