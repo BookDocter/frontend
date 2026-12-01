@@ -461,6 +461,9 @@ export default function LandingPage({ navigate }: Props) {
                   placeholder="Search doctors, specialties..."
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter') navigate('doctors')
+                  }}
                   style={{
                     flex: 1,
                     minWidth: 0,
@@ -489,7 +492,7 @@ export default function LandingPage({ navigate }: Props) {
             </div>
 
             {/* Trust indicators */}
-            <div style={{ display: 'flex', gap: 32, flexWrap: 'wrap' }}>
+            <div className="mb-hero-stats">
               {[
                 { val: '50K+', label: 'Patients served' },
                 { val: '2,400+', label: 'Verified doctors' },
