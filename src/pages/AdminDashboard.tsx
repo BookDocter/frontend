@@ -276,7 +276,45 @@ export default function AdminDashboard({ navigate }: Props) {
             </div>
 
             <div style={{ background: '#fff', borderRadius: 14, border: '1px solid #E2E8F0', overflow: 'hidden', boxShadow: '0 1px 3px rgba(0,0,0,0.04)' }}>
-              <div style={{ overflowX: 'auto' }}>
+              <div className="mb-cards-mobile">
+                {filteredUsers.map((item) => (
+                  <div key={item.id} style={{ border: '1px solid #E2E8F0', borderRadius: 12, padding: 14, display: 'flex', flexDirection: 'column', gap: 10 }}>
+                    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 10, flexWrap: 'wrap' }}>
+                      <div style={{ display: 'flex', alignItems: 'center', gap: 10, minWidth: 0 }}>
+                        <div style={{ width: 36, height: 36, borderRadius: '50%', background: item.role === 'doctor' ? '#EBF1FD' : '#F0FDF4', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 13, fontWeight: 700, color: item.role === 'doctor' ? '#2F6FED' : '#065F46', flexShrink: 0 }}>
+                          {item.name.split(' ').map((n) => n[0]).join('').slice(0, 2)}
+                        </div>
+                        <div style={{ minWidth: 0 }}>
+                          <div style={{ fontSize: 14, fontWeight: 600, color: '#0F172A' }}>{item.name}</div>
+                          {item.specialty && <div style={{ fontSize: 12, color: '#94A3B8' }}>{item.specialty}</div>}
+                        </div>
+                      </div>
+                      <span style={{ display: 'inline-block', padding: '3px 10px', borderRadius: 20, background: item.role === 'doctor' ? '#EBF1FD' : '#F0FDF4', color: item.role === 'doctor' ? '#2F6FED' : '#065F46', fontSize: 12, fontWeight: 600, textTransform: 'capitalize' }}>{item.role}</span>
+                    </div>
+                    <div style={{ fontSize: 13, color: '#475569', wordBreak: 'break-word' }}>{item.email}</div>
+                    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8, flexWrap: 'wrap', paddingTop: 6, borderTop: '1px solid #F1F5F9' }}>
+                      <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5, padding: '3px 10px', borderRadius: 20, background: item.isApproved ? '#D1FAE5' : '#FEF3C7', color: item.isApproved ? '#065F46' : '#92400E', fontSize: 12, fontWeight: 600 }}>
+                        <span style={{ width: 6, height: 6, borderRadius: '50%', background: item.isApproved ? '#10B981' : '#F59E0B' }} />
+                        {item.isApproved ? 'Verified & Active' : 'Pending Verification'}
+                      </span>
+                      {item.role === 'doctor' ? (
+                        <button
+                          onClick={() => handleRemoveDoctor(item.id)}
+                          style={{ padding: '6px 12px', borderRadius: 6, border: 'none', background: '#FEE2E2', color: '#991B1B', fontSize: 12, fontWeight: 600, cursor: 'pointer', fontFamily: "'Inter', sans-serif" }}
+                        >
+                          Remove Partner
+                        </button>
+                      ) : (
+                        <span style={{ fontSize: 12, color: '#94A3B8', fontStyle: 'italic' }}>System Seed Account</span>
+                      )}
+                    </div>
+                  </div>
+                ))}
+                {filteredUsers.length === 0 && (
+                  <div style={{ padding: '32px 16px', textAlign: 'center', fontSize: 14, color: '#94A3B8' }}>No user records match search parameters</div>
+                )}
+              </div>
+              <div className="mb-table-desktop" style={{ overflowX: 'auto' }}>
                 <table style={{ width: '100%', borderCollapse: 'collapse' }}>
                   <thead>
                     <tr style={{ background: '#F8FAFC' }}>
