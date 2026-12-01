@@ -142,7 +142,7 @@ export default function DoctorDetailPage({ navigate, doctorId }: Props) {
   return (
     <div style={{ minHeight: '100vh', background: '#F8FAFC' }}>
       {/* Navbar */}
-      <nav style={{ background: '#fff', borderBottom: '1px solid #E2E8F0', padding: '0 24px' }}>
+      <nav className="mb-nav" style={{ position: 'static' }}>
         <div style={{ maxWidth: 1280, margin: '0 auto', height: 64, display: 'flex', alignItems: 'center', gap: 16 }}>
           <button
             onClick={() => navigate('doctors')}
