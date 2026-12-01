@@ -179,7 +179,7 @@ export default function RegisterPage({ navigate }: Props) {
 
         <form onSubmit={handleSubmit}>
           {/* Name row */}
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12, marginBottom: 14 }}>
+          <div className="mb-auth-name-grid">
             {['firstName', 'lastName'].map((field) => (
               <div key={field}>
                 <label style={{ display: 'block', fontSize: 13, fontWeight: 500, color: '#374151', marginBottom: 6 }}>
