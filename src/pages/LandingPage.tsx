@@ -1010,7 +1010,7 @@ export default function LandingPage({ navigate }: Props) {
             <p style={{ fontSize: 13, color: '#475569', margin: 0 }}>
               © 2025 MediBook Inc. All rights reserved.
             </p>
-            <div style={{ display: 'flex', gap: 20 }}>
+            <div className="mb-footer-links">
               {['Privacy Policy', 'Terms of Service', 'Cookie Policy'].map((l) => (
                 <a key={l} href="#" style={{ fontSize: 13, color: '#475569', textDecoration: 'none' }}>
                   {l}
