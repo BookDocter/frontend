@@ -688,7 +688,7 @@ export default function LandingPage({ navigate }: Props) {
       </section>
 
       {/* Top Doctors */}
-      <section style={{ padding: '96px 24px' }}>
+      <section className="mb-section">
         <div style={{ maxWidth: 1280, margin: '0 auto' }}>
           <div
             style={{
@@ -741,13 +741,7 @@ export default function LandingPage({ navigate }: Props) {
             </button>
           </div>
 
-          <div
-            style={{
-              display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))',
-              gap: 24,
-            }}
-          >
+          <div className="mb-doctors-grid">
             {(dbDoctors.length > 0 ? dbDoctors : doctors).map((doc) => {
               const docId = 'userId' in doc ? doc.userId : null
               const isAvailable = 'userId' in doc 
