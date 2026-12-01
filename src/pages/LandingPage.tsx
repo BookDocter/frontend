@@ -4,7 +4,7 @@ import { useAuth } from '../context/AuthContext'
 import API from '../services/api'
 
 interface Props {
-  navigate: (p: Page) => void
+  navigate: (p: Page, extraParams?: { doctorId?: string }) => void
 }
 
 const doctors = [
