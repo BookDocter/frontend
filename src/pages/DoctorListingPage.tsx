@@ -199,7 +199,7 @@ export default function DoctorListingPage({ navigate }: Props) {
         </div>
 
         {/* Filters row */}
-        <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 28, flexWrap: 'wrap' }}>
+        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12, marginBottom: 24, flexWrap: 'wrap' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
             <span style={{ fontSize: 13, fontWeight: 500, color: '#475569' }}>Sort by:</span>
             <select
@@ -214,7 +214,7 @@ export default function DoctorListingPage({ navigate }: Props) {
             </select>
           </div>
 
-          <div style={{ marginLeft: 'auto', fontSize: 13, color: '#94A3B8' }}>
+          <div style={{ fontSize: 13, color: '#94A3B8' }}>
             Showing {doctors.length} doctors
           </div>
         </div>
