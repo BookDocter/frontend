@@ -107,7 +107,7 @@ export default function DoctorListingPage({ navigate }: Props) {
           </div>
 
           {/* Search */}
-          <div style={{ flex: 1, maxWidth: 480, display: 'flex', alignItems: 'center', gap: 0, background: '#F8FAFC', border: '1.5px solid #E2E8F0', borderRadius: 10, padding: '0 12px', overflow: 'hidden' }}>
+          <div className="mb-listing-search">
             <svg width="16" height="16" fill="none" viewBox="0 0 24 24">
               <circle cx="11" cy="11" r="7" stroke="#94A3B8" strokeWidth="2" />
               <path d="M20 20l-3-3" stroke="#94A3B8" strokeWidth="2" strokeLinecap="round" />
@@ -117,7 +117,7 @@ export default function DoctorListingPage({ navigate }: Props) {
               placeholder="Search doctors by name..."
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              style={{ flex: 1, padding: '10px 10px', border: 'none', outline: 'none', fontSize: 14, background: 'transparent', fontFamily: "'Inter', sans-serif", color: '#0F172A' }}
+              style={{ flex: 1, minWidth: 0, padding: '10px 10px', border: 'none', outline: 'none', fontSize: 14, background: 'transparent', fontFamily: "'Inter', sans-serif", color: '#0F172A' }}
             />
           </div>
 
