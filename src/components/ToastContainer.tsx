@@ -1,4 +1,3 @@
-import React from 'react';
 import { useAuth } from '../context/AuthContext';
 
 export default function ToastContainer() {
@@ -7,18 +6,7 @@ export default function ToastContainer() {
   if (toasts.length === 0) return null;
 
   return (
-    <div
-      style={{
-        position: 'fixed',
-        bottom: 24,
-        right: 24,
-        zIndex: 10000,
-        display: 'flex',
-        flexDirection: 'column',
-        gap: 12,
-        maxWidth: 350,
-      }}
-    >
+    <div className="mb-toast-container">
       {toasts.map((t) => (
         <div
           key={t.id}
