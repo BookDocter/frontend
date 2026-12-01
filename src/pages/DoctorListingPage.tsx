@@ -235,7 +235,7 @@ export default function DoctorListingPage({ navigate }: Props) {
           </div>
         ) : (
           /* Doctor grid */
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(300px, 1fr))', gap: 20 }}>
+          <div className="mb-listing-grid">
             {sortedDoctors.map((doc) => (
               <div
                 key={doc.userId}
