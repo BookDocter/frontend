@@ -302,8 +302,8 @@ export default function PatientDashboard({ navigate }: Props) {
         {activePage === 'profile' && (
           <div>
             <h1 style={{ fontFamily: "'Poppins', sans-serif", fontSize: 26, fontWeight: 700, color: '#0F172A', margin: '0 0 28px', letterSpacing: '-0.3px' }}>My Profile</h1>
-            <div style={{ background: '#fff', borderRadius: 16, border: '1px solid #E2E8F0', padding: '28px', maxWidth: 640 }}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: 20, marginBottom: 28, paddingBottom: 24, borderBottom: '1px solid #E2E8F0' }}>
+            <div className="mb-profile-card">
+              <div className="mb-profile-header">
                 <div style={{ width: 72, height: 72, borderRadius: '50%', background: 'linear-gradient(135deg, #2F6FED, #1E56C8)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 24, fontWeight: 700, color: '#fff' }}>
                   {initials}
                 </div>
@@ -319,9 +319,9 @@ export default function PatientDashboard({ navigate }: Props) {
                 { label: 'Phone Number', val: user?.phone || 'N/A' },
                 { label: 'Registered On', val: user?.createdAt ? new Date(user.createdAt).toLocaleDateString() : 'N/A' },
               ].map((field) => (
-                <div key={field.label} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '14px 0', borderBottom: '1px solid #F1F5F9' }}>
-                  <span style={{ fontSize: 13, fontWeight: 500, color: '#64748B', width: 160 }}>{field.label}</span>
-                  <span style={{ fontSize: 14, color: '#0F172A', fontWeight: 500 }}>{field.val}</span>
+                <div key={field.label} className="mb-profile-row">
+                  <span style={{ fontSize: 13, fontWeight: 500, color: '#64748B', width: 160, flexShrink: 0 }}>{field.label}</span>
+                  <span className="mb-profile-value">{field.val}</span>
                 </div>
               ))}
             </div>
