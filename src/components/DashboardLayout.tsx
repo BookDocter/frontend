@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from 'react'
+import { useState, useEffect, type ReactNode } from 'react'
 
 export interface DashboardNavItem {
   id: string
@@ -28,6 +28,15 @@ export default function DashboardLayout({
   children,
 }: DashboardLayoutProps) {
   const [drawerOpen, setDrawerOpen] = useState(false)
+
+  useEffect(() => {
+    if (!drawerOpen) return
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setDrawerOpen(false)
+    }
+    window.addEventListener('keydown', onKeyDown)
+    return () => window.removeEventListener('keydown', onKeyDown)
+  }, [drawerOpen])
 
   const handleNavClick = (id: string) => {
     onSelectNav(id)
@@ -68,6 +77,10 @@ export default function DashboardLayout({
         </div>
       </header>
 
+      {drawerOpen && (
+        <div className="mb-sidebar-backdrop" onClick={() => setDrawerOpen(false)} aria-hidden="true" />
+      )}
+
       <aside className={`mb-sidebar${drawerOpen ? ' is-open' : ''}`}>
         <div
           style={{ padding: '20px 24px', borderBottom: '1px solid #E2E8F0', display: 'flex', alignItems: 'center', gap: 10, cursor: 'pointer' }}
@@ -77,6 +90,19 @@ export default function DashboardLayout({
             <svg width="18" height="18" fill="none" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16" stroke="#fff" strokeWidth="2.5" strokeLinecap="round" /></svg>
           </div>
           <span style={{ fontFamily: "'Poppins', sans-serif", fontWeight: 700, fontSize: 18, color: '#0F172A' }}>MediBook</span>
+          <button
+            type="button"
+            className="mb-sidebar-close"
+            aria-label="Close navigation menu"
+            onClick={(e) => {
+              e.stopPropagation()
+              setDrawerOpen(false)
+            }}
+          >
+            <svg width="16" height="16" fill="none" viewBox="0 0 24 24">
+              <path d="M18 6L6 18M6 6l12 12" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+            </svg>
+          </button>
         </div>
 
         <div style={{ padding: '18px 24px', borderBottom: '1px solid #E2E8F0' }}>
