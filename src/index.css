@@ -81,3 +81,16 @@ img {
     transform: translateY(0) scale(1);
   }
 }
+
+.show-mobile {
+  display: none !important;
+}
+
+@media (max-width: 767px) {
+  .hidden-mobile {
+    display: none !important;
+  }
+  .show-mobile {
+    display: inline-flex !important;
+  }
+}
