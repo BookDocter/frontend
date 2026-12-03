@@ -1,4 +1,5 @@
 import { useState, useEffect, type ReactNode } from 'react'
+import ThemeToggle from './ThemeToggle'
 
 export interface DashboardNavItem {
   id: string
@@ -35,11 +36,16 @@ export default function DashboardLayout({
 
   useEffect(() => {
     if (!drawerOpen) return
+    const previousOverflow = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') setDrawerOpen(false)
     }
     window.addEventListener('keydown', onKeyDown)
-    return () => window.removeEventListener('keydown', onKeyDown)
+    return () => {
+      document.body.style.overflow = previousOverflow
+      window.removeEventListener('keydown', onKeyDown)
+    }
   }, [drawerOpen])
 
   const handleNavClick = (id: string) => {
@@ -59,13 +65,13 @@ export default function DashboardLayout({
               width: 38,
               height: 38,
               borderRadius: 8,
-              border: '1.5px solid #E2E8F0',
-              background: '#fff',
+              border: '1.5px solid var(--mb-border)',
+              background: 'var(--mb-surface)',
               display: 'inline-flex',
               alignItems: 'center',
               justifyContent: 'center',
               cursor: 'pointer',
-              color: '#0F172A',
+              color: 'var(--mb-text)',
             }}
           >
             <svg width="18" height="18" fill="none" viewBox="0 0 24 24">
@@ -76,11 +82,38 @@ export default function DashboardLayout({
             <div style={{ width: 28, height: 28, background: '#2F6FED', borderRadius: 7, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
               <svg width="16" height="16" fill="none" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16" stroke="#fff" strokeWidth="2.5" strokeLinecap="round" /></svg>
             </div>
-            <span style={{ fontFamily: "'Poppins', sans-serif", fontWeight: 700, fontSize: 16, color: '#0F172A' }}>MediBook</span>
+            <span style={{ fontFamily: "'Poppins', sans-serif", fontWeight: 700, fontSize: 16, color: 'var(--mb-text)' }}>MediBook</span>
           </div>
         </div>
-        {mobileHeaderAction}
+        <div className="mb-topbar-right">
+          <ThemeToggle compact />
+          {mobileHeaderAction}
+        </div>
       </header>
+
+      <div className="mb-mobile-tabs" role="tablist" aria-label="Dashboard sections">
+        {navItems.map((item) => {
+          const isActive = activeNav === item.id
+          return (
+            <button
+              key={item.id}
+              type="button"
+              role="tab"
+              aria-selected={isActive}
+              onClick={() => handleNavClick(item.id)}
+              className={`mb-mobile-tab-btn${isActive ? ' is-active' : ''}`}
+            >
+              <span style={{ display: 'flex', alignItems: 'center', color: isActive ? '#2F6FED' : '#64748B' }}>{item.icon}</span>
+              <span>{item.label}</span>
+              {item.badge !== undefined && item.badge > 0 && (
+                <span style={{ background: item.badgeColor || '#F59E0B', color: '#fff', fontSize: 11, fontWeight: 700, padding: '1px 6px', borderRadius: 20 }}>
+                  {item.badge}
+                </span>
+              )}
+            </button>
+          )
+        })}
+      </div>
 
       {drawerOpen && (
         <div className="mb-sidebar-backdrop" onClick={() => setDrawerOpen(false)} aria-hidden="true" />
@@ -88,13 +121,13 @@ export default function DashboardLayout({
 
       <aside className={`mb-sidebar${drawerOpen ? ' is-open' : ''}`}>
         <div
-          style={{ padding: '20px 24px', borderBottom: '1px solid #E2E8F0', display: 'flex', alignItems: 'center', gap: 10, cursor: 'pointer' }}
+          style={{ padding: '20px 24px', borderBottom: '1px solid var(--mb-border)', display: 'flex', alignItems: 'center', gap: 10, cursor: 'pointer' }}
           onClick={onLogoClick}
         >
           <div style={{ width: 32, height: 32, background: '#2F6FED', borderRadius: 8, display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
             <svg width="18" height="18" fill="none" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16" stroke="#fff" strokeWidth="2.5" strokeLinecap="round" /></svg>
           </div>
-          <span style={{ fontFamily: "'Poppins', sans-serif", fontWeight: 700, fontSize: 18, color: '#0F172A' }}>MediBook</span>
+          <span style={{ fontFamily: "'Poppins', sans-serif", fontWeight: 700, fontSize: 18, color: 'var(--mb-text)' }}>MediBook</span>
           <button
             type="button"
             className="mb-sidebar-close"
@@ -110,7 +143,7 @@ export default function DashboardLayout({
           </button>
         </div>
 
-        <div style={{ padding: '18px 24px', borderBottom: '1px solid #E2E8F0' }}>
+        <div style={{ padding: '18px 24px', borderBottom: '1px solid var(--mb-border)' }}>
           {userSlot}
         </div>
 
@@ -127,8 +160,8 @@ export default function DashboardLayout({
                 padding: '10px 14px',
                 borderRadius: 8,
                 border: 'none',
-                background: activeNav === item.id ? '#EBF1FD' : 'transparent',
-                color: activeNav === item.id ? '#2F6FED' : '#475569',
+                background: activeNav === item.id ? 'var(--mb-primary-soft)' : 'transparent',
+                color: activeNav === item.id ? '#3B82F6' : 'var(--mb-text-secondary)',
                 fontSize: 14,
                 fontWeight: activeNav === item.id ? 600 : 400,
                 cursor: 'pointer',
@@ -138,7 +171,7 @@ export default function DashboardLayout({
                 transition: 'all 0.15s',
               }}
             >
-              <span style={{ color: activeNav === item.id ? '#2F6FED' : '#94A3B8', display: 'flex', alignItems: 'center' }}>{item.icon}</span>
+              <span style={{ color: activeNav === item.id ? '#3B82F6' : 'var(--mb-text-subtle)', display: 'flex', alignItems: 'center' }}>{item.icon}</span>
               <span>{item.label}</span>
               {item.badge !== undefined && item.badge > 0 && (
                 <span style={{ marginLeft: 'auto', background: item.badgeColor || '#F59E0B', color: '#fff', fontSize: 11, fontWeight: 700, padding: '1px 7px', borderRadius: 20 }}>
@@ -147,6 +180,11 @@ export default function DashboardLayout({
               )}
             </button>
           ))}
+
+          <div style={{ padding: '12px 4px 4px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8 }}>
+            <span style={{ fontSize: 12, fontWeight: 600, color: 'var(--mb-text-muted)', paddingLeft: 10 }}>Appearance</span>
+            <ThemeToggle />
+          </div>
 
           <button
             onClick={() => {
@@ -178,7 +216,7 @@ export default function DashboardLayout({
           </button>
         </nav>
         {sidebarFooter && (
-          <div style={{ padding: '16px 12px', borderTop: '1px solid #E2E8F0' }}>
+          <div style={{ padding: '16px 12px', borderTop: '1px solid var(--mb-border)' }}>
             {sidebarFooter}
           </div>
         )}
