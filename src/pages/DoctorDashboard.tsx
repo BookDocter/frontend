@@ -468,7 +468,7 @@ export default function DoctorDashboard({ navigate }: Props) {
             <div className="mb-slots-grid">
               {/* Current Published Slots */}
               <div className="mb-panel-card">
-                <h3 style={{ fontFamily: "'Poppins', sans-serif", fontSize: 16, fontWeight: 600, color: '#0F172A', margin: '0 0 6px' }}>Published Time Slots</h3>
+                <h3 style={{ fontFamily: "'Poppins', sans-serif", fontSize: 16, fontWeight: 600, color: 'var(--mb-text)', margin: '0 0 6px' }}>Published Time Slots</h3>
                 <p style={{ fontSize: 13, color: '#64748B', margin: '0 0 20px' }}>Remove any slot currently published on your calendar</p>
                 <div className="mb-slots-list">
                   {slotsList.map((slot) => {
@@ -478,9 +478,9 @@ export default function DoctorDashboard({ navigate }: Props) {
                         key={slot.slotId}
                         className="mb-slot-chip"
                         style={{
-                          background: isBooked ? '#F1F5F9' : '#EBF1FD',
-                          border: isBooked ? '1.5px solid #CBD5E1' : '1.5px solid #BFDBFE',
-                          color: isBooked ? '#64748B' : '#2F6FED',
+                          background: isBooked ? 'var(--mb-surface-2)' : 'var(--mb-primary-soft)',
+                          border: isBooked ? '1.5px solid var(--mb-border)' : '1.5px solid var(--mb-primary-soft-border)',
+                          color: isBooked ? 'var(--mb-text-muted)' : '#3B82F6',
                         }}
                       >
                         <div style={{ minWidth: 0, lineHeight: 1.4 }}>
@@ -512,10 +512,10 @@ export default function DoctorDashboard({ navigate }: Props) {
 
               {/* Add New Slot form */}
               <form onSubmit={handleAddSlot} className="mb-panel-card mb-slots-form">
-                <h3 style={{ fontFamily: "'Poppins', sans-serif", fontSize: 16, fontWeight: 600, color: '#0F172A', margin: '0 0 16px' }}>Add Available Slot</h3>
+                <h3 style={{ fontFamily: "'Poppins', sans-serif", fontSize: 16, fontWeight: 600, color: 'var(--mb-text)', margin: '0 0 16px' }}>Add Available Slot</h3>
                 
                 <div style={{ marginBottom: 14 }}>
-                  <label style={{ display: 'block', fontSize: 13, fontWeight: 500, color: '#374151', marginBottom: 6 }}>Date</label>
+                  <label style={{ display: 'block', fontSize: 13, fontWeight: 500, color: 'var(--mb-text-secondary)', marginBottom: 6 }}>Date</label>
                   <input
                     type="date"
                     value={newSlotDate}
@@ -526,7 +526,7 @@ export default function DoctorDashboard({ navigate }: Props) {
                 </div>
 
                 <div style={{ marginBottom: 20 }}>
-                  <label style={{ display: 'block', fontSize: 13, fontWeight: 500, color: '#374151', marginBottom: 6 }}>Time Interval</label>
+                  <label style={{ display: 'block', fontSize: 13, fontWeight: 500, color: 'var(--mb-text-secondary)', marginBottom: 6 }}>Time Interval</label>
                   <select
                     value={newSlotTime}
                     onChange={(e) => setNewSlotTime(e.target.value)}
@@ -584,7 +584,7 @@ export default function DoctorDashboard({ navigate }: Props) {
                 type="button"
                 onClick={() => setEditingProfile(!editingProfile)}
                 className="mb-btn-mobile-full"
-                style={{ padding: '9px 20px', minHeight: 40, borderRadius: 8, border: '1.5px solid #E2E8F0', background: '#fff', fontSize: 13, fontWeight: 600, color: '#475569', cursor: 'pointer', fontFamily: "'Inter', sans-serif", display: 'inline-flex', alignItems: 'center' }}
+                style={{ padding: '9px 20px', minHeight: 40, borderRadius: 8, border: '1.5px solid var(--mb-border)', background: 'var(--mb-surface)', fontSize: 13, fontWeight: 600, color: 'var(--mb-text-secondary)', cursor: 'pointer', fontFamily: "'Inter', sans-serif", display: 'inline-flex', alignItems: 'center' }}
               >
                 {editingProfile ? 'Cancel' : 'Edit Credentials'}
               </button>
@@ -697,9 +697,9 @@ export default function DoctorDashboard({ navigate }: Props) {
                     <div style={{ width: 72, height: 72, borderRadius: '50%', background: '#EBF1FD', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '2rem' }}>👨‍⚕️</div>
                   )}
                   <div>
-                    <div style={{ fontFamily: "'Poppins', sans-serif", fontSize: 20, fontWeight: 700, color: '#0F172A' }}>{user?.name}</div>
+                    <div style={{ fontFamily: "'Poppins', sans-serif", fontSize: 20, fontWeight: 700, color: 'var(--mb-text)' }}>{user?.name}</div>
                     <div style={{ fontSize: 14, color: '#2F6FED', fontWeight: 500 }}>{user?.profile?.specialization} · {user?.profile?.qualification || 'MBBS, MD'}</div>
-                    <div style={{ display: 'inline-flex', alignItems: 'center', gap: 6, fontSize: 12, color: user?.profile?.isApproved ? '#065F46' : '#92400E', background: user?.profile?.isApproved ? '#D1FAE5' : '#FEF3C7', padding: '3px 10px', borderRadius: 20, marginTop: 6, fontWeight: 500 }}>
+                    <div style={{ display: 'inline-flex', alignItems: 'center', gap: 6, fontSize: 12, color: user?.profile?.isApproved ? 'var(--mb-badge-completed-text)' : 'var(--mb-badge-pending-text)', background: user?.profile?.isApproved ? 'var(--mb-badge-completed-bg)' : 'var(--mb-badge-pending-bg)', padding: '3px 10px', borderRadius: 20, marginTop: 6, fontWeight: 500 }}>
                       <span style={{ width: 6, height: 6, borderRadius: '50%', background: user?.profile?.isApproved ? '#10B981' : '#F59E0B' }} />
                       {user?.profile?.isApproved ? 'Verified & Live' : 'Pending Verification Review'}
                     </div>
