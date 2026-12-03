@@ -579,7 +579,7 @@ export default function LandingPage({ navigate }: Props) {
       {/* Specialty chips */}
       <section id="specialists" className="mb-section-compact">
         <div style={{ maxWidth: 1280, margin: '0 auto' }}>
-          <p style={{ textAlign: 'center', fontSize: 13, fontWeight: 500, color: '#94A3B8', textTransform: 'uppercase', letterSpacing: '1px', marginBottom: 20 }}>
+          <p style={{ textAlign: 'center', fontSize: 13, fontWeight: 500, color: 'var(--mb-text-muted)', textTransform: 'uppercase', letterSpacing: '1px', marginBottom: 20 }}>
             Browse by Specialty
           </p>
           <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', justifyContent: 'center' }}>
@@ -590,23 +590,23 @@ export default function LandingPage({ navigate }: Props) {
                 style={{
                   padding: '10px 20px',
                   borderRadius: 24,
-                  border: '1.5px solid #E2E8F0',
-                  background: '#fff',
+                  border: '1.5px solid var(--mb-border)',
+                  background: 'var(--mb-surface)',
                   fontSize: 14,
                   fontWeight: 500,
-                  color: '#475569',
+                  color: 'var(--mb-text-secondary)',
                   cursor: 'pointer',
                   fontFamily: "'Inter', sans-serif",
                 }}
                 onMouseOver={(e) => {
-                  e.currentTarget.style.background = '#EBF1FD'
-                  e.currentTarget.style.borderColor = '#2F6FED'
-                  e.currentTarget.style.color = '#2F6FED'
+                  e.currentTarget.style.background = 'var(--mb-primary-soft)'
+                  e.currentTarget.style.borderColor = '#3B82F6'
+                  e.currentTarget.style.color = '#3B82F6'
                 }}
                 onMouseOut={(e) => {
-                  e.currentTarget.style.background = '#fff'
-                  e.currentTarget.style.borderColor = '#E2E8F0'
-                  e.currentTarget.style.color = '#475569'
+                  e.currentTarget.style.background = 'var(--mb-surface)'
+                  e.currentTarget.style.borderColor = 'var(--mb-border)'
+                  e.currentTarget.style.color = 'var(--mb-text-secondary)'
                 }}
               >
                 {s}
