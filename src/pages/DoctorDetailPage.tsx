@@ -358,14 +358,14 @@ export default function DoctorDetailPage({ navigate, doctorId }: Props) {
       {/* Booking Form Dialog Modal */}
       {showModal && selectedSlot && (
         <ModalDialog maxWidth={480} onClose={() => setShowModal(false)}>
-            <h3 style={{ fontFamily: "'Poppins', sans-serif", fontSize: 20, fontWeight: 700, color: '#0F172A', marginBottom: 8 }}>Consultation Details</h3>
-            <p style={{ fontSize: 13, color: '#64748B', marginBottom: 20 }}>
+            <h3 style={{ fontFamily: "'Poppins', sans-serif", fontSize: 20, fontWeight: 700, color: 'var(--mb-text)', marginBottom: 8 }}>Consultation Details</h3>
+            <p style={{ fontSize: 13, color: 'var(--mb-text-muted)', marginBottom: 20 }}>
               You are requesting an appointment with <strong>{doctor.name}</strong> on <strong>{selectedSlot.date}</strong> at <strong>{selectedSlot.time}</strong>.
             </p>
 
             <form onSubmit={handleConfirm}>
               <div style={{ marginBottom: 20 }}>
-                <label style={{ display: 'block', fontSize: 13, fontWeight: 600, color: '#374151', marginBottom: 6 }}>Reason for Appointment</label>
+                <label style={{ display: 'block', fontSize: 13, fontWeight: 600, color: 'var(--mb-text-secondary)', marginBottom: 6 }}>Reason for Appointment</label>
                 <textarea
                   placeholder="Describe symptoms, medical history, or consultation requirements..."
                   value={reason}
@@ -387,9 +387,9 @@ export default function DoctorDetailPage({ navigate, doctorId }: Props) {
                   style={{
                     padding: '10px 18px',
                     borderRadius: 8,
-                    border: '1.5px solid #E2E8F0',
-                    background: '#fff',
-                    color: '#475569',
+                    border: '1.5px solid var(--mb-border)',
+                    background: 'var(--mb-surface-2)',
+                    color: 'var(--mb-text-secondary)',
                     fontSize: 13,
                     fontWeight: 600,
                     cursor: 'pointer',
