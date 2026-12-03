@@ -72,13 +72,13 @@ export default function RegisterPage({ navigate }: Props) {
     width: '100%',
     padding: '12px 14px',
     borderRadius: 8,
-    border: `1.5px solid ${isFocused ? '#3B82F6' : 'var(--mb-border)'}`,
+    border: `1.5px solid ${isFocused ? 'var(--mb-accent)' : 'var(--mb-border)'}`,
     outline: 'none',
-    fontFamily: "'Inter', sans-serif",
+    fontFamily: 'var(--font-body)',
     color: 'var(--mb-text)',
     background: 'var(--mb-surface-2)',
     boxSizing: 'border-box',
-    boxShadow: isFocused ? '0 0 0 3px rgba(47,111,237,0.1)' : 'none',
+    boxShadow: isFocused ? '0 0 0 3px var(--mb-focus-ring)' : 'none',
     transition: 'all 0.15s',
   })
 
@@ -90,12 +90,12 @@ export default function RegisterPage({ navigate }: Props) {
           style={{ display: 'flex', alignItems: 'center', gap: 10, cursor: 'pointer' }}
           onClick={() => navigate('landing')}
         >
-          <div style={{ width: 36, height: 36, background: '#2F6FED', borderRadius: 10, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+          <div style={{ width: 36, height: 36, background: 'var(--mb-accent)', borderRadius: 10, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
             <svg width="20" height="20" fill="none" viewBox="0 0 24 24">
-              <path d="M12 4v16M4 12h16" stroke="#fff" strokeWidth="2.5" strokeLinecap="round" />
+              <path d="M12 4v16M4 12h16" stroke="var(--mb-accent-fg)" strokeWidth="2.5" strokeLinecap="round" />
             </svg>
           </div>
-          <span style={{ fontFamily: "'Poppins', sans-serif", fontWeight: 700, fontSize: 20, color: 'var(--mb-text)' }}>MediBook</span>
+          <span style={{ fontFamily: 'var(--font-display)', fontWeight: 700, fontSize: 20, color: 'var(--mb-text)' }}>MediBook</span>
         </div>
         <ThemeToggle />
       </div>
@@ -105,7 +105,7 @@ export default function RegisterPage({ navigate }: Props) {
         <div style={{ marginBottom: 28, textAlign: 'center' }}>
           <h1
             style={{
-              fontFamily: "'Poppins', sans-serif",
+              fontFamily: 'var(--font-display)',
               fontSize: 'clamp(22px, 4vw, 26px)',
               fontWeight: 700,
               color: 'var(--mb-text)',
@@ -120,7 +120,7 @@ export default function RegisterPage({ navigate }: Props) {
             <button
               type="button"
               onClick={() => navigate('login')}
-              style={{ background: 'none', border: 'none', color: '#2F6FED', fontWeight: 600, cursor: 'pointer', fontSize: 14, fontFamily: "'Inter', sans-serif" }}
+              style={{ background: 'none', border: 'none', color: 'var(--mb-accent)', fontWeight: 600, cursor: 'pointer', fontSize: 14, fontFamily: 'var(--font-body)' }}
             >
               Sign in
             </button>
@@ -296,13 +296,13 @@ export default function RegisterPage({ navigate }: Props) {
               padding: '13px 16px',
               borderRadius: 10,
               border: 'none',
-              background: 'linear-gradient(135deg, #2F6FED, #1E56C8)',
-              color: '#fff',
+              background: 'var(--mb-accent)',
+              color: 'var(--mb-accent-fg)',
               fontSize: 15,
               fontWeight: 700,
               cursor: submitting ? 'not-allowed' : 'pointer',
-              fontFamily: "'Inter', sans-serif",
-              boxShadow: '0 4px 16px rgba(47,111,237,0.32)',
+              fontFamily: 'var(--font-body)',
+              boxShadow: 'var(--mb-shadow-sm)',
               letterSpacing: '0.2px',
               opacity: submitting ? 0.8 : 1,
             }}
@@ -325,7 +325,7 @@ export default function RegisterPage({ navigate }: Props) {
             }}
           >
             <svg width="16" height="16" fill="none" viewBox="0 0 24 24" style={{ flexShrink: 0, marginTop: 1 }}>
-              <path d="M12 8v4m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z" stroke="#F59E0B" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+              <path d="M12 8v4m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z" stroke="var(--mb-warning)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
             </svg>
             <p style={{ fontSize: 12, color: 'var(--mb-stat-warn-text)', margin: 0, lineHeight: 1.5, wordBreak: 'break-word' }}>
               Doctor accounts require admin verification before going live. A default admin will review and approve the request.
