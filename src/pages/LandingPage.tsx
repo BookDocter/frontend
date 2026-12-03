@@ -95,7 +95,7 @@ function StarRating({ rating }: { rating: number }) {
       <svg width="14" height="14" viewBox="0 0 24 24" fill="#F59E0B">
         <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
       </svg>
-      <span style={{ fontSize: 13, fontWeight: 600, color: '#0F172A' }}>{rating}</span>
+      <span style={{ fontSize: 13, fontWeight: 600, color: 'var(--mb-text)' }}>{rating}</span>
     </div>
   )
 }
@@ -711,7 +711,7 @@ export default function LandingPage({ navigate }: Props) {
                   fontFamily: "'Poppins', sans-serif",
                   fontSize: 'clamp(24px, 3.5vw, 38px)',
                   fontWeight: 700,
-                  color: '#0F172A',
+                  color: 'var(--mb-text)',
                   margin: 0,
                   letterSpacing: '-0.5px',
                 }}
@@ -759,11 +759,11 @@ export default function LandingPage({ navigate }: Props) {
                 <div
                   key={doc.name}
                   style={{
-                    background: '#fff',
+                    background: 'var(--mb-surface)',
                     borderRadius: 16,
-                    border: '1px solid #E2E8F0',
+                    border: '1px solid var(--mb-border)',
                     overflow: 'hidden',
-                    boxShadow: '0 1px 3px rgba(0,0,0,0.06)',
+                    boxShadow: 'var(--mb-shadow-sm)',
                     cursor: 'pointer',
                     transition: 'all 0.2s',
                   }}
@@ -775,7 +775,7 @@ export default function LandingPage({ navigate }: Props) {
                   }}
                   onMouseOut={(e) => {
                     ;(e.currentTarget as HTMLDivElement).style.boxShadow =
-                      '0 1px 3px rgba(0,0,0,0.06)'
+                      'var(--mb-shadow-sm)'
                     ;(e.currentTarget as HTMLDivElement).style.transform = 'translateY(0)'
                   }}
                 >
@@ -796,8 +796,8 @@ export default function LandingPage({ navigate }: Props) {
                         position: 'absolute',
                         top: 12,
                         right: 12,
-                        background: isAvailable ? '#D1FAE5' : '#F1F5F9',
-                        color: isAvailable ? '#065F46' : '#475569',
+                        background: isAvailable ? 'var(--mb-badge-completed-bg)' : 'var(--mb-surface-2)',
+                        color: isAvailable ? 'var(--mb-badge-completed-text)' : 'var(--mb-text-muted)',
                         fontSize: 11,
                         fontWeight: 600,
                         padding: '4px 10px',
@@ -808,15 +808,15 @@ export default function LandingPage({ navigate }: Props) {
                     </div>
                   </div>
                   <div style={{ padding: '20px 20px 24px' }}>
-                    <h3 style={{ fontFamily: "'Poppins', sans-serif", fontSize: 16, fontWeight: 700, color: '#0F172A', margin: '0 0 4px' }}>
+                    <h3 style={{ fontFamily: "'Poppins', sans-serif", fontSize: 16, fontWeight: 700, color: 'var(--mb-text)', margin: '0 0 4px' }}>
                       {doc.name}
                     </h3>
-                    <p style={{ fontSize: 13, color: '#2F6FED', fontWeight: 500, margin: '0 0 14px' }}>
+                    <p style={{ fontSize: 13, color: '#3B82F6', fontWeight: 500, margin: '0 0 14px' }}>
                       {specText}
                     </p>
 
                     <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 16 }}>
-                      <div style={{ fontSize: 13, color: '#64748B' }}>
+                      <div style={{ fontSize: 13, color: 'var(--mb-text-muted)' }}>
                         {expText} exp.
                       </div>
                       <StarRating rating={docRating || 5.0} />
@@ -830,10 +830,10 @@ export default function LandingPage({ navigate }: Props) {
                         gap: 10,
                         flexWrap: 'wrap',
                         paddingTop: 14,
-                        borderTop: '1px solid #F1F5F9',
+                        borderTop: '1px solid var(--mb-border-soft)',
                       }}
                     >
-                      <span style={{ fontSize: 18, fontWeight: 700, color: '#0F172A', fontFamily: "'Poppins', sans-serif" }}>
+                      <span style={{ fontSize: 18, fontWeight: 700, color: 'var(--mb-text)', fontFamily: "'Poppins', sans-serif" }}>
                         {feeVal}
                         <span style={{ fontSize: 12, fontWeight: 400, color: '#94A3B8' }}>/visit</span>
                       </span>
