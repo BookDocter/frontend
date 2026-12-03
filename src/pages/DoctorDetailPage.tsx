@@ -121,8 +121,8 @@ export default function DoctorDetailPage({ navigate, doctorId }: Props) {
   if (!doctor) {
     return (
       <div style={{ minHeight: '100vh', background: 'var(--mb-bg)', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', padding: 24 }}>
-        <h2 style={{ fontFamily: "'Poppins', sans-serif", color: 'var(--mb-text)', marginBottom: 12 }}>Doctor Profile Not Found</h2>
-        <button onClick={() => navigate('doctors')} style={{ padding: '10px 20px', borderRadius: 8, background: '#2F6FED', color: '#fff', border: 'none', fontWeight: 600, cursor: 'pointer' }}>
+        <h2 style={{ fontFamily: 'var(--font-display)', color: 'var(--mb-text)', marginBottom: 12 }}>Doctor Profile Not Found</h2>
+        <button onClick={() => navigate('doctors')} style={{ padding: '10px 20px', borderRadius: 8, background: 'var(--mb-accent)', color: 'var(--mb-accent-fg)', border: 'none', fontWeight: 600, cursor: 'pointer' }}>
           Back to Listing
         </button>
       </div>
@@ -158,10 +158,10 @@ export default function DoctorDetailPage({ navigate, doctorId }: Props) {
           <div className="mb-topbar-right" style={{ gap: 12 }}>
             <ThemeToggle compact />
             <div style={{ display: 'flex', alignItems: 'center', gap: 8, cursor: 'pointer' }} onClick={() => navigate('landing')}>
-              <div style={{ width: 32, height: 32, background: '#2F6FED', borderRadius: 8, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                <svg width="18" height="18" fill="none" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16" stroke="#fff" strokeWidth="2.5" strokeLinecap="round" /></svg>
+              <div style={{ width: 32, height: 32, background: 'var(--mb-accent)', borderRadius: 8, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                <svg width="18" height="18" fill="none" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16" stroke="var(--mb-accent-fg)" strokeWidth="2.5" strokeLinecap="round" /></svg>
               </div>
-              <span style={{ fontFamily: "'Poppins', sans-serif", fontWeight: 700, fontSize: 17, color: 'var(--mb-text)' }}>MediBook</span>
+              <span style={{ fontFamily: 'var(--font-display)', fontWeight: 700, fontSize: 17, color: 'var(--mb-text)' }}>MediBook</span>
             </div>
           </div>
         </div>
@@ -189,8 +189,8 @@ export default function DoctorDetailPage({ navigate, doctorId }: Props) {
                 </div>
               </div>
               <div className="mb-detail-hero-info">
-                <h1 style={{ fontFamily: "'Poppins', sans-serif", fontSize: 'clamp(22px, 4vw, 26px)', fontWeight: 700, color: 'var(--mb-text)', margin: '0 0 4px', letterSpacing: '-0.3px' }}>{doctor.name}</h1>
-                <p style={{ fontSize: 15, color: '#3B82F6', fontWeight: 600, margin: '0 0 14px' }}>{doctor.specialization} · {doctor.qualification || 'MBBS, MD'}</p>
+                <h1 style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(22px, 4vw, 26px)', fontWeight: 700, color: 'var(--mb-text)', margin: '0 0 4px', letterSpacing: '-0.3px' }}>{doctor.name}</h1>
+                <p style={{ fontSize: 15, color: 'var(--mb-accent)', fontWeight: 600, margin: '0 0 14px' }}>{doctor.specialization} · {doctor.qualification || 'MBBS, MD'}</p>
 
                 <div className="mb-detail-stats-grid">
                   {[
@@ -213,12 +213,12 @@ export default function DoctorDetailPage({ navigate, doctorId }: Props) {
 
           {/* About Section */}
           <div className="mb-detail-card" style={{ marginBottom: 20 }}>
-            <h3 style={{ fontFamily: "'Poppins', sans-serif", fontSize: 18, fontWeight: 700, color: 'var(--mb-text)', marginBottom: 14 }}>Biography</h3>
+            <h3 style={{ fontFamily: 'var(--font-display)', fontSize: 18, fontWeight: 700, color: 'var(--mb-text)', marginBottom: 14 }}>Biography</h3>
             <p style={{ fontSize: 14, color: 'var(--mb-text-secondary)', lineHeight: 1.65, margin: '0 0 20px', whiteSpace: 'pre-line' }}>
               {doctor.bio || 'Dr. ' + doctor.name + ' is a verified specialist in ' + doctor.specialization + ' offering local virtual and in-clinic consultation bookings.'}
             </p>
 
-            <h3 style={{ fontFamily: "'Poppins', sans-serif", fontSize: 16, fontWeight: 700, color: 'var(--mb-text)', marginBottom: 10 }}>Clinic & Practice Address</h3>
+            <h3 style={{ fontFamily: 'var(--font-display)', fontSize: 16, fontWeight: 700, color: 'var(--mb-text)', marginBottom: 10 }}>Clinic & Practice Address</h3>
             <p style={{ fontSize: 14, color: 'var(--mb-text-muted)', margin: 0 }}>📍 {doctor.clinicAddress || 'Provided upon appointment confirmation.'}</p>
           </div>
         </div>
@@ -226,14 +226,14 @@ export default function DoctorDetailPage({ navigate, doctorId }: Props) {
         {/* Right column: Scheduling */}
         <div id="booking-panel" className="mb-detail-card mb-detail-booking">
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12, marginBottom: 16, paddingBottom: 14, borderBottom: '1px solid var(--mb-border)' }}>
-            <h3 style={{ fontFamily: "'Poppins', sans-serif", fontSize: 18, fontWeight: 700, color: 'var(--mb-text)', margin: 0 }}>Select Date & Time</h3>
-            <span style={{ fontFamily: "'Poppins', sans-serif", fontSize: 18, fontWeight: 700, color: '#3B82F6', whiteSpace: 'nowrap' }}>${doctor.consultationFee}<span style={{ fontSize: 12, fontWeight: 400, color: 'var(--mb-text-muted)' }}>/visit</span></span>
+            <h3 style={{ fontFamily: 'var(--font-display)', fontSize: 18, fontWeight: 700, color: 'var(--mb-text)', margin: 0 }}>Select Date & Time</h3>
+            <span style={{ fontFamily: 'var(--font-display)', fontSize: 18, fontWeight: 700, color: 'var(--mb-accent)', whiteSpace: 'nowrap' }}>${doctor.consultationFee}<span style={{ fontSize: 12, fontWeight: 400, color: 'var(--mb-text-muted)' }}>/visit</span></span>
           </div>
           
           {/* Unique Date Chips */}
           <label style={{ display: 'block', fontSize: 13, fontWeight: 600, color: 'var(--mb-text-secondary)', marginBottom: 8 }}>Available Dates</label>
           {availableDates.length === 0 ? (
-            <p style={{ fontSize: 13, color: '#F59E0B', fontStyle: 'italic', marginBottom: 20 }}>No consultation slots published by doctor.</p>
+            <p style={{ fontSize: 13, color: 'var(--mb-warning)', fontStyle: 'italic', marginBottom: 20 }}>No consultation slots published by doctor.</p>
           ) : (
             <>
               <div style={{ display: 'flex', gap: 8, overflowX: 'auto', WebkitOverflowScrolling: 'touch', paddingBottom: 8, marginBottom: 20 }}>
@@ -246,14 +246,14 @@ export default function DoctorDetailPage({ navigate, doctorId }: Props) {
                       padding: '9px 14px',
                       minHeight: 40,
                       borderRadius: 8,
-                      border: `1.5px solid ${selectedDate === d ? '#3B82F6' : 'var(--mb-border)'}`,
+                      border: `1.5px solid ${selectedDate === d ? 'var(--mb-accent)' : 'var(--mb-border)'}`,
                       background: selectedDate === d ? 'var(--mb-primary-soft)' : 'var(--mb-surface-2)',
-                      color: selectedDate === d ? '#3B82F6' : 'var(--mb-text-secondary)',
+                      color: selectedDate === d ? 'var(--mb-accent)' : 'var(--mb-text-secondary)',
                       fontSize: 13,
                       fontWeight: 600,
                       cursor: 'pointer',
                       whiteSpace: 'nowrap',
-                      fontFamily: "'Inter', sans-serif",
+                      fontFamily: 'var(--font-body)',
                     }}
                   >
                     {d}
@@ -276,13 +276,13 @@ export default function DoctorDetailPage({ navigate, doctorId }: Props) {
                         padding: '11px 10px',
                         minHeight: 44,
                         borderRadius: 8,
-                        border: `1.5px solid ${selectedSlot?.slotId === s.slotId ? '#3B82F6' : 'var(--mb-border)'}`,
+                        border: `1.5px solid ${selectedSlot?.slotId === s.slotId ? 'var(--mb-accent)' : 'var(--mb-border)'}`,
                         background: isSlotBooked ? 'var(--mb-surface-3)' : (selectedSlot?.slotId === s.slotId ? 'var(--mb-primary-soft)' : 'var(--mb-surface-2)'),
-                        color: isSlotBooked ? 'var(--mb-text-subtle)' : (selectedSlot?.slotId === s.slotId ? '#3B82F6' : 'var(--mb-text)'),
+                        color: isSlotBooked ? 'var(--mb-text-subtle)' : (selectedSlot?.slotId === s.slotId ? 'var(--mb-accent)' : 'var(--mb-text)'),
                         fontSize: 13,
                         fontWeight: selectedSlot?.slotId === s.slotId ? 600 : 500,
                         cursor: isSlotBooked ? 'not-allowed' : 'pointer',
-                        fontFamily: "'Inter', sans-serif",
+                        fontFamily: 'var(--font-body)',
                         textDecoration: isSlotBooked ? 'line-through' : 'none',
                         transition: 'all 0.15s'
                       }}
@@ -303,14 +303,14 @@ export default function DoctorDetailPage({ navigate, doctorId }: Props) {
               padding: '14px',
               borderRadius: 10,
               border: 'none',
-              background: 'linear-gradient(135deg, #2F6FED, #1E56C8)',
-              color: '#fff',
+              background: 'var(--mb-accent)',
+              color: 'var(--mb-accent-fg)',
               fontSize: 15,
               fontWeight: 700,
               cursor: !selectedSlot ? 'not-allowed' : 'pointer',
-              fontFamily: "'Inter', sans-serif",
-              boxShadow: selectedSlot ? '0 4px 16px rgba(47,111,237,0.32)' : 'none',
-              opacity: !selectedSlot ? 0.6 : 1,
+              fontFamily: 'var(--font-body)',
+              boxShadow: selectedSlot ? 'var(--mb-shadow-sm)' : 'none',
+              opacity: !selectedSlot ? 0.5 : 1,
             }}
           >
             Book Appointment
@@ -324,7 +324,7 @@ export default function DoctorDetailPage({ navigate, doctorId }: Props) {
           <div style={{ fontSize: 12, color: 'var(--mb-text-muted)' }}>
             {selectedSlot ? `${selectedSlot.date} · ${selectedSlot.time}` : 'Consultation Fee'}
           </div>
-          <div style={{ fontFamily: "'Poppins', sans-serif", fontSize: 18, fontWeight: 700, color: 'var(--mb-text)' }}>
+          <div style={{ fontFamily: 'var(--font-display)', fontSize: 18, fontWeight: 700, color: 'var(--mb-text)' }}>
             ${doctor.consultationFee}
           </div>
         </div>
@@ -342,13 +342,13 @@ export default function DoctorDetailPage({ navigate, doctorId }: Props) {
             minHeight: 44,
             borderRadius: 10,
             border: 'none',
-            background: 'linear-gradient(135deg, #2F6FED, #1E56C8)',
-            color: '#fff',
+            background: 'var(--mb-accent)',
+            color: 'var(--mb-accent-fg)',
             fontSize: 14,
             fontWeight: 700,
             cursor: 'pointer',
             whiteSpace: 'nowrap',
-            fontFamily: "'Inter', sans-serif",
+            fontFamily: 'var(--font-body)',
           }}
         >
           {selectedSlot ? 'Book Selected Slot' : 'Choose Time Slot'}
@@ -358,7 +358,7 @@ export default function DoctorDetailPage({ navigate, doctorId }: Props) {
       {/* Booking Form Dialog Modal */}
       {showModal && selectedSlot && (
         <ModalDialog maxWidth={480} onClose={() => setShowModal(false)}>
-            <h3 style={{ fontFamily: "'Poppins', sans-serif", fontSize: 20, fontWeight: 700, color: 'var(--mb-text)', marginBottom: 8 }}>Consultation Details</h3>
+            <h3 style={{ fontFamily: 'var(--font-display)', fontSize: 20, fontWeight: 700, color: 'var(--mb-text)', marginBottom: 8 }}>Consultation Details</h3>
             <p style={{ fontSize: 13, color: 'var(--mb-text-muted)', marginBottom: 20 }}>
               You are requesting an appointment with <strong>{doctor.name}</strong> on <strong>{selectedSlot.date}</strong> at <strong>{selectedSlot.time}</strong>.
             </p>
@@ -393,7 +393,7 @@ export default function DoctorDetailPage({ navigate, doctorId }: Props) {
                     fontSize: 13,
                     fontWeight: 600,
                     cursor: 'pointer',
-                    fontFamily: "'Inter', sans-serif"
+                    fontFamily: 'var(--font-body)'
                   }}
                 >
                   Cancel
@@ -405,12 +405,12 @@ export default function DoctorDetailPage({ navigate, doctorId }: Props) {
                     padding: '10px 24px',
                     borderRadius: 8,
                     border: 'none',
-                    background: '#2F6FED',
-                    color: '#fff',
+                    background: 'var(--mb-accent)',
+                    color: 'var(--mb-accent-fg)',
                     fontSize: 13,
                     fontWeight: 600,
                     cursor: submitting ? 'not-allowed' : 'pointer',
-                    fontFamily: "'Inter', sans-serif"
+                    fontFamily: 'var(--font-body)'
                   }}
                 >
                   {submitting ? 'Submitting...' : 'Confirm Request'}
