@@ -318,6 +318,43 @@ export default function DoctorDetailPage({ navigate, doctorId }: Props) {
         </div>
       </div>
 
+      {/* Mobile Sticky Bottom Quick-Book Bar */}
+      <div className="mb-mobile-book-bar">
+        <div style={{ minWidth: 0 }}>
+          <div style={{ fontSize: 12, color: 'var(--mb-text-muted)' }}>
+            {selectedSlot ? `${selectedSlot.date} · ${selectedSlot.time}` : 'Consultation Fee'}
+          </div>
+          <div style={{ fontFamily: "'Poppins', sans-serif", fontSize: 18, fontWeight: 700, color: 'var(--mb-text)' }}>
+            ${doctor.consultationFee}
+          </div>
+        </div>
+        <button
+          type="button"
+          onClick={() => {
+            if (selectedSlot) {
+              handleBook()
+            } else {
+              document.getElementById('booking-panel')?.scrollIntoView({ behavior: 'smooth' })
+            }
+          }}
+          style={{
+            padding: '12px 20px',
+            minHeight: 44,
+            borderRadius: 10,
+            border: 'none',
+            background: 'linear-gradient(135deg, #2F6FED, #1E56C8)',
+            color: '#fff',
+            fontSize: 14,
+            fontWeight: 700,
+            cursor: 'pointer',
+            whiteSpace: 'nowrap',
+            fontFamily: "'Inter', sans-serif",
+          }}
+        >
+          {selectedSlot ? 'Book Selected Slot' : 'Choose Time Slot'}
+        </button>
+      </div>
+
       {/* Booking Form Dialog Modal */}
       {showModal && selectedSlot && (
         <ModalDialog maxWidth={480} onClose={() => setShowModal(false)}>
