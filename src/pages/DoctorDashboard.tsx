@@ -594,7 +594,7 @@ export default function DoctorDashboard({ navigate }: Props) {
               <form onSubmit={handleSaveProfile} className="mb-profile-card">
                 <div className="mb-form-2col">
                   <div>
-                    <label style={{ display: 'block', fontSize: 13, fontWeight: 500, color: '#374151', marginBottom: 6 }}>Specialization</label>
+                    <label style={{ display: 'block', fontSize: 13, fontWeight: 500, color: 'var(--mb-text-secondary)', marginBottom: 6 }}>Specialization</label>
                     <select
                       value={profileForm.specialization}
                       onChange={(e) => setProfileForm({ ...profileForm, specialization: e.target.value })}
@@ -610,7 +610,7 @@ export default function DoctorDashboard({ navigate }: Props) {
                     </select>
                   </div>
                   <div>
-                    <label style={{ display: 'block', fontSize: 13, fontWeight: 500, color: '#374151', marginBottom: 6 }}>Qualifications</label>
+                    <label style={{ display: 'block', fontSize: 13, fontWeight: 500, color: 'var(--mb-text-secondary)', marginBottom: 6 }}>Qualifications</label>
                     <input
                       type="text"
                       value={profileForm.qualification}
@@ -624,7 +624,7 @@ export default function DoctorDashboard({ navigate }: Props) {
 
                 <div className="mb-form-2col">
                   <div>
-                    <label style={{ display: 'block', fontSize: 13, fontWeight: 500, color: '#374151', marginBottom: 6 }}>Experience (Years)</label>
+                    <label style={{ display: 'block', fontSize: 13, fontWeight: 500, color: 'var(--mb-text-secondary)', marginBottom: 6 }}>Experience (Years)</label>
                     <input
                       type="number"
                       value={profileForm.experience}
@@ -634,7 +634,7 @@ export default function DoctorDashboard({ navigate }: Props) {
                     />
                   </div>
                   <div>
-                    <label style={{ display: 'block', fontSize: 13, fontWeight: 500, color: '#374151', marginBottom: 6 }}>Consultation Fee ($)</label>
+                    <label style={{ display: 'block', fontSize: 13, fontWeight: 500, color: 'var(--mb-text-secondary)', marginBottom: 6 }}>Consultation Fee ($)</label>
                     <input
                       type="number"
                       value={profileForm.consultationFee}
@@ -646,7 +646,7 @@ export default function DoctorDashboard({ navigate }: Props) {
                 </div>
 
                 <div style={{ marginBottom: 14 }}>
-                  <label style={{ display: 'block', fontSize: 13, fontWeight: 500, color: '#374151', marginBottom: 6 }}>Clinic Address</label>
+                  <label style={{ display: 'block', fontSize: 13, fontWeight: 500, color: 'var(--mb-text-secondary)', marginBottom: 6 }}>Clinic Address</label>
                   <input
                     type="text"
                     value={profileForm.clinicAddress}
@@ -657,7 +657,7 @@ export default function DoctorDashboard({ navigate }: Props) {
                 </div>
 
                 <div style={{ marginBottom: 14 }}>
-                  <label style={{ display: 'block', fontSize: 13, fontWeight: 500, color: '#374151', marginBottom: 6 }}>Biography Details</label>
+                  <label style={{ display: 'block', fontSize: 13, fontWeight: 500, color: 'var(--mb-text-secondary)', marginBottom: 6 }}>Biography Details</label>
                   <textarea
                     value={profileForm.bio}
                     onChange={(e) => setProfileForm({ ...profileForm, bio: e.target.value })}
@@ -669,7 +669,7 @@ export default function DoctorDashboard({ navigate }: Props) {
                 </div>
 
                 <div style={{ marginBottom: 20 }}>
-                  <label style={{ display: 'block', fontSize: 13, fontWeight: 500, color: '#374151', marginBottom: 6 }}>Photo URL</label>
+                  <label style={{ display: 'block', fontSize: 13, fontWeight: 500, color: 'var(--mb-text-secondary)', marginBottom: 6 }}>Photo URL</label>
                   <input
                     type="url"
                     value={profileForm.photoUrl}
@@ -726,8 +726,8 @@ export default function DoctorDashboard({ navigate }: Props) {
       {/* Modal for consultation notes */}
       {noteAppointmentId && (
         <ModalDialog maxWidth={500} onClose={() => setNoteAppointmentId(null)}>
-            <h3 style={{ fontFamily: "'Poppins', sans-serif", fontSize: 18, fontWeight: 700, color: '#0F172A', marginBottom: 8 }}>Diagnosis & Consultation Notes</h3>
-            <p style={{ fontSize: 13, color: '#64748B', marginBottom: 20 }}>
+            <h3 style={{ fontFamily: "'Poppins', sans-serif", fontSize: 18, fontWeight: 700, color: 'var(--mb-text)', marginBottom: 8 }}>Diagnosis & Consultation Notes</h3>
+            <p style={{ fontSize: 13, color: 'var(--mb-text-muted)', marginBottom: 20 }}>
               Provide diagnostic summary, prescription detail, and next steps. This notes card will be sent to the patient's record index.
             </p>
 
@@ -754,9 +754,9 @@ export default function DoctorDashboard({ navigate }: Props) {
                   style={{
                     padding: '10px 18px',
                     borderRadius: 8,
-                    border: '1.5px solid #E2E8F0',
-                    background: '#fff',
-                    color: '#475569',
+                    border: '1.5px solid var(--mb-border)',
+                    background: 'var(--mb-surface-2)',
+                    color: 'var(--mb-text-secondary)',
                     fontSize: 13,
                     fontWeight: 600,
                     cursor: 'pointer',
