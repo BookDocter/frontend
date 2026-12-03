@@ -213,13 +213,13 @@ export default function DoctorDetailPage({ navigate, doctorId }: Props) {
 
           {/* About Section */}
           <div className="mb-detail-card" style={{ marginBottom: 20 }}>
-            <h3 style={{ fontFamily: "'Poppins', sans-serif", fontSize: 18, fontWeight: 700, color: '#0F172A', marginBottom: 14 }}>Biography</h3>
-            <p style={{ fontSize: 14, color: '#475569', lineHeight: 1.6, margin: '0 0 20px', whiteSpace: 'pre-line' }}>
+            <h3 style={{ fontFamily: "'Poppins', sans-serif", fontSize: 18, fontWeight: 700, color: 'var(--mb-text)', marginBottom: 14 }}>Biography</h3>
+            <p style={{ fontSize: 14, color: 'var(--mb-text-secondary)', lineHeight: 1.65, margin: '0 0 20px', whiteSpace: 'pre-line' }}>
               {doctor.bio || 'Dr. ' + doctor.name + ' is a verified specialist in ' + doctor.specialization + ' offering local virtual and in-clinic consultation bookings.'}
             </p>
 
-            <h3 style={{ fontFamily: "'Poppins', sans-serif", fontSize: 16, fontWeight: 700, color: '#0F172A', marginBottom: 10 }}>Clinic & Practice Address</h3>
-            <p style={{ fontSize: 14, color: '#64748B', margin: 0 }}>📍 {doctor.clinicAddress || 'Provided upon appointment confirmation.'}</p>
+            <h3 style={{ fontFamily: "'Poppins', sans-serif", fontSize: 16, fontWeight: 700, color: 'var(--mb-text)', marginBottom: 10 }}>Clinic & Practice Address</h3>
+            <p style={{ fontSize: 14, color: 'var(--mb-text-muted)', margin: 0 }}>📍 {doctor.clinicAddress || 'Provided upon appointment confirmation.'}</p>
           </div>
         </div>
 
