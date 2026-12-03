@@ -1,4 +1,5 @@
 import { useState, useEffect, type ReactNode } from 'react'
+import ThemeToggle from './ThemeToggle'
 
 export interface DashboardNavItem {
   id: string
@@ -84,7 +85,10 @@ export default function DashboardLayout({
             <span style={{ fontFamily: "'Poppins', sans-serif", fontWeight: 700, fontSize: 16, color: '#0F172A' }}>MediBook</span>
           </div>
         </div>
-        {mobileHeaderAction}
+        <div className="mb-topbar-right">
+          <ThemeToggle compact />
+          {mobileHeaderAction}
+        </div>
       </header>
 
       <div className="mb-mobile-tabs" role="tablist" aria-label="Dashboard sections">
@@ -123,7 +127,7 @@ export default function DashboardLayout({
           <div style={{ width: 32, height: 32, background: '#2F6FED', borderRadius: 8, display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
             <svg width="18" height="18" fill="none" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16" stroke="#fff" strokeWidth="2.5" strokeLinecap="round" /></svg>
           </div>
-          <span style={{ fontFamily: "'Poppins', sans-serif", fontWeight: 700, fontSize: 18, color: '#0F172A' }}>MediBook</span>
+          <span style={{ fontFamily: "'Poppins', sans-serif", fontWeight: 700, fontSize: 18, color: 'var(--mb-text)' }}>MediBook</span>
           <button
             type="button"
             className="mb-sidebar-close"
@@ -176,6 +180,11 @@ export default function DashboardLayout({
               )}
             </button>
           ))}
+
+          <div style={{ padding: '12px 4px 4px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8 }}>
+            <span style={{ fontSize: 12, fontWeight: 600, color: 'var(--mb-text-muted)', paddingLeft: 10 }}>Appearance</span>
+            <ThemeToggle />
+          </div>
 
           <button
             onClick={() => {
