@@ -184,25 +184,25 @@ export default function DoctorDetailPage({ navigate, doctorId }: Props) {
                     👨‍⚕️
                   </div>
                 )}
-                <div style={{ position: 'absolute', bottom: -10, left: '50%', transform: 'translateX(-50%)', background: '#D1FAE5', color: '#065F46', fontSize: 11, fontWeight: 600, padding: '3px 10px', borderRadius: 20, whiteSpace: 'nowrap', border: '2px solid #fff' }}>
+                <div style={{ position: 'absolute', bottom: -10, left: '50%', transform: 'translateX(-50%)', background: 'var(--mb-badge-completed-bg)', color: 'var(--mb-badge-completed-text)', fontSize: 11, fontWeight: 600, padding: '3px 10px', borderRadius: 20, whiteSpace: 'nowrap', border: '2px solid var(--mb-surface)' }}>
                   ● Available
                 </div>
               </div>
               <div className="mb-detail-hero-info">
-                <h1 style={{ fontFamily: "'Poppins', sans-serif", fontSize: 'clamp(22px, 4vw, 26px)', fontWeight: 700, color: '#0F172A', margin: '0 0 4px', letterSpacing: '-0.3px' }}>{doctor.name}</h1>
-                <p style={{ fontSize: 15, color: '#2F6FED', fontWeight: 600, margin: '0 0 12px' }}>{doctor.specialization} · {doctor.qualification || 'MBBS, MD'}</p>
+                <h1 style={{ fontFamily: "'Poppins', sans-serif", fontSize: 'clamp(22px, 4vw, 26px)', fontWeight: 700, color: 'var(--mb-text)', margin: '0 0 4px', letterSpacing: '-0.3px' }}>{doctor.name}</h1>
+                <p style={{ fontSize: 15, color: '#3B82F6', fontWeight: 600, margin: '0 0 14px' }}>{doctor.specialization} · {doctor.qualification || 'MBBS, MD'}</p>
 
-                <div style={{ display: 'flex', gap: 20, flexWrap: 'wrap', marginBottom: 16 }}>
+                <div className="mb-detail-stats-grid">
                   {[
                     { icon: '🏅', val: `${doctor.experience} Years`, label: 'Experience' },
                     { icon: '⭐', val: `${doctor.rating ? doctor.rating.toFixed(1) : '5.0'} / 5`, label: 'Rating' },
                     { icon: '💲', val: `$${doctor.consultationFee}`, label: 'Consult Fee' },
                   ].map((stat, idx) => (
-                    <div key={idx} style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-                      <div style={{ width: 36, height: 36, background: '#F8FAFC', borderRadius: 10, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 16 }}>{stat.icon}</div>
-                      <div>
-                        <div style={{ fontSize: 13, fontWeight: 700, color: '#0F172A' }}>{stat.val}</div>
-                        <div style={{ fontSize: 11, color: '#64748B' }}>{stat.label}</div>
+                    <div key={idx} className="mb-detail-stat-item">
+                      <div style={{ width: 34, height: 34, background: 'var(--mb-surface)', borderRadius: 10, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 16, flexShrink: 0 }}>{stat.icon}</div>
+                      <div style={{ minWidth: 0 }}>
+                        <div style={{ fontSize: 13, fontWeight: 700, color: 'var(--mb-text)', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{stat.val}</div>
+                        <div style={{ fontSize: 11, color: 'var(--mb-text-muted)' }}>{stat.label}</div>
                       </div>
                     </div>
                   ))}
