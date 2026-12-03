@@ -35,11 +35,16 @@ export default function DashboardLayout({
 
   useEffect(() => {
     if (!drawerOpen) return
+    const previousOverflow = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') setDrawerOpen(false)
     }
     window.addEventListener('keydown', onKeyDown)
-    return () => window.removeEventListener('keydown', onKeyDown)
+    return () => {
+      document.body.style.overflow = previousOverflow
+      window.removeEventListener('keydown', onKeyDown)
+    }
   }, [drawerOpen])
 
   const handleNavClick = (id: string) => {
@@ -81,6 +86,30 @@ export default function DashboardLayout({
         </div>
         {mobileHeaderAction}
       </header>
+
+      <div className="mb-mobile-tabs" role="tablist" aria-label="Dashboard sections">
+        {navItems.map((item) => {
+          const isActive = activeNav === item.id
+          return (
+            <button
+              key={item.id}
+              type="button"
+              role="tab"
+              aria-selected={isActive}
+              onClick={() => handleNavClick(item.id)}
+              className={`mb-mobile-tab-btn${isActive ? ' is-active' : ''}`}
+            >
+              <span style={{ display: 'flex', alignItems: 'center', color: isActive ? '#2F6FED' : '#64748B' }}>{item.icon}</span>
+              <span>{item.label}</span>
+              {item.badge !== undefined && item.badge > 0 && (
+                <span style={{ background: item.badgeColor || '#F59E0B', color: '#fff', fontSize: 11, fontWeight: 700, padding: '1px 6px', borderRadius: 20 }}>
+                  {item.badge}
+                </span>
+              )}
+            </button>
+          )
+        })}
+      </div>
 
       {drawerOpen && (
         <div className="mb-sidebar-backdrop" onClick={() => setDrawerOpen(false)} aria-hidden="true" />

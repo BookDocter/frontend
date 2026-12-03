@@ -163,9 +163,9 @@ export default function PatientDashboard({ navigate }: Props) {
         {activePage === 'appointments' && (
           <div>
             {/* Header */}
-            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 28, flexWrap: 'wrap', gap: 12 }}>
+            <div className="mb-page-header">
               <div>
-                <h1 style={{ fontFamily: "'Poppins', sans-serif", fontSize: 26, fontWeight: 700, color: '#0F172A', margin: '0 0 4px', letterSpacing: '-0.3px' }}>My Appointments</h1>
+                <h1 className="mb-page-title">My Appointments</h1>
                 <p style={{ fontSize: 14, color: '#64748B', margin: 0 }}>Manage and track your healthcare visits</p>
               </div>
             </div>
@@ -301,7 +301,7 @@ export default function PatientDashboard({ navigate }: Props) {
 
         {activePage === 'profile' && (
           <div>
-            <h1 style={{ fontFamily: "'Poppins', sans-serif", fontSize: 26, fontWeight: 700, color: '#0F172A', margin: '0 0 28px', letterSpacing: '-0.3px' }}>My Profile</h1>
+            <h1 className="mb-page-title" style={{ marginBottom: 24 }}>My Profile</h1>
             <div className="mb-profile-card">
               <div className="mb-profile-header">
                 <div style={{ width: 72, height: 72, borderRadius: '50%', background: 'linear-gradient(135deg, #2F6FED, #1E56C8)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 24, fontWeight: 700, color: '#fff' }}>
@@ -320,7 +320,7 @@ export default function PatientDashboard({ navigate }: Props) {
                 { label: 'Registered On', val: user?.createdAt ? new Date(user.createdAt).toLocaleDateString() : 'N/A' },
               ].map((field) => (
                 <div key={field.label} className="mb-profile-row">
-                  <span style={{ fontSize: 13, fontWeight: 500, color: '#64748B', width: 160, flexShrink: 0 }}>{field.label}</span>
+                  <span style={{ fontSize: 13, fontWeight: 500, color: '#64748B', minWidth: 130, flexShrink: 0 }}>{field.label}</span>
                   <span className="mb-profile-value">{field.val}</span>
                 </div>
               ))}

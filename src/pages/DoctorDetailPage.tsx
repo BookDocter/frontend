@@ -168,7 +168,7 @@ export default function DoctorDetailPage({ navigate, doctorId }: Props) {
         {/* Left column: Profile Details */}
         <div>
           <div className="mb-detail-card" style={{ marginBottom: 20 }}>
-            <div style={{ display: 'flex', gap: 24, alignItems: 'flex-start', flexWrap: 'wrap' }}>
+            <div className="mb-detail-hero-row">
               <div style={{ position: 'relative', flexShrink: 0 }}>
                 {doctor.photoUrl ? (
                   <img
@@ -185,7 +185,7 @@ export default function DoctorDetailPage({ navigate, doctorId }: Props) {
                   ● Available
                 </div>
               </div>
-              <div style={{ flex: 1, minWidth: 200 }}>
+              <div className="mb-detail-hero-info">
                 <h1 style={{ fontFamily: "'Poppins', sans-serif", fontSize: 'clamp(22px, 4vw, 26px)', fontWeight: 700, color: '#0F172A', margin: '0 0 4px', letterSpacing: '-0.3px' }}>{doctor.name}</h1>
                 <p style={{ fontSize: 15, color: '#2F6FED', fontWeight: 600, margin: '0 0 12px' }}>{doctor.specialization} · {doctor.qualification || 'MBBS, MD'}</p>
 
@@ -315,7 +315,7 @@ export default function DoctorDetailPage({ navigate, doctorId }: Props) {
         <ModalDialog maxWidth={480} onClose={() => setShowModal(false)}>
             <h3 style={{ fontFamily: "'Poppins', sans-serif", fontSize: 20, fontWeight: 700, color: '#0F172A', marginBottom: 8 }}>Consultation Details</h3>
             <p style={{ fontSize: 13, color: '#64748B', marginBottom: 20 }}>
-              You are requesting an appointment with **{doctor.name}** on **{selectedSlot.date}** at **{selectedSlot.time}**.
+              You are requesting an appointment with <strong>{doctor.name}</strong> on <strong>{selectedSlot.date}</strong> at <strong>{selectedSlot.time}</strong>.
             </p>
 
             <form onSubmit={handleConfirm}>
@@ -325,18 +325,11 @@ export default function DoctorDetailPage({ navigate, doctorId }: Props) {
                   placeholder="Describe symptoms, medical history, or consultation requirements..."
                   value={reason}
                   onChange={(e) => setReason(e.target.value)}
+                  className="mb-textarea"
                   style={{
-                    width: '100%',
                     padding: '12px 14px',
-                    borderRadius: 8,
-                    border: '1.5px solid #E2E8F0',
-                    outline: 'none',
-                    fontSize: 14,
-                    fontFamily: "'Inter', sans-serif",
-                    color: '#0F172A',
                     minHeight: 120,
-                    resize: 'none',
-                    boxSizing: 'border-box'
+                    resize: 'vertical',
                   }}
                   required
                 />

@@ -883,7 +883,7 @@ export default function LandingPage({ navigate }: Props) {
             background: 'rgba(255,255,255,0.04)',
           }}
         />
-        <div style={{ maxWidth: 1280, margin: '0 auto', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 40, flexWrap: 'wrap', position: 'relative' }}>
+        <div className="mb-cta-inner">
           <div>
             <h2
               style={{

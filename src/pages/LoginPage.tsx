@@ -41,7 +41,6 @@ export default function LoginPage({ navigate }: Props) {
     borderRadius: 8,
     border: `1.5px solid ${focused === field ? '#2F6FED' : '#E2E8F0'}`,
     outline: 'none',
-    fontSize: 14,
     fontFamily: "'Inter', sans-serif",
     color: '#0F172A',
     background: '#fff',
