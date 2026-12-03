@@ -82,6 +82,56 @@
   --mb-shadow-md: 0 4px 12px rgba(0, 0, 0, 0.06), 0 16px 40px rgba(0, 0, 0, 0.06);
 }
 
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --mb-bg: #0B1120;
+  --mb-page-bg: #0B1120;
+  --mb-surface: #111827;
+  --mb-surface-2: #1E293B;
+  --mb-surface-3: #0F172A;
+  --mb-nav-bg: rgba(15, 23, 42, 0.92);
+  --mb-text: #F1F5F9;
+  --mb-text-secondary: #CBD5E1;
+  --mb-text-muted: #94A3B8;
+  --mb-text-subtle: #64748B;
+  --mb-border: #1E293B;
+  --mb-border-soft: #1E293B;
+  --mb-primary-soft: rgba(47, 111, 237, 0.16);
+  --mb-primary-soft-border: rgba(96, 165, 250, 0.35);
+  --mb-hero-bg: linear-gradient(135deg, #0F172A 0%, #111C33 50%, #0B1120 100%);
+  --mb-row-hover: #172033;
+  --mb-stat-all-bg: #1E293B;
+  --mb-stat-all-text: #F1F5F9;
+  --mb-stat-all-border: #334155;
+  --mb-stat-warn-bg: rgba(245, 158, 11, 0.14);
+  --mb-stat-warn-text: #FCD34D;
+  --mb-stat-warn-border: rgba(245, 158, 11, 0.32);
+  --mb-stat-info-bg: rgba(59, 130, 246, 0.16);
+  --mb-stat-info-text: #93C5FD;
+  --mb-stat-info-border: rgba(59, 130, 246, 0.35);
+  --mb-stat-ok-bg: rgba(16, 185, 129, 0.15);
+  --mb-stat-ok-text: #6EE7B7;
+  --mb-stat-ok-border: rgba(16, 185, 129, 0.32);
+  --mb-stat-purple-bg: rgba(139, 92, 246, 0.16);
+  --mb-stat-purple-text: #C4B5FD;
+  --mb-stat-purple-border: rgba(139, 92, 246, 0.35);
+  --mb-badge-pending-bg: rgba(245, 158, 11, 0.18);
+  --mb-badge-pending-text: #FCD34D;
+  --mb-badge-confirmed-bg: rgba(59, 130, 246, 0.2);
+  --mb-badge-confirmed-text: #93C5FD;
+  --mb-badge-completed-bg: rgba(16, 185, 129, 0.18);
+  --mb-badge-completed-text: #6EE7B7;
+  --mb-badge-cancelled-bg: rgba(239, 68, 68, 0.18);
+  --mb-badge-cancelled-text: #FCA5A5;
+  --mb-danger-soft-bg: rgba(239, 68, 68, 0.14);
+  --mb-danger-soft-border: rgba(239, 68, 68, 0.35);
+  --mb-danger-soft-hover: rgba(239, 68, 68, 0.24);
+  --mb-alert-warn-bg: rgba(245, 158, 11, 0.14);
+  --mb-alert-warn-border: rgba(245, 158, 11, 0.35);
+  --mb-shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.35);
+  --mb-shadow-md: 0 8px 24px rgba(0, 0, 0, 0.45), 0 16px 40px rgba(0, 0, 0, 0.35);
+}
+
 html {
   font-family: 'Inter', sans-serif;
   color: var(--mb-text);
