@@ -1536,3 +1536,32 @@ img {
     grid-template-columns: 1fr;
   }
 }
+
+.mb-auth-topbar {
+  width: 100%;
+  max-width: 520px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.mb-topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+@media (max-width: 480px) {
+  .mb-auth-topbar {
+    margin-bottom: 18px;
+  }
+  .mb-appt-actions > div {
+    width: 100%;
+  }
+  .mb-appt-actions > div > button {
+    flex: 1;
+  }
+}
