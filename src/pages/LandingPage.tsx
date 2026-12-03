@@ -416,8 +416,8 @@ export default function LandingPage({ navigate }: Props) {
                 display: 'inline-flex',
                 alignItems: 'center',
                 gap: 8,
-                background: '#EBF1FD',
-                border: '1px solid rgba(47,111,237,0.2)',
+                background: 'var(--mb-primary-soft)',
+                border: '1px solid var(--mb-primary-soft-border)',
                 borderRadius: 20,
                 padding: '6px 14px',
                 marginBottom: 24,
@@ -435,7 +435,7 @@ export default function LandingPage({ navigate }: Props) {
                 fontSize: 'clamp(32px, 5vw, 60px)',
                 fontWeight: 800,
                 lineHeight: 1.12,
-                color: '#0F172A',
+                color: 'var(--mb-text)',
                 margin: '0 0 18px',
                 letterSpacing: '-0.8px',
               }}
@@ -452,7 +452,7 @@ export default function LandingPage({ navigate }: Props) {
             {/* Search bar */}
             <div className="mb-hero-search">
               <div className="mb-hero-search-input-wrap">
-                <div style={{ display: 'flex', alignItems: 'center', padding: '0 14px', borderRight: '1.5px solid #E2E8F0' }}>
+                <div style={{ display: 'flex', alignItems: 'center', padding: '0 14px', borderRight: '1.5px solid var(--mb-border)' }}>
                   <svg width="18" height="18" fill="none" viewBox="0 0 24 24">
                     <circle cx="11" cy="11" r="7" stroke="#94A3B8" strokeWidth="2" />
                     <path d="M20 20l-3-3" stroke="#94A3B8" strokeWidth="2" strokeLinecap="round" />
@@ -473,7 +473,7 @@ export default function LandingPage({ navigate }: Props) {
                     border: 'none',
                     outline: 'none',
                     fontSize: 15,
-                    color: '#0F172A',
+                    color: 'var(--mb-text)',
                     background: 'transparent',
                     fontFamily: "'Inter', sans-serif",
                   }}
@@ -501,10 +501,10 @@ export default function LandingPage({ navigate }: Props) {
                 { val: '4.9★', label: 'Average rating' },
               ].map((stat) => (
                 <div key={stat.label}>
-                  <div style={{ fontFamily: "'Poppins', sans-serif", fontSize: 22, fontWeight: 700, color: '#0F172A' }}>
+                  <div style={{ fontFamily: "'Poppins', sans-serif", fontSize: 22, fontWeight: 700, color: 'var(--mb-text)' }}>
                     {stat.val}
                   </div>
-                  <div style={{ fontSize: 13, color: '#64748B', marginTop: 2 }}>{stat.label}</div>
+                  <div style={{ fontSize: 13, color: 'var(--mb-text-muted)', marginTop: 2 }}>{stat.label}</div>
                 </div>
               ))}
             </div>
@@ -554,15 +554,15 @@ export default function LandingPage({ navigate }: Props) {
                 </svg>
               </div>
               <div>
-                <div style={{ fontSize: 12, color: '#64748B', marginBottom: 2 }}>Next Appointment</div>
-                <div style={{ fontSize: 14, fontWeight: 700, color: '#0F172A' }}>Dr. Sarah Mitchell</div>
-                <div style={{ fontSize: 12, color: '#2F6FED', marginTop: 1 }}>Today, 3:00 PM</div>
+                <div style={{ fontSize: 12, color: 'var(--mb-text-muted)', marginBottom: 2 }}>Next Appointment</div>
+                <div style={{ fontSize: 14, fontWeight: 700, color: 'var(--mb-text)' }}>Dr. Sarah Mitchell</div>
+                <div style={{ fontSize: 12, color: '#3B82F6', marginTop: 1 }}>Today, 3:00 PM</div>
               </div>
             </div>
 
             {/* Floating card: rating */}
             <div className="mb-hero-float-rating">
-              <div style={{ fontSize: 22, fontWeight: 800, color: '#0F172A', fontFamily: "'Poppins', sans-serif" }}>4.9</div>
+              <div style={{ fontSize: 22, fontWeight: 800, color: 'var(--mb-text)', fontFamily: "'Poppins', sans-serif" }}>4.9</div>
               <div style={{ display: 'flex', gap: 2, justifyContent: 'center', margin: '4px 0' }}>
                 {[1, 2, 3, 4, 5].map((i) => (
                   <svg key={i} width="12" height="12" viewBox="0 0 24 24" fill="#F59E0B">
@@ -570,7 +570,7 @@ export default function LandingPage({ navigate }: Props) {
                   </svg>
                 ))}
               </div>
-              <div style={{ fontSize: 11, color: '#64748B' }}>2.3k reviews</div>
+              <div style={{ fontSize: 11, color: 'var(--mb-text-muted)' }}>2.3k reviews</div>
             </div>
           </div>
         </div>
