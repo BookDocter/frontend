@@ -173,10 +173,10 @@ export default function PatientDashboard({ navigate }: Props) {
             {/* Summary cards */}
             <div className="mb-stats-4">
               {[
-                { label: 'Total Visits', val: counts.all, bg: '#F8FAFC', color: '#0F172A', border: '#E2E8F0' },
-                { label: 'Pending Approval', val: counts.pending, bg: '#FEF3C7', color: '#92400E', border: '#FDE68A' },
-                { label: 'Confirmed', val: counts.confirmed, bg: '#DBEAFE', color: '#1E40AF', border: '#BFDBFE' },
-                { label: 'Completed Visits', val: counts.completed, bg: '#D1FAE5', color: '#065F46', border: '#A7F3D0' },
+                { label: 'Total Visits', val: counts.all, bg: 'var(--mb-stat-all-bg)', color: 'var(--mb-stat-all-text)', border: 'var(--mb-stat-all-border)' },
+                { label: 'Pending Approval', val: counts.pending, bg: 'var(--mb-stat-warn-bg)', color: 'var(--mb-stat-warn-text)', border: 'var(--mb-stat-warn-border)' },
+                { label: 'Confirmed', val: counts.confirmed, bg: 'var(--mb-stat-info-bg)', color: 'var(--mb-stat-info-text)', border: 'var(--mb-stat-info-border)' },
+                { label: 'Completed Visits', val: counts.completed, bg: 'var(--mb-stat-ok-bg)', color: 'var(--mb-stat-ok-text)', border: 'var(--mb-stat-ok-border)' },
               ].map((card) => (
                 <div key={card.label} style={{ background: card.bg, border: `1px solid ${card.border}`, borderRadius: 12, padding: '16px 20px' }}>
                   <div style={{ fontFamily: "'Poppins', sans-serif", fontSize: 28, fontWeight: 700, color: card.color }}>{card.val}</div>
@@ -201,8 +201,8 @@ export default function PatientDashboard({ navigate }: Props) {
                     padding: '7px 16px',
                     borderRadius: 8,
                     border: 'none',
-                    background: activeTab === tab.key ? '#fff' : 'transparent',
-                    color: activeTab === tab.key ? '#0F172A' : '#64748B',
+                    background: activeTab === tab.key ? 'var(--mb-surface)' : 'transparent',
+                    color: activeTab === tab.key ? 'var(--mb-text)' : 'var(--mb-text-muted)',
                     fontSize: 13,
                     fontWeight: activeTab === tab.key ? 600 : 400,
                     cursor: 'pointer',
@@ -225,12 +225,12 @@ export default function PatientDashboard({ navigate }: Props) {
                 <span style={{ fontSize: 14 }}>Retrieving your appointment history logs...</span>
               </div>
             ) : filtered.length === 0 ? (
-              <div style={{ textAlign: 'center', padding: '60px 24px', background: '#fff', borderRadius: 14, border: '1px solid #E2E8F0' }}>
+              <div style={{ textAlign: 'center', padding: '60px 24px', background: 'var(--mb-surface)', borderRadius: 14, border: '1px solid var(--mb-border)' }}>
                 <svg width="48" height="48" fill="none" viewBox="0 0 24 24" style={{ margin: '0 auto 16px', display: 'block' }}>
                   <rect x="3" y="4" width="18" height="17" rx="3" stroke="#CBD5E1" strokeWidth="2"/>
                   <path d="M3 9h18M8 2v4M16 2v4" stroke="#CBD5E1" strokeWidth="2" strokeLinecap="round"/>
                 </svg>
-                <p style={{ fontFamily: "'Poppins', sans-serif", fontSize: 16, fontWeight: 600, color: '#475569', margin: '0 0 8px' }}>No appointments</p>
+                <p style={{ fontFamily: "'Poppins', sans-serif", fontSize: 16, fontWeight: 600, color: 'var(--mb-text-secondary)', margin: '0 0 8px' }}>No appointments</p>
                 <p style={{ fontSize: 14, color: '#94A3B8', margin: '0 0 20px' }}>No appointments found under the selected category.</p>
                 <button onClick={() => navigate('doctors')} style={{ padding: '10px 24px', borderRadius: 8, border: 'none', background: '#2F6FED', color: '#fff', fontSize: 14, fontWeight: 600, cursor: 'pointer', fontFamily: "'Inter', sans-serif" }}>
                   Book Appointment
