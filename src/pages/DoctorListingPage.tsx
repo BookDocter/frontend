@@ -117,41 +117,34 @@ export default function DoctorListingPage({ navigate }: Props) {
               placeholder="Search doctors by name..."
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              style={{ flex: 1, minWidth: 0, padding: '10px 10px', border: 'none', outline: 'none', fontSize: 14, background: 'transparent', fontFamily: "'Inter', sans-serif", color: '#0F172A' }}
+              className="mb-input"
+              style={{ flex: 1, minWidth: 0, padding: '10px 10px', border: 'none', background: 'transparent' }}
             />
           </div>
 
-          <div style={{ display: 'flex', gap: 10, alignItems: 'center' }}>
+          <div className="mb-listing-auth">
             {token && user ? (
               <>
                 <button
                   onClick={handleGoToDashboard}
+                  className="mb-listing-auth-btn"
                   style={{
-                    padding: '8px 18px',
-                    borderRadius: 8,
                     border: 'none',
                     background: '#2F6FED',
-                    fontSize: 14,
                     fontWeight: 600,
                     color: '#fff',
-                    cursor: 'pointer',
-                    fontFamily: "'Inter', sans-serif"
                   }}
                 >
                   Dashboard
                 </button>
                 <button
                   onClick={handleLogout}
+                  className="mb-listing-auth-btn"
                   style={{
-                    padding: '8px 18px',
-                    borderRadius: 8,
                     border: '1.5px solid #E2E8F0',
                     background: 'transparent',
-                    fontSize: 14,
                     fontWeight: 500,
                     color: '#475569',
-                    cursor: 'pointer',
-                    fontFamily: "'Inter', sans-serif"
                   }}
                 >
                   Logout
@@ -159,8 +152,8 @@ export default function DoctorListingPage({ navigate }: Props) {
               </>
             ) : (
               <>
-                <button onClick={() => navigate('login')} style={{ padding: '8px 18px', borderRadius: 8, border: '1.5px solid #E2E8F0', background: 'transparent', fontSize: 14, fontWeight: 500, color: '#475569', cursor: 'pointer', fontFamily: "'Inter', sans-serif" }}>Login</button>
-                <button onClick={() => navigate('register')} style={{ padding: '8px 18px', borderRadius: 8, border: 'none', background: '#2F6FED', fontSize: 14, fontWeight: 600, color: '#fff', cursor: 'pointer', fontFamily: "'Inter', sans-serif" }}>Register</button>
+                <button onClick={() => navigate('login')} className="mb-listing-auth-btn" style={{ border: '1.5px solid #E2E8F0', background: 'transparent', fontWeight: 500, color: '#475569' }}>Login</button>
+                <button onClick={() => navigate('register')} className="mb-listing-auth-btn" style={{ border: 'none', background: '#2F6FED', fontWeight: 600, color: '#fff' }}>Register</button>
               </>
             )}
           </div>
@@ -266,10 +259,10 @@ export default function DoctorListingPage({ navigate }: Props) {
                       <img
                         src={doc.photoUrl}
                         alt={doc.name}
-                        style={{ width: 80, height: 80, borderRadius: 14, objectFit: 'cover', display: 'block', background: '#EBF1FD' }}
+                        className="mb-listing-avatar"
                       />
                     ) : (
-                      <div style={{ width: 80, height: 80, borderRadius: 14, background: '#EBF1FD', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '2rem' }}>
+                      <div className="mb-listing-avatar" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '2rem' }}>
                         👨‍⚕️
                       </div>
                     )}

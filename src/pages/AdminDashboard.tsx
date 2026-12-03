@@ -156,7 +156,7 @@ export default function AdminDashboard({ navigate }: Props) {
         {/* VIEW 1: Overview */}
         {activeNav === 'overview' && (
           <div>
-            <h1 style={{ fontFamily: "'Poppins', sans-serif", fontSize: 26, fontWeight: 700, color: '#0F172A', margin: '0 0 28px', letterSpacing: '-0.3px' }}>Administrator Panel</h1>
+            <h1 className="mb-page-title" style={{ marginBottom: 24 }}>Administrator Panel</h1>
             <div className="mb-stats-4">
               {stats.map((s) => (
                 <div key={s.label} style={{ background: s.bg, border: `1px solid ${s.border}`, borderRadius: 14, padding: '20px 22px' }}>
@@ -186,9 +186,11 @@ export default function AdminDashboard({ navigate }: Props) {
         {/* VIEW 2: Doctor Approvals */}
         {activeNav === 'approvals' && (
           <div>
-            <div style={{ marginBottom: 28 }}>
-              <h1 style={{ fontFamily: "'Poppins', sans-serif", fontSize: 26, fontWeight: 700, color: '#0F172A', margin: '0 0 4px', letterSpacing: '-0.3px' }}>Doctor Registration Approvals</h1>
-              <p style={{ fontSize: 14, color: '#64748B', margin: 0 }}>{pendingCount} application requests pending</p>
+            <div className="mb-page-header">
+              <div>
+                <h1 className="mb-page-title">Doctor Registration Approvals</h1>
+                <p style={{ fontSize: 14, color: '#64748B', margin: 0 }}>{pendingCount} application requests pending</p>
+              </div>
             </div>
 
             {loading ? (
@@ -243,9 +245,9 @@ export default function AdminDashboard({ navigate }: Props) {
         {/* VIEW 3: User directory */}
         {activeNav === 'users' && (
           <div>
-            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 28, flexWrap: 'wrap', gap: 12 }}>
+            <div className="mb-page-header">
               <div>
-                <h1 style={{ fontFamily: "'Poppins', sans-serif", fontSize: 26, fontWeight: 700, color: '#0F172A', margin: '0 0 4px', letterSpacing: '-0.3px' }}>User Management Directory</h1>
+                <h1 className="mb-page-title">User Management Directory</h1>
                 <p style={{ fontSize: 14, color: '#64748B', margin: 0 }}>{filteredUsers.length} active registered listings</p>
               </div>
               <div className="mb-filter-group">
@@ -257,11 +259,12 @@ export default function AdminDashboard({ navigate }: Props) {
                     placeholder="Search users by name..."
                     value={userSearch}
                     onChange={(e) => setUserSearch(e.target.value)}
-                    style={{ padding: '9px 0', border: 'none', outline: 'none', fontSize: 13, fontFamily: "'Inter', sans-serif", background: 'transparent', width: '100%', minWidth: 0 }}
+                    className="mb-input"
+                    style={{ padding: '9px 0', border: 'none', background: 'transparent' }}
                   />
                 </div>
                 {/* Role filter */}
-                <div style={{ display: 'flex', background: '#F1F5F9', borderRadius: 8, padding: 3, gap: 2 }}>
+                <div className="mb-role-tabs">
                   {(['all', 'doctor', 'patient'] as const).map((roleVal) => (
                     <button
                       key={roleVal}
