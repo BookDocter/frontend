@@ -325,9 +325,9 @@ export default function DoctorDashboard({ navigate }: Props) {
             </div>
 
             {/* Table */}
-            <div style={{ background: '#fff', borderRadius: 14, border: '1px solid #E2E8F0', overflow: 'hidden', boxShadow: '0 1px 3px rgba(0,0,0,0.04)' }}>
+            <div style={{ background: 'var(--mb-surface)', borderRadius: 14, border: '1px solid var(--mb-border)', overflow: 'hidden', boxShadow: 'var(--mb-shadow-sm)' }}>
               <div className="mb-panel-header">
-                <h3 style={{ fontFamily: "'Poppins', sans-serif", fontSize: 16, fontWeight: 600, color: '#0F172A', margin: 0 }}>Consultation Records</h3>
+                <h3 style={{ fontFamily: "'Poppins', sans-serif", fontSize: 16, fontWeight: 600, color: 'var(--mb-text)', margin: 0 }}>Consultation Records</h3>
                 <span style={{ fontSize: 12, color: '#64748B', fontWeight: 500 }}>{appointments.length} record{appointments.length === 1 ? '' : 's'}</span>
               </div>
 
@@ -345,7 +345,7 @@ export default function DoctorDashboard({ navigate }: Props) {
                   {appointments.map((apt) => (
                     <div
                       key={apt.id}
-                      style={{ border: '1px solid #E2E8F0', borderRadius: 12, padding: 14, background: '#fff', display: 'flex', flexDirection: 'column', gap: 10 }}
+                      style={{ border: '1px solid var(--mb-border)', borderRadius: 12, padding: 14, background: 'var(--mb-surface-2)', display: 'flex', flexDirection: 'column', gap: 10 }}
                     >
                       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 10, flexWrap: 'wrap' }}>
                         <div style={{ display: 'flex', alignItems: 'center', gap: 10, minWidth: 0 }}>
@@ -353,20 +353,20 @@ export default function DoctorDashboard({ navigate }: Props) {
                             {apt.patientName.split(' ').map((n) => n[0]).join('')}
                           </div>
                           <div style={{ minWidth: 0 }}>
-                            <div style={{ fontSize: 14, fontWeight: 600, color: '#0F172A' }}>{apt.patientName}</div>
-                            <div style={{ fontSize: 12, color: '#64748B' }}>{apt.patientPhone || 'N/A'}</div>
+                            <div style={{ fontSize: 14, fontWeight: 600, color: 'var(--mb-text)' }}>{apt.patientName}</div>
+                            <div style={{ fontSize: 12, color: 'var(--mb-text-muted)' }}>{apt.patientPhone || 'N/A'}</div>
                           </div>
                         </div>
                         <StatusBadge status={apt.status} compact />
                       </div>
-                      <div style={{ fontSize: 13, color: '#475569', display: 'flex', gap: 12, flexWrap: 'wrap' }}>
+                      <div style={{ fontSize: 13, color: 'var(--mb-text-secondary)', display: 'flex', gap: 12, flexWrap: 'wrap' }}>
                         <span>📅 {apt.date}</span>
                         <span>🕒 {apt.timeSlot}</span>
                       </div>
-                      <div style={{ fontSize: 13, color: '#64748B', wordBreak: 'break-word' }}>
-                        <strong style={{ color: '#0F172A' }}>Reason:</strong> {apt.reason}
+                      <div style={{ fontSize: 13, color: 'var(--mb-text-muted)', wordBreak: 'break-word' }}>
+                        <strong style={{ color: 'var(--mb-text)' }}>Reason:</strong> {apt.reason}
                       </div>
-                      <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', paddingTop: 6, borderTop: '1px solid #F1F5F9' }}>
+                      <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', paddingTop: 8, borderTop: '1px solid var(--mb-border)' }}>
                         {apt.status === 'PENDING' && (
                           <>
                             <button onClick={() => handleUpdateStatus(apt.id, 'CONFIRMED')} style={{ flex: 1, minHeight: 38, padding: '8px 12px', borderRadius: 6, border: 'none', background: '#D1FAE5', color: '#065F46', fontSize: 12, fontWeight: 600, cursor: 'pointer', fontFamily: "'Inter', sans-serif" }}>Confirm</button>
@@ -390,9 +390,9 @@ export default function DoctorDashboard({ navigate }: Props) {
                 <div className="mb-table-desktop mb-table-scroll">
                   <table style={{ width: '100%', borderCollapse: 'collapse' }}>
                     <thead>
-                      <tr style={{ background: '#F8FAFC' }}>
+                      <tr style={{ background: 'var(--mb-surface-2)' }}>
                         {['Patient', 'Phone', 'Date', 'Time Slot', 'Reason', 'Status', 'Actions'].map((h) => (
-                          <th key={h} style={{ padding: '12px 20px', fontSize: 12, fontWeight: 600, color: '#64748B', textAlign: 'left', textTransform: 'uppercase', letterSpacing: '0.5px', whiteSpace: 'nowrap', borderBottom: '1px solid #E2E8F0' }}>{h}</th>
+                          <th key={h} style={{ padding: '12px 20px', fontSize: 12, fontWeight: 600, color: 'var(--mb-text-muted)', textAlign: 'left', textTransform: 'uppercase', letterSpacing: '0.5px', whiteSpace: 'nowrap', borderBottom: '1px solid var(--mb-border)' }}>{h}</th>
                         ))}
                       </tr>
                     </thead>
@@ -400,8 +400,8 @@ export default function DoctorDashboard({ navigate }: Props) {
                       {appointments.map((apt, idx) => (
                         <tr
                           key={apt.id}
-                          style={{ borderBottom: idx < appointments.length - 1 ? '1px solid #F1F5F9' : 'none' }}
-                          onMouseOver={(e) => { e.currentTarget.style.background = '#FAFAFA' }}
+                          style={{ borderBottom: idx < appointments.length - 1 ? '1px solid var(--mb-border-soft)' : 'none' }}
+                          onMouseOver={(e) => { e.currentTarget.style.background = 'var(--mb-row-hover)' }}
                           onMouseOut={(e) => { e.currentTarget.style.background = 'transparent' }}
                         >
                           <td style={{ padding: '16px 20px' }}>
@@ -410,15 +410,15 @@ export default function DoctorDashboard({ navigate }: Props) {
                                 {apt.patientName.split(' ').map((n) => n[0]).join('')}
                               </div>
                               <div>
-                                <div style={{ fontSize: 14, fontWeight: 600, color: '#0F172A' }}>{apt.patientName}</div>
+                                <div style={{ fontSize: 14, fontWeight: 600, color: 'var(--mb-text)' }}>{apt.patientName}</div>
                                 <div style={{ fontSize: 11, color: '#94A3B8' }}>Patient ID: {apt.patientId}</div>
                               </div>
                             </div>
                           </td>
-                          <td style={{ padding: '16px 20px', fontSize: 13, color: '#475569' }}>{apt.patientPhone || 'N/A'}</td>
-                          <td style={{ padding: '16px 20px', fontSize: 13, color: '#475569', fontWeight: 500, whiteSpace: 'nowrap' }}>{apt.date}</td>
-                          <td style={{ padding: '16px 20px', fontSize: 13, color: '#475569', fontWeight: 500, whiteSpace: 'nowrap' }}>{apt.timeSlot}</td>
-                          <td style={{ padding: '16px 20px', fontSize: 13, color: '#64748B', maxWidth: 200, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{apt.reason}</td>
+                          <td style={{ padding: '16px 20px', fontSize: 13, color: 'var(--mb-text-secondary)' }}>{apt.patientPhone || 'N/A'}</td>
+                          <td style={{ padding: '16px 20px', fontSize: 13, color: 'var(--mb-text-secondary)', fontWeight: 500, whiteSpace: 'nowrap' }}>{apt.date}</td>
+                          <td style={{ padding: '16px 20px', fontSize: 13, color: 'var(--mb-text-secondary)', fontWeight: 500, whiteSpace: 'nowrap' }}>{apt.timeSlot}</td>
+                          <td style={{ padding: '16px 20px', fontSize: 13, color: 'var(--mb-text-muted)', maxWidth: 200, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{apt.reason}</td>
                           <td style={{ padding: '16px 20px' }}><StatusBadge status={apt.status} compact /></td>
                           <td style={{ padding: '16px 20px' }}>
                             <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
