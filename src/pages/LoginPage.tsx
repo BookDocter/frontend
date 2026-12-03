@@ -1,6 +1,7 @@
 import React, { useState } from 'react'
 import type { Page } from '../App'
 import { useAuth } from '../context/AuthContext'
+import ThemeToggle from '../components/ThemeToggle'
 
 interface Props {
   navigate: (p: Page) => void
@@ -39,12 +40,11 @@ export default function LoginPage({ navigate }: Props) {
     width: '100%',
     padding: '13px 14px',
     borderRadius: 8,
-    border: `1.5px solid ${focused === field ? '#2F6FED' : '#E2E8F0'}`,
+    border: `1.5px solid ${focused === field ? '#3B82F6' : 'var(--mb-border)'}`,
     outline: 'none',
-    fontSize: 14,
     fontFamily: "'Inter', sans-serif",
-    color: '#0F172A',
-    background: '#fff',
+    color: 'var(--mb-text)',
+    background: 'var(--mb-surface-2)',
     boxSizing: 'border-box',
     boxShadow: focused === field ? '0 0 0 3px rgba(47,111,237,0.1)' : 'none',
     transition: 'all 0.15s',
@@ -52,17 +52,20 @@ export default function LoginPage({ navigate }: Props) {
 
   return (
     <div className="mb-auth-page">
-      {/* Logo */}
-      <div
-        style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 24, cursor: 'pointer' }}
-        onClick={() => navigate('landing')}
-      >
-        <div style={{ width: 36, height: 36, background: '#2F6FED', borderRadius: 10, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-          <svg width="20" height="20" fill="none" viewBox="0 0 24 24">
-            <path d="M12 4v16M4 12h16" stroke="#fff" strokeWidth="2.5" strokeLinecap="round" />
-          </svg>
+      {/* Top bar */}
+      <div className="mb-auth-topbar" style={{ maxWidth: 440 }}>
+        <div
+          style={{ display: 'flex', alignItems: 'center', gap: 10, cursor: 'pointer' }}
+          onClick={() => navigate('landing')}
+        >
+          <div style={{ width: 36, height: 36, background: '#2F6FED', borderRadius: 10, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+            <svg width="20" height="20" fill="none" viewBox="0 0 24 24">
+              <path d="M12 4v16M4 12h16" stroke="#fff" strokeWidth="2.5" strokeLinecap="round" />
+            </svg>
+          </div>
+          <span style={{ fontFamily: "'Poppins', sans-serif", fontWeight: 700, fontSize: 20, color: 'var(--mb-text)' }}>MediBook</span>
         </div>
-        <span style={{ fontFamily: "'Poppins', sans-serif", fontWeight: 700, fontSize: 20, color: '#0F172A' }}>MediBook</span>
+        <ThemeToggle />
       </div>
 
       {/* Card */}
@@ -72,7 +75,7 @@ export default function LoginPage({ navigate }: Props) {
             style={{
               width: 56,
               height: 56,
-              background: '#EBF1FD',
+              background: 'var(--mb-primary-soft)',
               borderRadius: 16,
               display: 'flex',
               alignItems: 'center',
@@ -91,19 +94,19 @@ export default function LoginPage({ navigate }: Props) {
               fontFamily: "'Poppins', sans-serif",
               fontSize: 24,
               fontWeight: 700,
-              color: '#0F172A',
+              color: 'var(--mb-text)',
               margin: '0 0 6px',
               letterSpacing: '-0.3px',
             }}
           >
             Welcome back
           </h1>
-          <p style={{ fontSize: 14, color: '#64748B', margin: 0 }}>Sign in to your MediBook account</p>
+          <p style={{ fontSize: 14, color: 'var(--mb-text-muted)', margin: 0 }}>Sign in to your MediBook account</p>
         </div>
 
         <form onSubmit={handleSubmit}>
           <div style={{ marginBottom: 16 }}>
-            <label style={{ display: 'block', fontSize: 13, fontWeight: 500, color: '#374151', marginBottom: 6 }}>
+            <label style={{ display: 'block', fontSize: 13, fontWeight: 500, color: 'var(--mb-text-secondary)', marginBottom: 6 }}>
               Email Address
             </label>
             <input
@@ -121,7 +124,7 @@ export default function LoginPage({ navigate }: Props) {
 
           <div style={{ marginBottom: 8 }}>
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 6 }}>
-              <label style={{ fontSize: 13, fontWeight: 500, color: '#374151' }}>Password</label>
+              <label style={{ fontSize: 13, fontWeight: 500, color: 'var(--mb-text-secondary)' }}>Password</label>
             </div>
             <div style={{ position: 'relative' }}>
               <input
@@ -170,7 +173,7 @@ export default function LoginPage({ navigate }: Props) {
 
           <label style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 24, marginTop: 16, cursor: 'pointer' }}>
             <input type="checkbox" style={{ accentColor: '#2F6FED', width: 15, height: 15 }} />
-            <span style={{ fontSize: 13, color: '#64748B' }}>Keep me signed in</span>
+            <span style={{ fontSize: 13, color: 'var(--mb-text-muted)' }}>Keep me signed in</span>
           </label>
 
           <button
@@ -197,7 +200,7 @@ export default function LoginPage({ navigate }: Props) {
           </button>
         </form>
 
-        <p style={{ textAlign: 'center', fontSize: 13, color: '#64748B', margin: '20px 0 0' }}>
+        <p style={{ textAlign: 'center', fontSize: 13, color: 'var(--mb-text-muted)', margin: '20px 0 0' }}>
           New to MediBook?{' '}
           <button
             onClick={() => navigate('register')}
