@@ -56,8 +56,8 @@ const steps = [
     num: '01',
     icon: (
       <svg width="28" height="28" fill="none" viewBox="0 0 24 24">
-        <circle cx="11" cy="11" r="7" stroke="#2F6FED" strokeWidth="2" />
-        <path d="M20 20l-3-3" stroke="#2F6FED" strokeWidth="2" strokeLinecap="round" />
+        <circle cx="11" cy="11" r="7" stroke="var(--mb-accent)" strokeWidth="2" />
+        <path d="M20 20l-3-3" stroke="var(--mb-accent)" strokeWidth="2" strokeLinecap="round" />
       </svg>
     ),
     title: 'Find Your Doctor',
@@ -67,8 +67,8 @@ const steps = [
     num: '02',
     icon: (
       <svg width="28" height="28" fill="none" viewBox="0 0 24 24">
-        <rect x="3" y="4" width="18" height="17" rx="3" stroke="#2F6FED" strokeWidth="2" />
-        <path d="M3 9h18M8 2v4M16 2v4" stroke="#2F6FED" strokeWidth="2" strokeLinecap="round" />
+        <rect x="3" y="4" width="18" height="17" rx="3" stroke="var(--mb-accent)" strokeWidth="2" />
+        <path d="M3 9h18M8 2v4M16 2v4" stroke="var(--mb-accent)" strokeWidth="2" strokeLinecap="round" />
       </svg>
     ),
     title: 'Book a Slot',
@@ -78,8 +78,8 @@ const steps = [
     num: '03',
     icon: (
       <svg width="28" height="28" fill="none" viewBox="0 0 24 24">
-        <path d="M9 12l2 2 4-4" stroke="#2F6FED" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-        <circle cx="12" cy="12" r="9" stroke="#2F6FED" strokeWidth="2" />
+        <path d="M9 12l2 2 4-4" stroke="var(--mb-accent)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+        <circle cx="12" cy="12" r="9" stroke="var(--mb-accent)" strokeWidth="2" />
       </svg>
     ),
     title: 'Get Confirmed',
@@ -137,7 +137,7 @@ export default function LandingPage({ navigate }: Props) {
               style={{
                 width: 36,
                 height: 36,
-                background: '#2F6FED',
+                background: 'var(--mb-accent)',
                 borderRadius: 10,
                 display: 'flex',
                 alignItems: 'center',
@@ -145,12 +145,12 @@ export default function LandingPage({ navigate }: Props) {
               }}
             >
               <svg width="20" height="20" fill="none" viewBox="0 0 24 24">
-                <path d="M12 4v16M4 12h16" stroke="#fff" strokeWidth="2.5" strokeLinecap="round" />
+                <path d="M12 4v16M4 12h16" stroke="var(--mb-accent-fg)" strokeWidth="2.5" strokeLinecap="round" />
               </svg>
             </div>
             <span
               style={{
-                fontFamily: "'Poppins', sans-serif",
+                fontFamily: "var(--font-display)",
                 fontWeight: 700,
                 fontSize: 20,
                 color: 'var(--mb-text)',
@@ -182,7 +182,7 @@ export default function LandingPage({ navigate }: Props) {
                   borderBottom: '2px solid transparent',
                 }}
                 onMouseOver={(e) => {
-                  e.currentTarget.style.color = '#3B82F6'
+                  e.currentTarget.style.color = 'var(--mb-accent)'
                 }}
                 onMouseOut={(e) => {
                   e.currentTarget.style.color = 'var(--mb-text-secondary)'
@@ -205,18 +205,17 @@ export default function LandingPage({ navigate }: Props) {
                     padding: '9px 20px',
                     borderRadius: 8,
                     border: 'none',
-                    background: '#2F6FED',
+                    background: 'var(--mb-accent)',
                     fontSize: 14,
-                    fontWeight: 600,
-                    color: '#fff',
+                    fontWeight: 700,
+                    color: 'var(--mb-accent-fg)',
                     cursor: 'pointer',
-                    boxShadow: '0 2px 8px rgba(47,111,237,0.32)',
                   }}
                   onMouseOver={(e) => {
-                    e.currentTarget.style.background = '#1E56C8'
+                    e.currentTarget.style.background = 'var(--mb-accent-hover)'
                   }}
                   onMouseOut={(e) => {
-                    e.currentTarget.style.background = '#2F6FED'
+                    e.currentTarget.style.background = 'var(--mb-accent)'
                   }}
                 >
                   Dashboard
@@ -234,8 +233,8 @@ export default function LandingPage({ navigate }: Props) {
                     cursor: 'pointer',
                   }}
                   onMouseOver={(e) => {
-                    e.currentTarget.style.borderColor = '#3B82F6'
-                    e.currentTarget.style.color = '#3B82F6'
+                    e.currentTarget.style.borderColor = 'var(--mb-accent)'
+                    e.currentTarget.style.color = 'var(--mb-accent)'
                   }}
                   onMouseOut={(e) => {
                     e.currentTarget.style.borderColor = 'var(--mb-border)'
@@ -260,8 +259,8 @@ export default function LandingPage({ navigate }: Props) {
                     cursor: 'pointer',
                   }}
                   onMouseOver={(e) => {
-                    e.currentTarget.style.borderColor = '#3B82F6'
-                    e.currentTarget.style.color = '#3B82F6'
+                    e.currentTarget.style.borderColor = 'var(--mb-accent)'
+                    e.currentTarget.style.color = 'var(--mb-accent)'
                   }}
                   onMouseOut={(e) => {
                     e.currentTarget.style.borderColor = 'var(--mb-border)'
@@ -276,18 +275,17 @@ export default function LandingPage({ navigate }: Props) {
                     padding: '9px 20px',
                     borderRadius: 8,
                     border: 'none',
-                    background: '#2F6FED',
+                    background: 'var(--mb-accent)',
                     fontSize: 14,
-                    fontWeight: 600,
-                    color: '#fff',
+                    fontWeight: 700,
+                    color: 'var(--mb-accent-fg)',
                     cursor: 'pointer',
-                    boxShadow: '0 2px 8px rgba(47,111,237,0.32)',
                   }}
                   onMouseOver={(e) => {
-                    e.currentTarget.style.background = '#1E56C8'
+                    e.currentTarget.style.background = 'var(--mb-accent-hover)'
                   }}
                   onMouseOut={(e) => {
-                    e.currentTarget.style.background = '#2F6FED'
+                    e.currentTarget.style.background = 'var(--mb-accent)'
                   }}
                 >
                   Get Started
@@ -348,13 +346,13 @@ export default function LandingPage({ navigate }: Props) {
                 <>
                   <button
                     onClick={() => { setMobileMenuOpen(false); handleGoToDashboard() }}
-                    style={{ flex: 1, padding: '10px 14px', borderRadius: 8, border: 'none', background: '#2F6FED', fontSize: 14, fontWeight: 600, color: '#fff', cursor: 'pointer' }}
+                    style={{ flex: 1, padding: '10px 14px', borderRadius: 8, border: 'none', background: 'var(--mb-accent)', fontSize: 14, fontWeight: 700, color: 'var(--mb-accent-fg)', cursor: 'pointer' }}
                   >
                     Dashboard
                   </button>
                   <button
                     onClick={() => { setMobileMenuOpen(false); handleLogout() }}
-                    style={{ flex: 1, padding: '10px 14px', borderRadius: 8, border: '1.5px solid #E2E8F0', background: '#fff', fontSize: 14, fontWeight: 500, color: '#475569', cursor: 'pointer' }}
+                    style={{ flex: 1, padding: '10px 14px', borderRadius: 8, border: '1.5px solid var(--mb-border)', background: 'var(--mb-surface-2)', fontSize: 14, fontWeight: 500, color: 'var(--mb-text-secondary)', cursor: 'pointer' }}
                   >
                     Logout
                   </button>
@@ -363,13 +361,13 @@ export default function LandingPage({ navigate }: Props) {
                 <>
                   <button
                     onClick={() => { setMobileMenuOpen(false); navigate('login') }}
-                    style={{ flex: 1, padding: '10px 14px', borderRadius: 8, border: '1.5px solid #E2E8F0', background: '#fff', fontSize: 14, fontWeight: 500, color: '#475569', cursor: 'pointer' }}
+                    style={{ flex: 1, padding: '10px 14px', borderRadius: 8, border: '1.5px solid var(--mb-border)', background: 'var(--mb-surface-2)', fontSize: 14, fontWeight: 500, color: 'var(--mb-text-secondary)', cursor: 'pointer' }}
                   >
                     Login
                   </button>
                   <button
                     onClick={() => { setMobileMenuOpen(false); navigate('register') }}
-                    style={{ flex: 1, padding: '10px 14px', borderRadius: 8, border: 'none', background: '#2F6FED', fontSize: 14, fontWeight: 600, color: '#fff', cursor: 'pointer' }}
+                    style={{ flex: 1, padding: '10px 14px', borderRadius: 8, border: 'none', background: 'var(--mb-accent)', fontSize: 14, fontWeight: 700, color: 'var(--mb-accent-fg)', cursor: 'pointer' }}
                   >
                     Get Started
                   </button>
@@ -423,15 +421,15 @@ export default function LandingPage({ navigate }: Props) {
                 marginBottom: 24,
               }}
             >
-              <div style={{ width: 8, height: 8, borderRadius: '50%', background: '#10B981' }} />
-              <span style={{ fontSize: 13, fontWeight: 500, color: '#2F6FED' }}>
+              <div style={{ width: 8, height: 8, borderRadius: '50%', background: 'var(--mb-success)' }} />
+              <span style={{ fontSize: 13, fontWeight: 600, color: 'var(--mb-accent)' }}>
                 2,400+ verified doctors available
               </span>
             </div>
 
             <h1
               style={{
-                fontFamily: "'Poppins', sans-serif",
+                fontFamily: "var(--font-display)",
                 fontSize: 'clamp(32px, 5vw, 60px)',
                 fontWeight: 800,
                 lineHeight: 1.12,
@@ -441,7 +439,7 @@ export default function LandingPage({ navigate }: Props) {
               }}
             >
               Your Health,{' '}
-              <span style={{ color: '#2F6FED' }}>Our Priority</span>
+              <span style={{ color: 'var(--mb-accent)' }}>Our Priority</span>
             </h1>
 
             <p className="mb-hero-subtitle">
@@ -454,8 +452,8 @@ export default function LandingPage({ navigate }: Props) {
               <div className="mb-hero-search-input-wrap">
                 <div style={{ display: 'flex', alignItems: 'center', padding: '0 14px', borderRight: '1.5px solid var(--mb-border)' }}>
                   <svg width="18" height="18" fill="none" viewBox="0 0 24 24">
-                    <circle cx="11" cy="11" r="7" stroke="#94A3B8" strokeWidth="2" />
-                    <path d="M20 20l-3-3" stroke="#94A3B8" strokeWidth="2" strokeLinecap="round" />
+                    <circle cx="11" cy="11" r="7" stroke="var(--mb-text-muted)" strokeWidth="2" />
+                    <path d="M20 20l-3-3" stroke="var(--mb-text-muted)" strokeWidth="2" strokeLinecap="round" />
                   </svg>
                 </div>
                 <input
@@ -482,12 +480,6 @@ export default function LandingPage({ navigate }: Props) {
               <button
                 onClick={() => navigate('doctors')}
                 className="mb-hero-search-btn"
-                onMouseOver={(e) => {
-                  e.currentTarget.style.background = '#1E56C8'
-                }}
-                onMouseOut={(e) => {
-                  e.currentTarget.style.background = '#2F6FED'
-                }}
               >
                 Book Appointment
               </button>
@@ -501,7 +493,7 @@ export default function LandingPage({ navigate }: Props) {
                 { val: '4.9★', label: 'Average rating' },
               ].map((stat) => (
                 <div key={stat.label}>
-                  <div style={{ fontFamily: "'Poppins', sans-serif", fontSize: 22, fontWeight: 700, color: 'var(--mb-text)' }}>
+                  <div style={{ fontFamily: 'var(--font-display)', fontSize: 22, fontWeight: 700, color: 'var(--mb-text)' }}>
                     {stat.val}
                   </div>
                   <div style={{ fontSize: 13, color: 'var(--mb-text-muted)', marginTop: 2 }}>{stat.label}</div>
@@ -541,7 +533,7 @@ export default function LandingPage({ navigate }: Props) {
                   width: 44,
                   height: 44,
                   borderRadius: 12,
-                  background: '#D1FAE5',
+                  background: 'var(--mb-stat-ok-bg)',
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center',
@@ -549,23 +541,23 @@ export default function LandingPage({ navigate }: Props) {
                 }}
               >
                 <svg width="22" height="22" fill="none" viewBox="0 0 24 24">
-                  <path d="M9 12l2 2 4-4" stroke="#10B981" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-                  <circle cx="12" cy="12" r="9" stroke="#10B981" strokeWidth="2" />
+                  <path d="M9 12l2 2 4-4" stroke="var(--mb-success)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+                  <circle cx="12" cy="12" r="9" stroke="var(--mb-success)" strokeWidth="2" />
                 </svg>
               </div>
               <div>
                 <div style={{ fontSize: 12, color: 'var(--mb-text-muted)', marginBottom: 2 }}>Next Appointment</div>
                 <div style={{ fontSize: 14, fontWeight: 700, color: 'var(--mb-text)' }}>Dr. Sarah Mitchell</div>
-                <div style={{ fontSize: 12, color: '#3B82F6', marginTop: 1 }}>Today, 3:00 PM</div>
+                <div style={{ fontSize: 12, color: 'var(--mb-accent)', marginTop: 1 }}>Today, 3:00 PM</div>
               </div>
             </div>
 
             {/* Floating card: rating */}
             <div className="mb-hero-float-rating">
-              <div style={{ fontSize: 22, fontWeight: 800, color: 'var(--mb-text)', fontFamily: "'Poppins', sans-serif" }}>4.9</div>
+              <div style={{ fontSize: 22, fontWeight: 800, color: 'var(--mb-text)', fontFamily: 'var(--font-display)' }}>4.9</div>
               <div style={{ display: 'flex', gap: 2, justifyContent: 'center', margin: '4px 0' }}>
                 {[1, 2, 3, 4, 5].map((i) => (
-                  <svg key={i} width="12" height="12" viewBox="0 0 24 24" fill="#F59E0B">
+                  <svg key={i} width="12" height="12" viewBox="0 0 24 24" fill="var(--mb-warning)">
                     <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
                   </svg>
                 ))}
@@ -596,12 +588,12 @@ export default function LandingPage({ navigate }: Props) {
                   fontWeight: 500,
                   color: 'var(--mb-text-secondary)',
                   cursor: 'pointer',
-                  fontFamily: "'Inter', sans-serif",
+                  fontFamily: 'var(--font-body)',
                 }}
                 onMouseOver={(e) => {
                   e.currentTarget.style.background = 'var(--mb-primary-soft)'
-                  e.currentTarget.style.borderColor = '#3B82F6'
-                  e.currentTarget.style.color = '#3B82F6'
+                  e.currentTarget.style.borderColor = 'var(--mb-accent)'
+                  e.currentTarget.style.color = 'var(--mb-accent)'
                 }}
                 onMouseOut={(e) => {
                   e.currentTarget.style.background = 'var(--mb-surface)'
@@ -620,12 +612,12 @@ export default function LandingPage({ navigate }: Props) {
       <section id="how-it-works" className="mb-section" style={{ background: 'var(--mb-bg)' }}>
         <div style={{ maxWidth: 1280, margin: '0 auto' }}>
           <div style={{ textAlign: 'center', marginBottom: 64 }}>
-            <p style={{ fontSize: 13, fontWeight: 500, color: '#2F6FED', textTransform: 'uppercase', letterSpacing: '1.5px', marginBottom: 12 }}>
+            <p style={{ fontSize: 13, fontWeight: 500, color: 'var(--mb-accent)', textTransform: 'uppercase', letterSpacing: '1.5px', marginBottom: 12 }}>
               Simple Process
             </p>
             <h2
               style={{
-                fontFamily: "'Poppins', sans-serif",
+                fontFamily: 'var(--font-display)',
                 fontSize: 'clamp(28px, 4vw, 42px)',
                 fontWeight: 700,
                 color: 'var(--mb-text)',
@@ -659,7 +651,7 @@ export default function LandingPage({ navigate }: Props) {
                 </div>
                 <div
                   style={{
-                    fontFamily: "'Poppins', sans-serif",
+                    fontFamily: 'var(--font-display)',
                     fontSize: 13,
                     fontWeight: 700,
                     color: 'var(--mb-text-subtle)',
@@ -671,7 +663,7 @@ export default function LandingPage({ navigate }: Props) {
                 </div>
                 <h3
                   style={{
-                    fontFamily: "'Poppins', sans-serif",
+                    fontFamily: 'var(--font-display)',
                     fontSize: 20,
                     fontWeight: 700,
                     color: 'var(--mb-text)',
@@ -703,12 +695,12 @@ export default function LandingPage({ navigate }: Props) {
             }}
           >
             <div>
-              <p style={{ fontSize: 13, fontWeight: 500, color: '#2F6FED', textTransform: 'uppercase', letterSpacing: '1.5px', marginBottom: 8 }}>
+              <p style={{ fontSize: 13, fontWeight: 500, color: 'var(--mb-accent)', textTransform: 'uppercase', letterSpacing: '1.5px', marginBottom: 8 }}>
                 Top Rated
               </p>
               <h2
                 style={{
-                  fontFamily: "'Poppins', sans-serif",
+                  fontFamily: 'var(--font-display)',
                   fontSize: 'clamp(24px, 3.5vw, 38px)',
                   fontWeight: 700,
                   color: 'var(--mb-text)',
@@ -724,13 +716,13 @@ export default function LandingPage({ navigate }: Props) {
               style={{
                 padding: '10px 24px',
                 borderRadius: 8,
-                border: '1.5px solid #2F6FED',
+                border: '1.5px solid var(--mb-accent)',
                 background: 'transparent',
                 fontSize: 14,
                 fontWeight: 600,
-                color: '#2F6FED',
+                color: 'var(--mb-accent)',
                 cursor: 'pointer',
-                fontFamily: "'Inter', sans-serif",
+                fontFamily: 'var(--font-body)',
               }}
               onMouseOver={(e) => {
                 e.currentTarget.style.background = 'var(--mb-primary-soft)'
@@ -769,13 +761,13 @@ export default function LandingPage({ navigate }: Props) {
                   }}
                   onClick={() => navigate('doctor-detail', docId ? { doctorId: docId } : undefined)}
                   onMouseOver={(e) => {
-                    ;(e.currentTarget as HTMLDivElement).style.boxShadow =
-                      '0 4px 12px rgba(0,0,0,0.08), 0 16px 40px rgba(47,111,237,0.1)'
+                    ;(e.currentTarget as HTMLDivElement).style.boxShadow = 'var(--mb-shadow-md)'
+                    ;(e.currentTarget as HTMLDivElement).style.borderColor = 'var(--mb-accent)'
                     ;(e.currentTarget as HTMLDivElement).style.transform = 'translateY(-4px)'
                   }}
                   onMouseOut={(e) => {
-                    ;(e.currentTarget as HTMLDivElement).style.boxShadow =
-                      'var(--mb-shadow-sm)'
+                    ;(e.currentTarget as HTMLDivElement).style.boxShadow = 'var(--mb-shadow-sm)'
+                    ;(e.currentTarget as HTMLDivElement).style.borderColor = 'var(--mb-border)'
                     ;(e.currentTarget as HTMLDivElement).style.transform = 'translateY(0)'
                   }}
                 >
@@ -788,7 +780,7 @@ export default function LandingPage({ navigate }: Props) {
                         height: 200,
                         objectFit: 'cover',
                         display: 'block',
-                        background: '#EBF1FD',
+                        background: 'var(--mb-surface-2)',
                       }}
                     />
                     <div
@@ -808,10 +800,10 @@ export default function LandingPage({ navigate }: Props) {
                     </div>
                   </div>
                   <div style={{ padding: '20px 20px 24px' }}>
-                    <h3 style={{ fontFamily: "'Poppins', sans-serif", fontSize: 16, fontWeight: 700, color: 'var(--mb-text)', margin: '0 0 4px' }}>
+                    <h3 style={{ fontFamily: 'var(--font-display)', fontSize: 16, fontWeight: 700, color: 'var(--mb-text)', margin: '0 0 4px' }}>
                       {doc.name}
                     </h3>
-                    <p style={{ fontSize: 13, color: '#3B82F6', fontWeight: 500, margin: '0 0 14px' }}>
+                    <p style={{ fontSize: 13, color: 'var(--mb-accent)', fontWeight: 500, margin: '0 0 14px' }}>
                       {specText}
                     </p>
 
@@ -833,21 +825,21 @@ export default function LandingPage({ navigate }: Props) {
                         borderTop: '1px solid var(--mb-border-soft)',
                       }}
                     >
-                      <span style={{ fontSize: 18, fontWeight: 700, color: 'var(--mb-text)', fontFamily: "'Poppins', sans-serif" }}>
+                      <span style={{ fontSize: 18, fontWeight: 700, color: 'var(--mb-text)', fontFamily: 'var(--font-display)' }}>
                         {feeVal}
-                        <span style={{ fontSize: 12, fontWeight: 400, color: '#94A3B8' }}>/visit</span>
+                        <span style={{ fontSize: 12, fontWeight: 400, color: 'var(--mb-text-muted)' }}>/visit</span>
                       </span>
                       <button
                         style={{
                           padding: '8px 18px',
                           borderRadius: 8,
                           border: 'none',
-                          background: '#2F6FED',
-                          color: '#fff',
+                          background: 'var(--mb-accent)',
+                          color: 'var(--mb-accent-fg)',
                           fontSize: 13,
                           fontWeight: 600,
                           cursor: 'pointer',
-                          fontFamily: "'Inter', sans-serif",
+                          fontFamily: 'var(--font-body)',
                         }}
                       >
                         View Profile
@@ -871,7 +863,7 @@ export default function LandingPage({ navigate }: Props) {
             width: 300,
             height: 300,
             borderRadius: '50%',
-            background: 'rgba(255,255,255,0.06)',
+            background: 'rgba(32, 198, 183, 0.08)',
           }}
         />
         <div
@@ -882,24 +874,24 @@ export default function LandingPage({ navigate }: Props) {
             width: 200,
             height: 200,
             borderRadius: '50%',
-            background: 'rgba(255,255,255,0.04)',
+            background: 'rgba(56, 189, 248, 0.06)',
           }}
         />
         <div className="mb-cta-inner">
           <div>
             <h2
               style={{
-                fontFamily: "'Poppins', sans-serif",
+                fontFamily: 'var(--font-display)',
                 fontSize: 'clamp(24px, 3vw, 36px)',
                 fontWeight: 700,
-                color: '#fff',
+                color: '#F1F5F9',
                 margin: '0 0 12px',
                 letterSpacing: '-0.5px',
               }}
             >
               Ready to get the care you deserve?
             </h2>
-            <p style={{ fontSize: 16, color: 'rgba(255,255,255,0.75)', margin: 0 }}>
+            <p style={{ fontSize: 16, color: '#A3B3C7', margin: 0 }}>
               Join 50,000+ patients who trust MediBook for their healthcare needs.
             </p>
           </div>
@@ -910,13 +902,13 @@ export default function LandingPage({ navigate }: Props) {
                 padding: '14px 32px',
                 borderRadius: 10,
                 border: 'none',
-                background: '#fff',
-                color: '#2F6FED',
+                background: 'var(--mb-accent)',
+                color: 'var(--mb-accent-fg)',
                 fontSize: 15,
                 fontWeight: 700,
                 cursor: 'pointer',
-                fontFamily: "'Inter', sans-serif",
-                boxShadow: '0 4px 16px rgba(0,0,0,0.12)',
+                fontFamily: 'var(--font-body)',
+                boxShadow: 'var(--mb-shadow-sm)',
               }}
             >
               Create Free Account
@@ -926,13 +918,13 @@ export default function LandingPage({ navigate }: Props) {
               style={{
                 padding: '14px 32px',
                 borderRadius: 10,
-                border: '2px solid rgba(255,255,255,0.4)',
+                border: '1.5px solid rgba(241, 245, 249, 0.3)',
                 background: 'transparent',
-                color: '#fff',
+                color: '#F1F5F9',
                 fontSize: 15,
                 fontWeight: 600,
                 cursor: 'pointer',
-                fontFamily: "'Inter', sans-serif",
+                fontFamily: 'var(--font-body)',
               }}
             >
               Browse Doctors
@@ -951,7 +943,7 @@ export default function LandingPage({ navigate }: Props) {
                   style={{
                     width: 32,
                     height: 32,
-                    background: '#2F6FED',
+                    background: 'var(--mb-accent)',
                     borderRadius: 8,
                     display: 'flex',
                     alignItems: 'center',
@@ -959,14 +951,14 @@ export default function LandingPage({ navigate }: Props) {
                   }}
                 >
                   <svg width="18" height="18" fill="none" viewBox="0 0 24 24">
-                    <path d="M12 4v16M4 12h16" stroke="#fff" strokeWidth="2.5" strokeLinecap="round" />
+                    <path d="M12 4v16M4 12h16" stroke="var(--mb-accent-fg)" strokeWidth="2.5" strokeLinecap="round" />
                   </svg>
                 </div>
-                <span style={{ fontFamily: "'Poppins', sans-serif", fontWeight: 700, fontSize: 18, color: '#fff' }}>
+                <span style={{ fontFamily: 'var(--font-display)', fontWeight: 700, fontSize: 18, color: '#F1F5F9' }}>
                   MediBook
                 </span>
               </div>
-              <p style={{ fontSize: 14, lineHeight: 1.65, color: '#94A3B8', margin: '0 0 20px', maxWidth: 320 }}>
+              <p style={{ fontSize: 14, lineHeight: 1.65, color: '#A3B3C7', margin: '0 0 20px', maxWidth: 320 }}>
                 Connecting patients with the right doctors, at the right time. Healthcare made simple, accessible, and trustworthy.
               </p>
             </div>
@@ -977,7 +969,7 @@ export default function LandingPage({ navigate }: Props) {
               { title: 'Company', links: ['About Us', 'Careers', 'Blog', 'Contact'] },
             ].map((col) => (
               <div key={col.title}>
-                <h4 style={{ fontFamily: "'Poppins', sans-serif", fontSize: 14, fontWeight: 600, color: '#fff', margin: '0 0 16px' }}>
+                <h4 style={{ fontFamily: 'var(--font-display)', fontSize: 14, fontWeight: 600, color: '#F1F5F9', margin: '0 0 16px' }}>
                   {col.title}
                 </h4>
                 <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: 10 }}>
@@ -985,9 +977,9 @@ export default function LandingPage({ navigate }: Props) {
                     <li key={l}>
                       <a
                         href="#"
-                        style={{ fontSize: 14, color: '#64748B', textDecoration: 'none' }}
-                        onMouseOver={(e) => { e.currentTarget.style.color = '#94A3B8' }}
-                        onMouseOut={(e) => { e.currentTarget.style.color = '#64748B' }}
+                        style={{ fontSize: 14, color: '#718198', textDecoration: 'none' }}
+                        onMouseOver={(e) => { e.currentTarget.style.color = '#F1F5F9' }}
+                        onMouseOut={(e) => { e.currentTarget.style.color = '#718198' }}
                       >
                         {l}
                       </a>
@@ -1001,7 +993,7 @@ export default function LandingPage({ navigate }: Props) {
           <div
             style={{
               paddingTop: 24,
-              borderTop: '1px solid #1E293B',
+              borderTop: '1px solid #26364B',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'space-between',
@@ -1009,12 +1001,12 @@ export default function LandingPage({ navigate }: Props) {
               gap: 12,
             }}
           >
-            <p style={{ fontSize: 13, color: '#475569', margin: 0 }}>
+            <p style={{ fontSize: 13, color: '#718198', margin: 0 }}>
               © 2025 MediBook Inc. All rights reserved.
             </p>
             <div className="mb-footer-links">
               {['Privacy Policy', 'Terms of Service', 'Cookie Policy'].map((l) => (
-                <a key={l} href="#" style={{ fontSize: 13, color: '#475569', textDecoration: 'none' }}>
+                <a key={l} href="#" style={{ fontSize: 13, color: '#718198', textDecoration: 'none' }}>
                   {l}
                 </a>
               ))}

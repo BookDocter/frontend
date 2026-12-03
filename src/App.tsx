@@ -90,7 +90,7 @@ function AppContent() {
     return (
       <div style={{ minHeight: '100vh', display: 'flex', justifyContent: 'center', alignItems: 'center', padding: 20, background: 'var(--mb-bg)', fontFamily: "'Inter', sans-serif" }}>
         <div style={{ textAlign: 'center', maxWidth: 360 }}>
-          <div style={{ fontSize: '1.5rem', fontWeight: 600, color: '#2F6FED', marginBottom: 12 }}>MediBook</div>
+          <div style={{ fontSize: '1.5rem', fontWeight: 700, color: 'var(--mb-accent)', marginBottom: 12, fontFamily: "var(--font-display)" }}>MediBook</div>
           <div style={{ color: 'var(--mb-text-muted)', fontSize: 14 }}>Retrieving secure session context...</div>
         </div>
       </div>

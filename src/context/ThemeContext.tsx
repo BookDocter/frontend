@@ -12,18 +12,21 @@ interface ThemeContextType {
 const STORAGE_KEY = 'medibook-theme'
 
 function getInitialTheme(): Theme {
-  if (typeof window === 'undefined') return 'light'
+  if (typeof window === 'undefined') return 'dark'
   const saved = window.localStorage.getItem(STORAGE_KEY)
   if (saved === 'light' || saved === 'dark') return saved
-  if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
-    return 'dark'
-  }
-  return 'light'
+  return 'dark'
+}
+
+if (typeof document !== 'undefined') {
+  const initial = getInitialTheme()
+  document.documentElement.setAttribute('data-theme', initial)
+  document.documentElement.classList.toggle('dark', initial === 'dark')
 }
 
 const ThemeContext = createContext<ThemeContextType>({
-  theme: 'light',
-  isDark: false,
+  theme: 'dark',
+  isDark: true,
   toggleTheme: () => {},
   setTheme: () => {},
 })
@@ -38,7 +41,7 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
     window.localStorage.setItem(STORAGE_KEY, theme)
     const meta = document.querySelector('meta[name="theme-color"]')
     if (meta) {
-      meta.setAttribute('content', theme === 'dark' ? '#0B1120' : '#2F6FED')
+      meta.setAttribute('content', theme === 'dark' ? '#080F1C' : '#0D9488')
     }
   }, [theme])
 

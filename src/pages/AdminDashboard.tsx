@@ -139,16 +139,16 @@ export default function AdminDashboard({ navigate }: Props) {
   return (
     <DashboardLayout
       onLogoClick={() => navigate('landing')}
-      navItems={navItems.map((item) => ({ ...item, badgeColor: '#EF4444' }))}
+      navItems={navItems.map((item) => ({ ...item, badgeColor: 'var(--mb-danger)' }))}
       activeNav={activeNav}
       onSelectNav={(id) => setActiveNav(id as 'overview' | 'approvals' | 'users')}
       onLogout={handleLogout}
       userSlot={
         <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-          <div style={{ width: 40, height: 40, borderRadius: '50%', background: 'linear-gradient(135deg, #7C3AED, #5B21B6)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 14, fontWeight: 700, color: '#fff', flexShrink: 0 }}>AD</div>
+          <div style={{ width: 40, height: 40, borderRadius: '50%', background: 'var(--mb-accent-gradient)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 14, fontWeight: 700, color: 'var(--mb-accent-fg)', flexShrink: 0 }}>AD</div>
           <div>
             <div style={{ fontSize: 13, fontWeight: 600, color: 'var(--mb-text)' }}>System Admin</div>
-            <div style={{ fontSize: 11, background: '#F3F0FF', color: '#7C3AED', padding: '2px 8px', borderRadius: 20, fontWeight: 600, display: 'inline-block', marginTop: 2 }}>Administrator</div>
+            <div style={{ fontSize: 11, background: 'var(--mb-stat-purple-bg)', color: 'var(--mb-stat-purple-text)', border: '1px solid var(--mb-stat-purple-border)', padding: '2px 8px', borderRadius: 20, fontWeight: 600, display: 'inline-block', marginTop: 2 }}>Administrator</div>
           </div>
         </div>
       }
@@ -160,8 +160,8 @@ export default function AdminDashboard({ navigate }: Props) {
             <div className="mb-stats-4">
               {stats.map((s) => (
                 <div key={s.label} style={{ background: s.bg, border: `1px solid ${s.border}`, borderRadius: 14, padding: '20px 22px' }}>
-                  <div style={{ fontFamily: "'Poppins', sans-serif", fontSize: 32, fontWeight: 800, color: s.color }}>{s.val}</div>
-                  <div style={{ fontSize: 13, color: s.color, opacity: 0.8, fontWeight: 500, marginTop: 2 }}>{s.label}</div>
+                  <div style={{ fontFamily: 'var(--font-display)', fontSize: 32, fontWeight: 800, color: s.color }}>{s.val}</div>
+                  <div style={{ fontSize: 13, color: s.color, opacity: 0.85, fontWeight: 500, marginTop: 2 }}>{s.label}</div>
                 </div>
               ))}
             </div>
@@ -172,12 +172,12 @@ export default function AdminDashboard({ navigate }: Props) {
                 onClick={() => setActiveNav('approvals')}
               >
                 <svg width="20" height="20" fill="none" viewBox="0 0 24 24">
-                  <path d="M12 8v4m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z" stroke="#F59E0B" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+                  <path d="M12 8v4m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z" stroke="var(--mb-warning)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
                 </svg>
                 <span style={{ fontSize: 14, color: 'var(--mb-stat-warn-text)', fontWeight: 500 }}>
                   {pendingCount} doctor registration{pendingCount > 1 ? 's' : ''} awaiting credentials review.
                 </span>
-                <span style={{ marginLeft: 'auto', fontSize: 13, color: '#D97706', fontWeight: 600 }}>Review →</span>
+                <span style={{ marginLeft: 'auto', fontSize: 13, color: 'var(--mb-warning)', fontWeight: 600 }}>Review →</span>
               </div>
             )}
           </div>
@@ -189,12 +189,12 @@ export default function AdminDashboard({ navigate }: Props) {
             <div className="mb-page-header">
               <div>
                 <h1 className="mb-page-title">Doctor Registration Approvals</h1>
-                <p style={{ fontSize: 14, color: '#64748B', margin: 0 }}>{pendingCount} application requests pending</p>
+                <p style={{ fontSize: 14, color: 'var(--mb-text-muted)', margin: 0 }}>{pendingCount} application requests pending</p>
               </div>
             </div>
 
             {loading ? (
-              <div style={{ textAlign: 'center', padding: 40, color: '#64748B' }}>Loading registry...</div>
+              <div style={{ textAlign: 'center', padding: 40, color: 'var(--mb-text-muted)' }}>Loading registry...</div>
             ) : pendingRequests.length === 0 ? (
               <div style={{ textAlign: 'center', padding: '60px 24px', background: 'var(--mb-surface)', borderRadius: 14, border: '1px solid var(--mb-border)', color: 'var(--mb-text-muted)' }}>
                 <p style={{ margin: 0 }}>No doctor registrations currently pending review.</p>
@@ -203,15 +203,15 @@ export default function AdminDashboard({ navigate }: Props) {
               <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
                 {pendingRequests.map((req) => (
                   <div key={req.id} className="mb-appt-card">
-                    <div style={{ width: 64, height: 64, borderRadius: 14, background: '#EBF1FD', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '2rem', flexShrink: 0 }}>
+                    <div style={{ width: 64, height: 64, borderRadius: 14, background: 'var(--mb-primary-soft)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '2rem', flexShrink: 0 }}>
                       👨‍⚕️
                     </div>
 
                     <div style={{ flex: '1 1 200px', minWidth: 0 }}>
-                      <h3 style={{ fontFamily: "'Poppins', sans-serif", fontSize: 16, fontWeight: 700, color: 'var(--mb-text)', margin: '0 0 3px' }}>{req.name}</h3>
-                      <p style={{ fontSize: 13, color: '#2F6FED', fontWeight: 500, margin: '0 0 8px' }}>{req.specialization} · {req.experience} Years exp</p>
+                      <h3 style={{ fontFamily: 'var(--font-display)', fontSize: 16, fontWeight: 700, color: 'var(--mb-text)', margin: '0 0 3px' }}>{req.name}</h3>
+                      <p style={{ fontSize: 13, color: 'var(--mb-accent)', fontWeight: 500, margin: '0 0 8px' }}>{req.specialization} · {req.experience} Years exp</p>
                       <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap' }}>
-                        <span style={{ fontSize: 12, color: '#64748B' }}>
+                        <span style={{ fontSize: 12, color: 'var(--mb-text-muted)' }}>
                           <strong style={{ color: 'var(--mb-text)' }}>Contact Email:</strong> {req.email}
                         </span>
                         <span style={{ fontSize: 12, color: 'var(--mb-text-muted)' }}>
@@ -223,14 +223,14 @@ export default function AdminDashboard({ navigate }: Props) {
                     <div style={{ display: 'flex', gap: 10, alignItems: 'center', flexWrap: 'wrap' }}>
                       <button
                         onClick={() => handleApprove(req.userId)}
-                        style={{ padding: '9px 20px', borderRadius: 8, border: 'none', background: '#D1FAE5', color: '#065F46', fontSize: 13, fontWeight: 700, cursor: 'pointer', fontFamily: "'Inter', sans-serif", display: 'flex', alignItems: 'center', gap: 6 }}
+                        style={{ padding: '9px 20px', borderRadius: 8, border: '1px solid var(--mb-stat-ok-border)', background: 'var(--mb-stat-ok-bg)', color: 'var(--mb-stat-ok-text)', fontSize: 13, fontWeight: 700, cursor: 'pointer', fontFamily: 'var(--font-body)', display: 'flex', alignItems: 'center', gap: 6 }}
                       >
                         <svg width="14" height="14" fill="none" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"/></svg>
                         Approve
                       </button>
                       <button
                         onClick={() => handleRemoveDoctor(req.userId)}
-                        style={{ padding: '9px 20px', borderRadius: 8, border: 'none', background: '#FEE2E2', color: '#991B1B', fontSize: 13, fontWeight: 700, cursor: 'pointer', fontFamily: "'Inter', sans-serif", display: 'flex', alignItems: 'center', gap: 6 }}
+                        style={{ padding: '9px 20px', borderRadius: 8, border: '1px solid var(--mb-danger-soft-border)', background: 'var(--mb-badge-cancelled-bg)', color: 'var(--mb-badge-cancelled-text)', fontSize: 13, fontWeight: 700, cursor: 'pointer', fontFamily: 'var(--font-body)', display: 'flex', alignItems: 'center', gap: 6 }}
                       >
                         Reject
                       </button>
@@ -248,12 +248,12 @@ export default function AdminDashboard({ navigate }: Props) {
             <div className="mb-page-header">
               <div>
                 <h1 className="mb-page-title">User Management Directory</h1>
-                <p style={{ fontSize: 14, color: '#64748B', margin: 0 }}>{filteredUsers.length} active registered listings</p>
+                <p style={{ fontSize: 14, color: 'var(--mb-text-muted)', margin: 0 }}>{filteredUsers.length} active registered listings</p>
               </div>
               <div className="mb-filter-group">
                 {/* Search */}
                 <div style={{ flex: '1 1 200px', minWidth: 0, display: 'flex', alignItems: 'center', gap: 8, background: 'var(--mb-surface)', border: '1.5px solid var(--mb-border)', borderRadius: 8, padding: '0 12px' }}>
-                  <svg width="15" height="15" fill="none" viewBox="0 0 24 24" style={{ flexShrink: 0 }}><circle cx="11" cy="11" r="7" stroke="#94A3B8" strokeWidth="2"/><path d="M20 20l-3-3" stroke="#94A3B8" strokeWidth="2" strokeLinecap="round"/></svg>
+                  <svg width="15" height="15" fill="none" viewBox="0 0 24 24" style={{ flexShrink: 0 }}><circle cx="11" cy="11" r="7" stroke="var(--mb-text-muted)" strokeWidth="2"/><path d="M20 20l-3-3" stroke="var(--mb-text-muted)" strokeWidth="2" strokeLinecap="round"/></svg>
                   <input
                     type="text"
                     placeholder="Search users by name..."
@@ -269,7 +269,7 @@ export default function AdminDashboard({ navigate }: Props) {
                     <button
                       key={roleVal}
                       onClick={() => setUserRoleFilter(roleVal)}
-                      style={{ padding: '6px 12px', borderRadius: 6, border: 'none', background: userRoleFilter === roleVal ? 'var(--mb-surface)' : 'transparent', color: userRoleFilter === roleVal ? 'var(--mb-text)' : 'var(--mb-text-muted)', fontSize: 12, fontWeight: userRoleFilter === roleVal ? 600 : 400, cursor: 'pointer', fontFamily: "'Inter', sans-serif" }}
+                      style={{ padding: '6px 12px', borderRadius: 6, border: 'none', background: userRoleFilter === roleVal ? 'var(--mb-surface)' : 'transparent', color: userRoleFilter === roleVal ? 'var(--mb-text)' : 'var(--mb-text-muted)', fontSize: 12, fontWeight: userRoleFilter === roleVal ? 600 : 400, cursor: 'pointer', fontFamily: 'var(--font-body)' }}
                     >
                       {roleVal.charAt(0).toUpperCase() + roleVal.slice(1)}
                     </button>
@@ -284,37 +284,37 @@ export default function AdminDashboard({ navigate }: Props) {
                   <div key={item.id} style={{ border: '1px solid var(--mb-border)', background: 'var(--mb-surface-2)', borderRadius: 12, padding: 14, display: 'flex', flexDirection: 'column', gap: 10 }}>
                     <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 10, flexWrap: 'wrap' }}>
                       <div style={{ display: 'flex', alignItems: 'center', gap: 10, minWidth: 0 }}>
-                        <div style={{ width: 36, height: 36, borderRadius: '50%', background: item.role === 'doctor' ? '#EBF1FD' : '#F0FDF4', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 13, fontWeight: 700, color: item.role === 'doctor' ? '#2F6FED' : '#065F46', flexShrink: 0 }}>
+                        <div style={{ width: 36, height: 36, borderRadius: '50%', background: item.role === 'doctor' ? 'var(--mb-primary-soft)' : 'var(--mb-stat-ok-bg)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 13, fontWeight: 700, color: item.role === 'doctor' ? 'var(--mb-accent)' : 'var(--mb-stat-ok-text)', flexShrink: 0 }}>
                           {item.name.split(' ').map((n) => n[0]).join('').slice(0, 2)}
                         </div>
                         <div style={{ minWidth: 0 }}>
                           <div style={{ fontSize: 14, fontWeight: 600, color: 'var(--mb-text)' }}>{item.name}</div>
-                          {item.specialty && <div style={{ fontSize: 12, color: '#94A3B8' }}>{item.specialty}</div>}
+                          {item.specialty && <div style={{ fontSize: 12, color: 'var(--mb-text-muted)' }}>{item.specialty}</div>}
                         </div>
                       </div>
-                      <span style={{ display: 'inline-block', padding: '3px 10px', borderRadius: 20, background: item.role === 'doctor' ? '#EBF1FD' : '#F0FDF4', color: item.role === 'doctor' ? '#2F6FED' : '#065F46', fontSize: 12, fontWeight: 600, textTransform: 'capitalize' }}>{item.role}</span>
+                      <span style={{ display: 'inline-block', padding: '3px 10px', borderRadius: 20, background: item.role === 'doctor' ? 'var(--mb-primary-soft)' : 'var(--mb-stat-ok-bg)', color: item.role === 'doctor' ? 'var(--mb-accent)' : 'var(--mb-stat-ok-text)', fontSize: 12, fontWeight: 600, textTransform: 'capitalize' }}>{item.role}</span>
                     </div>
                     <div style={{ fontSize: 13, color: 'var(--mb-text-secondary)', wordBreak: 'break-word' }}>{item.email}</div>
                     <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8, flexWrap: 'wrap', paddingTop: 6, borderTop: '1px solid var(--mb-border)' }}>
-                      <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5, padding: '3px 10px', borderRadius: 20, background: item.isApproved ? '#D1FAE5' : '#FEF3C7', color: item.isApproved ? '#065F46' : '#92400E', fontSize: 12, fontWeight: 600 }}>
-                        <span style={{ width: 6, height: 6, borderRadius: '50%', background: item.isApproved ? '#10B981' : '#F59E0B' }} />
+                      <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5, padding: '3px 10px', borderRadius: 20, background: item.isApproved ? 'var(--mb-badge-completed-bg)' : 'var(--mb-badge-pending-bg)', color: item.isApproved ? 'var(--mb-badge-completed-text)' : 'var(--mb-badge-pending-text)', fontSize: 12, fontWeight: 600 }}>
+                        <span style={{ width: 6, height: 6, borderRadius: '50%', background: item.isApproved ? 'var(--mb-success)' : 'var(--mb-warning)' }} />
                         {item.isApproved ? 'Verified & Active' : 'Pending Verification'}
                       </span>
                       {item.role === 'doctor' ? (
                         <button
                           onClick={() => handleRemoveDoctor(item.id)}
-                          style={{ padding: '6px 12px', borderRadius: 6, border: 'none', background: '#FEE2E2', color: '#991B1B', fontSize: 12, fontWeight: 600, cursor: 'pointer', fontFamily: "'Inter', sans-serif" }}
+                          style={{ padding: '6px 12px', borderRadius: 6, border: '1px solid var(--mb-danger-soft-border)', background: 'var(--mb-badge-cancelled-bg)', color: 'var(--mb-badge-cancelled-text)', fontSize: 12, fontWeight: 600, cursor: 'pointer', fontFamily: 'var(--font-body)' }}
                         >
                           Remove Partner
                         </button>
                       ) : (
-                        <span style={{ fontSize: 12, color: '#94A3B8', fontStyle: 'italic' }}>System Seed Account</span>
+                        <span style={{ fontSize: 12, color: 'var(--mb-text-muted)', fontStyle: 'italic' }}>System Seed Account</span>
                       )}
                     </div>
                   </div>
                 ))}
                 {filteredUsers.length === 0 && (
-                  <div style={{ padding: '32px 16px', textAlign: 'center', fontSize: 14, color: '#94A3B8' }}>No user records match search parameters</div>
+                  <div style={{ padding: '32px 16px', textAlign: 'center', fontSize: 14, color: 'var(--mb-text-muted)' }}>No user records match search parameters</div>
                 )}
               </div>
               <div className="mb-table-desktop mb-table-scroll">
@@ -334,22 +334,22 @@ export default function AdminDashboard({ navigate }: Props) {
                       >
                         <td style={{ padding: '16px 20px' }}>
                           <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-                            <div style={{ width: 36, height: 36, borderRadius: '50%', background: item.role === 'doctor' ? '#EBF1FD' : '#F0FDF4', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 13, fontWeight: 700, color: item.role === 'doctor' ? '#2F6FED' : '#065F46', flexShrink: 0 }}>
+                            <div style={{ width: 36, height: 36, borderRadius: '50%', background: item.role === 'doctor' ? 'var(--mb-primary-soft)' : 'var(--mb-stat-ok-bg)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 13, fontWeight: 700, color: item.role === 'doctor' ? 'var(--mb-accent)' : 'var(--mb-stat-ok-text)', flexShrink: 0 }}>
                               {item.name.split(' ').map((n) => n[0]).join('').slice(0, 2)}
                             </div>
                             <div>
                               <div style={{ fontSize: 14, fontWeight: 600, color: 'var(--mb-text)' }}>{item.name}</div>
-                              {item.specialty && <div style={{ fontSize: 12, color: '#94A3B8' }}>{item.specialty}</div>}
+                              {item.specialty && <div style={{ fontSize: 12, color: 'var(--mb-text-muted)' }}>{item.specialty}</div>}
                             </div>
                           </div>
                         </td>
                         <td style={{ padding: '16px 20px' }}>
-                          <span style={{ display: 'inline-block', padding: '3px 10px', borderRadius: 20, background: item.role === 'doctor' ? '#EBF1FD' : '#F0FDF4', color: item.role === 'doctor' ? '#2F6FED' : '#065F46', fontSize: 12, fontWeight: 600, textTransform: 'capitalize' }}>{item.role}</span>
+                          <span style={{ display: 'inline-block', padding: '3px 10px', borderRadius: 20, background: item.role === 'doctor' ? 'var(--mb-primary-soft)' : 'var(--mb-stat-ok-bg)', color: item.role === 'doctor' ? 'var(--mb-accent)' : 'var(--mb-stat-ok-text)', fontSize: 12, fontWeight: 600, textTransform: 'capitalize' }}>{item.role}</span>
                         </td>
                         <td style={{ padding: '16px 20px', fontSize: 13, color: 'var(--mb-text-secondary)' }}>{item.email}</td>
                         <td style={{ padding: '16px 20px' }}>
-                          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5, padding: '3px 10px', borderRadius: 20, background: item.isApproved ? '#D1FAE5' : '#FEF3C7', color: item.isApproved ? '#065F46' : '#92400E', fontSize: 12, fontWeight: 600 }}>
-                            <span style={{ width: 6, height: 6, borderRadius: '50%', background: item.isApproved ? '#10B981' : '#F59E0B' }} />
+                          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5, padding: '3px 10px', borderRadius: 20, background: item.isApproved ? 'var(--mb-badge-completed-bg)' : 'var(--mb-badge-pending-bg)', color: item.isApproved ? 'var(--mb-badge-completed-text)' : 'var(--mb-badge-pending-text)', fontSize: 12, fontWeight: 600 }}>
+                            <span style={{ width: 6, height: 6, borderRadius: '50%', background: item.isApproved ? 'var(--mb-success)' : 'var(--mb-warning)' }} />
                             {item.isApproved ? 'Verified & Active' : 'Pending Verification'}
                           </span>
                         </td>
@@ -357,19 +357,19 @@ export default function AdminDashboard({ navigate }: Props) {
                           {item.role === 'doctor' ? (
                             <button
                               onClick={() => handleRemoveDoctor(item.id)}
-                              style={{ padding: '6px 12px', borderRadius: 6, border: 'none', background: '#FEE2E2', color: '#991B1B', fontSize: 12, fontWeight: 600, cursor: 'pointer', fontFamily: "'Inter', sans-serif" }}
+                              style={{ padding: '6px 12px', borderRadius: 6, border: '1px solid var(--mb-danger-soft-border)', background: 'var(--mb-badge-cancelled-bg)', color: 'var(--mb-badge-cancelled-text)', fontSize: 12, fontWeight: 600, cursor: 'pointer', fontFamily: 'var(--font-body)' }}
                             >
                               Remove Partner
                             </button>
                           ) : (
-                            <span style={{ fontSize: 12, color: '#94A3B8', fontStyle: 'italic' }}>System Seed Account</span>
+                            <span style={{ fontSize: 12, color: 'var(--mb-text-muted)', fontStyle: 'italic' }}>System Seed Account</span>
                           )}
                         </td>
                       </tr>
                     ))}
                     {filteredUsers.length === 0 && (
                       <tr>
-                        <td colSpan={5} style={{ padding: '40px', textAlign: 'center', fontSize: 14, color: '#94A3B8' }}>No user records match search parameters</td>
+                        <td colSpan={5} style={{ padding: '40px', textAlign: 'center', fontSize: 14, color: 'var(--mb-text-muted)' }}>No user records match search parameters</td>
                       </tr>
                     )}
                   </tbody>
