@@ -241,24 +241,24 @@ export default function PatientDashboard({ navigate }: Props) {
               <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
                 {filtered.map((apt) => (
                   <div key={apt.id} className="mb-appt-card">
-                    <div style={{ width: 56, height: 56, borderRadius: 12, background: '#EBF1FD', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '1.5rem', flexShrink: 0 }}>
+                    <div style={{ width: 56, height: 56, borderRadius: 12, background: 'var(--mb-primary-soft)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '1.5rem', flexShrink: 0 }}>
                       👨‍⚕️
                     </div>
 
                     <div style={{ flex: '1 1 180px', minWidth: 0 }}>
-                      <div style={{ fontSize: 15, fontWeight: 700, color: '#0F172A', marginBottom: 2, fontFamily: "'Poppins', sans-serif" }}>{apt.doctorName}</div>
-                      <div style={{ fontSize: 13, color: '#2F6FED', fontWeight: 500, marginBottom: 6 }}>{apt.doctorSpecialization}</div>
-                      <div style={{ fontSize: 13, color: '#64748B' }}>"{apt.reason}"</div>
+                      <div style={{ fontSize: 15, fontWeight: 700, color: 'var(--mb-text)', marginBottom: 2, fontFamily: "'Poppins', sans-serif" }}>{apt.doctorName}</div>
+                      <div style={{ fontSize: 13, color: '#3B82F6', fontWeight: 500, marginBottom: 6 }}>{apt.doctorSpecialization}</div>
+                      <div style={{ fontSize: 13, color: 'var(--mb-text-muted)' }}>"{apt.reason}"</div>
                     </div>
 
                     <div style={{ display: 'flex', flexDirection: 'column', gap: 4, minWidth: 140 }}>
                       <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
                         <svg width="13" height="13" fill="none" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="3" stroke="#94A3B8" strokeWidth="2"/><path d="M3 9h18" stroke="#94A3B8" strokeWidth="2"/></svg>
-                        <span style={{ fontSize: 13, color: '#475569', fontWeight: 500 }}>{apt.date}</span>
+                        <span style={{ fontSize: 13, color: 'var(--mb-text-secondary)', fontWeight: 500 }}>{apt.date}</span>
                       </div>
                       <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
                         <svg width="13" height="13" fill="none" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" stroke="#94A3B8" strokeWidth="2"/><path d="M12 7v5l3 3" stroke="#94A3B8" strokeWidth="2" strokeLinecap="round"/></svg>
-                        <span style={{ fontSize: 13, color: '#475569', fontWeight: 500 }}>{apt.timeSlot}</span>
+                        <span style={{ fontSize: 13, color: 'var(--mb-text-secondary)', fontWeight: 500 }}>{apt.timeSlot}</span>
                       </div>
                     </div>
 
@@ -268,9 +268,9 @@ export default function PatientDashboard({ navigate }: Props) {
                         {(apt.status === 'PENDING' || apt.status === 'CONFIRMED') && (
                           <button
                             onClick={() => cancelAppointment(apt.id)}
-                            style={{ padding: '7px 16px', borderRadius: 8, border: '1.5px solid #FCA5A5', background: '#FFF5F5', color: '#EF4444', fontSize: 12, fontWeight: 600, cursor: 'pointer', fontFamily: "'Inter', sans-serif" }}
-                            onMouseOver={(e) => { e.currentTarget.style.background = '#FEE2E2' }}
-                            onMouseOut={(e) => { e.currentTarget.style.background = '#FFF5F5' }}
+                            style={{ minHeight: 38, padding: '7px 16px', borderRadius: 8, border: '1.5px solid var(--mb-danger-soft-border)', background: 'var(--mb-danger-soft-bg)', color: '#EF4444', fontSize: 12, fontWeight: 600, cursor: 'pointer', fontFamily: "'Inter', sans-serif" }}
+                            onMouseOver={(e) => { e.currentTarget.style.background = 'var(--mb-danger-soft-hover)' }}
+                            onMouseOut={(e) => { e.currentTarget.style.background = 'var(--mb-danger-soft-bg)' }}
                           >
                             Cancel
                           </button>
@@ -278,7 +278,7 @@ export default function PatientDashboard({ navigate }: Props) {
                         {apt.status === 'COMPLETED' && (
                           <button
                             onClick={() => navigate('doctors')}
-                            style={{ padding: '7px 16px', borderRadius: 8, border: '1.5px solid #A7F3D0', background: '#D1FAE5', color: '#065F46', fontSize: 12, fontWeight: 600, cursor: 'pointer', fontFamily: "'Inter', sans-serif" }}
+                            style={{ minHeight: 38, padding: '7px 16px', borderRadius: 8, border: '1.5px solid var(--mb-stat-ok-border)', background: 'var(--mb-stat-ok-bg)', color: 'var(--mb-stat-ok-text)', fontSize: 12, fontWeight: 600, cursor: 'pointer', fontFamily: "'Inter', sans-serif" }}
                           >
                             Rebook
                           </button>
@@ -287,9 +287,9 @@ export default function PatientDashboard({ navigate }: Props) {
                     </div>
 
                     {apt.notes && (
-                      <div style={{ width: '100%', marginTop: 14, padding: 14, background: '#F8FAFC', borderRadius: 8, borderLeft: '4px solid #2F6FED', fontSize: 13 }}>
-                        <strong style={{ display: 'block', color: '#0F172A', marginBottom: 4 }}>Prescription Notes:</strong>
-                        <p style={{ color: '#475569', whiteSpace: 'pre-line', margin: 0 }}>{apt.notes}</p>
+                      <div style={{ width: '100%', marginTop: 14, padding: 14, background: 'var(--mb-surface-2)', borderRadius: 8, borderLeft: '4px solid #3B82F6', fontSize: 13 }}>
+                        <strong style={{ display: 'block', color: 'var(--mb-text)', marginBottom: 4 }}>Prescription Notes:</strong>
+                        <p style={{ color: 'var(--mb-text-secondary)', whiteSpace: 'pre-line', margin: 0 }}>{apt.notes}</p>
                       </div>
                     )}
                   </div>
