@@ -40,13 +40,13 @@ export default function LoginPage({ navigate }: Props) {
     width: '100%',
     padding: '13px 14px',
     borderRadius: 8,
-    border: `1.5px solid ${focused === field ? '#3B82F6' : 'var(--mb-border)'}`,
+    border: `1.5px solid ${focused === field ? 'var(--mb-accent)' : 'var(--mb-border)'}`,
     outline: 'none',
-    fontFamily: "'Inter', sans-serif",
+    fontFamily: 'var(--font-body)',
     color: 'var(--mb-text)',
     background: 'var(--mb-surface-2)',
     boxSizing: 'border-box',
-    boxShadow: focused === field ? '0 0 0 3px rgba(47,111,237,0.1)' : 'none',
+    boxShadow: focused === field ? '0 0 0 3px var(--mb-focus-ring)' : 'none',
     transition: 'all 0.15s',
   })
 
@@ -58,12 +58,12 @@ export default function LoginPage({ navigate }: Props) {
           style={{ display: 'flex', alignItems: 'center', gap: 10, cursor: 'pointer' }}
           onClick={() => navigate('landing')}
         >
-          <div style={{ width: 36, height: 36, background: '#2F6FED', borderRadius: 10, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+          <div style={{ width: 36, height: 36, background: 'var(--mb-accent)', borderRadius: 10, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
             <svg width="20" height="20" fill="none" viewBox="0 0 24 24">
-              <path d="M12 4v16M4 12h16" stroke="#fff" strokeWidth="2.5" strokeLinecap="round" />
+              <path d="M12 4v16M4 12h16" stroke="var(--mb-accent-fg)" strokeWidth="2.5" strokeLinecap="round" />
             </svg>
           </div>
-          <span style={{ fontFamily: "'Poppins', sans-serif", fontWeight: 700, fontSize: 20, color: 'var(--mb-text)' }}>MediBook</span>
+          <span style={{ fontFamily: 'var(--font-display)', fontWeight: 700, fontSize: 20, color: 'var(--mb-text)' }}>MediBook</span>
         </div>
         <ThemeToggle />
       </div>
@@ -84,14 +84,14 @@ export default function LoginPage({ navigate }: Props) {
             }}
           >
             <svg width="26" height="26" fill="none" viewBox="0 0 24 24">
-              <path d="M15 3H9a2 2 0 00-2 2v14a2 2 0 002 2h6a2 2 0 002-2V5a2 2 0 00-2-2z" stroke="#2F6FED" strokeWidth="2" />
-              <circle cx="12" cy="10" r="3" stroke="#2F6FED" strokeWidth="2" />
-              <path d="M6 20c0-2.8 2.7-5 6-5s6 2.2 6 5" stroke="#2F6FED" strokeWidth="2" strokeLinecap="round" />
+              <path d="M15 3H9a2 2 0 00-2 2v14a2 2 0 002 2h6a2 2 0 002-2V5a2 2 0 00-2-2z" stroke="var(--mb-accent)" strokeWidth="2" />
+              <circle cx="12" cy="10" r="3" stroke="var(--mb-accent)" strokeWidth="2" />
+              <path d="M6 20c0-2.8 2.7-5 6-5s6 2.2 6 5" stroke="var(--mb-accent)" strokeWidth="2" strokeLinecap="round" />
             </svg>
           </div>
           <h1
             style={{
-              fontFamily: "'Poppins', sans-serif",
+              fontFamily: 'var(--font-display)',
               fontSize: 24,
               fontWeight: 700,
               color: 'var(--mb-text)',
@@ -150,7 +150,7 @@ export default function LoginPage({ navigate }: Props) {
                   background: 'none',
                   border: 'none',
                   cursor: 'pointer',
-                  color: '#94A3B8',
+                  color: 'var(--mb-text-muted)',
                   padding: 8,
                   display: 'flex',
                   alignItems: 'center',
@@ -172,7 +172,7 @@ export default function LoginPage({ navigate }: Props) {
           </div>
 
           <label style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 24, marginTop: 16, cursor: 'pointer' }}>
-            <input type="checkbox" style={{ accentColor: '#2F6FED', width: 15, height: 15 }} />
+            <input type="checkbox" style={{ accentColor: 'var(--mb-accent)', width: 15, height: 15 }} />
             <span style={{ fontSize: 13, color: 'var(--mb-text-muted)' }}>Keep me signed in</span>
           </label>
 
@@ -185,13 +185,13 @@ export default function LoginPage({ navigate }: Props) {
               padding: '13px 16px',
               borderRadius: 10,
               border: 'none',
-              background: 'linear-gradient(135deg, #2F6FED, #1E56C8)',
-              color: '#fff',
+              background: 'var(--mb-accent)',
+              color: 'var(--mb-accent-fg)',
               fontSize: 15,
               fontWeight: 700,
               cursor: submitting ? 'not-allowed' : 'pointer',
-              fontFamily: "'Inter', sans-serif",
-              boxShadow: '0 4px 16px rgba(47,111,237,0.32)',
+              fontFamily: 'var(--font-body)',
+              boxShadow: 'var(--mb-shadow-sm)',
               marginBottom: 16,
               opacity: submitting ? 0.8 : 1,
             }}
@@ -204,7 +204,7 @@ export default function LoginPage({ navigate }: Props) {
           New to MediBook?{' '}
           <button
             onClick={() => navigate('register')}
-            style={{ background: 'none', border: 'none', color: '#2F6FED', fontWeight: 600, cursor: 'pointer', fontSize: 13, fontFamily: "'Inter', sans-serif" }}
+            style={{ background: 'none', border: 'none', color: 'var(--mb-accent)', fontWeight: 600, cursor: 'pointer', fontSize: 13, fontFamily: 'var(--font-body)' }}
           >
             Create an account
           </button>

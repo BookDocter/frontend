@@ -240,13 +240,13 @@ export default function DoctorDashboard({ navigate }: Props) {
       userSlot={
         <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
           {user?.profile?.photoUrl ? (
-            <img src={user.profile.photoUrl} alt={user.name} style={{ width: 44, height: 44, borderRadius: '50%', objectFit: 'cover', background: '#EBF1FD', flexShrink: 0 }} />
+            <img src={user.profile.photoUrl} alt={user.name} style={{ width: 44, height: 44, borderRadius: '50%', objectFit: 'cover', background: 'var(--mb-primary-soft)', flexShrink: 0 }} />
           ) : (
-            <div style={{ width: 44, height: 44, borderRadius: '50%', background: '#EBF1FD', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '1.25rem', flexShrink: 0 }}>👨‍⚕️</div>
+            <div style={{ width: 44, height: 44, borderRadius: '50%', background: 'var(--mb-primary-soft)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '1.25rem', flexShrink: 0 }}>👨‍⚕️</div>
           )}
           <div style={{ minWidth: 0, flex: 1 }}>
             <div style={{ fontSize: 14, fontWeight: 600, color: 'var(--mb-text)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{user?.name || 'Doctor'}</div>
-            <div style={{ fontSize: 12, color: user?.profile?.isApproved ? '#10B981' : '#F59E0B', fontWeight: 500 }}>
+            <div style={{ fontSize: 12, color: user?.profile?.isApproved ? 'var(--mb-success)' : 'var(--mb-warning)', fontWeight: 500 }}>
               {user?.profile?.isApproved ? '● Active Partner' : '● Awaiting Approval'}
             </div>
           </div>
@@ -257,7 +257,7 @@ export default function DoctorDashboard({ navigate }: Props) {
           <button
             type="button"
             onClick={() => setActiveNav('slots')}
-            style={{ padding: '7px 12px', borderRadius: 8, border: 'none', background: '#2F6FED', color: '#fff', fontSize: 12, fontWeight: 600, cursor: 'pointer', fontFamily: "'Inter', sans-serif", whiteSpace: 'nowrap' }}
+            style={{ padding: '7px 12px', borderRadius: 8, border: 'none', background: 'var(--mb-accent)', color: 'var(--mb-accent-fg)', fontSize: 12, fontWeight: 600, cursor: 'pointer', fontFamily: 'var(--font-body)', whiteSpace: 'nowrap' }}
           >
             + Add Slot
           </button>
@@ -270,7 +270,7 @@ export default function DoctorDashboard({ navigate }: Props) {
             <div className="mb-page-header">
               <div>
                 <h1 className="mb-page-title">Appointments Log</h1>
-                <p style={{ fontSize: 14, color: '#64748B', margin: 0 }}>Manage and coordinate patient consultations</p>
+                <p style={{ fontSize: 14, color: 'var(--mb-text-muted)', margin: 0 }}>Manage and coordinate patient consultations</p>
               </div>
 
               {/* Filters */}
@@ -302,7 +302,7 @@ export default function DoctorDashboard({ navigate }: Props) {
                       setStatusFilter('')
                       setDateFilter('')
                     }}
-                    style={{ padding: '8px 14px', borderRadius: 8, border: '1.5px solid var(--mb-border)', background: 'var(--mb-surface)', color: 'var(--mb-text-secondary)', fontSize: 13, fontWeight: 600, cursor: 'pointer', fontFamily: "'Inter', sans-serif", whiteSpace: 'nowrap' }}
+                    style={{ padding: '8px 14px', borderRadius: 8, border: '1.5px solid var(--mb-border)', background: 'var(--mb-surface)', color: 'var(--mb-text-secondary)', fontSize: 13, fontWeight: 600, cursor: 'pointer', fontFamily: 'var(--font-body)', whiteSpace: 'nowrap' }}
                   >
                     Clear
                   </button>
@@ -318,8 +318,8 @@ export default function DoctorDashboard({ navigate }: Props) {
                 { label: 'Completed Diagnosis', val: counts.completed, bg: 'var(--mb-stat-ok-bg)', color: 'var(--mb-stat-ok-text)', border: 'var(--mb-stat-ok-border)' },
               ].map((card) => (
                 <div key={card.label} style={{ background: card.bg, border: `1px solid ${card.border}`, borderRadius: 12, padding: '16px 20px' }}>
-                  <div style={{ fontFamily: "'Poppins', sans-serif", fontSize: 28, fontWeight: 700, color: card.color }}>{card.val}</div>
-                  <div style={{ fontSize: 13, color: card.color, opacity: 0.8, fontWeight: 500 }}>{card.label}</div>
+                  <div style={{ fontFamily: 'var(--font-display)', fontSize: 28, fontWeight: 700, color: card.color }}>{card.val}</div>
+                  <div style={{ fontSize: 13, color: card.color, opacity: 0.85, fontWeight: 500 }}>{card.label}</div>
                 </div>
               ))}
             </div>
@@ -327,16 +327,16 @@ export default function DoctorDashboard({ navigate }: Props) {
             {/* Table */}
             <div style={{ background: 'var(--mb-surface)', borderRadius: 14, border: '1px solid var(--mb-border)', overflow: 'hidden', boxShadow: 'var(--mb-shadow-sm)' }}>
               <div className="mb-panel-header">
-                <h3 style={{ fontFamily: "'Poppins', sans-serif", fontSize: 16, fontWeight: 600, color: 'var(--mb-text)', margin: 0 }}>Consultation Records</h3>
-                <span style={{ fontSize: 12, color: '#64748B', fontWeight: 500 }}>{appointments.length} record{appointments.length === 1 ? '' : 's'}</span>
+                <h3 style={{ fontFamily: 'var(--font-display)', fontSize: 16, fontWeight: 600, color: 'var(--mb-text)', margin: 0 }}>Consultation Records</h3>
+                <span style={{ fontSize: 12, color: 'var(--mb-text-muted)', fontWeight: 500 }}>{appointments.length} record{appointments.length === 1 ? '' : 's'}</span>
               </div>
 
               {loading ? (
-                <div style={{ textAlign: 'center', padding: '40px 24px', color: '#64748B' }}>
+                <div style={{ textAlign: 'center', padding: '40px 24px', color: 'var(--mb-text-muted)' }}>
                   <span style={{ fontSize: 14 }}>Retrieving appointment records...</span>
                 </div>
               ) : appointments.length === 0 ? (
-                <div style={{ textAlign: 'center', padding: '60px 24px', color: '#94A3B8' }}>
+                <div style={{ textAlign: 'center', padding: '60px 24px', color: 'var(--mb-text-muted)' }}>
                   <p style={{ margin: 0 }}>No consultations scheduled matching the filters.</p>
                 </div>
               ) : (
@@ -349,7 +349,7 @@ export default function DoctorDashboard({ navigate }: Props) {
                     >
                       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 10, flexWrap: 'wrap' }}>
                         <div style={{ display: 'flex', alignItems: 'center', gap: 10, minWidth: 0 }}>
-                          <div style={{ width: 36, height: 36, borderRadius: '50%', background: '#EBF1FD', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 13, fontWeight: 700, color: '#2F6FED', flexShrink: 0 }}>
+                          <div style={{ width: 36, height: 36, borderRadius: '50%', background: 'var(--mb-primary-soft)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 13, fontWeight: 700, color: 'var(--mb-accent)', flexShrink: 0 }}>
                             {apt.patientName.split(' ').map((n) => n[0]).join('')}
                           </div>
                           <div style={{ minWidth: 0 }}>
@@ -369,18 +369,18 @@ export default function DoctorDashboard({ navigate }: Props) {
                       <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', paddingTop: 8, borderTop: '1px solid var(--mb-border)' }}>
                         {apt.status === 'PENDING' && (
                           <>
-                            <button onClick={() => handleUpdateStatus(apt.id, 'CONFIRMED')} style={{ flex: 1, minHeight: 38, padding: '8px 12px', borderRadius: 6, border: 'none', background: '#D1FAE5', color: '#065F46', fontSize: 12, fontWeight: 600, cursor: 'pointer', fontFamily: "'Inter', sans-serif" }}>Confirm</button>
-                            <button onClick={() => handleUpdateStatus(apt.id, 'REJECTED')} style={{ flex: 1, minHeight: 38, padding: '8px 12px', borderRadius: 6, border: 'none', background: '#FEE2E2', color: '#991B1B', fontSize: 12, fontWeight: 600, cursor: 'pointer', fontFamily: "'Inter', sans-serif" }}>Reject</button>
+                            <button onClick={() => handleUpdateStatus(apt.id, 'CONFIRMED')} style={{ flex: 1, minHeight: 38, padding: '8px 12px', borderRadius: 6, border: '1px solid var(--mb-stat-ok-border)', background: 'var(--mb-stat-ok-bg)', color: 'var(--mb-stat-ok-text)', fontSize: 12, fontWeight: 600, cursor: 'pointer', fontFamily: 'var(--font-body)' }}>Confirm</button>
+                            <button onClick={() => handleUpdateStatus(apt.id, 'REJECTED')} style={{ flex: 1, minHeight: 38, padding: '8px 12px', borderRadius: 6, border: '1px solid var(--mb-danger-soft-border)', background: 'var(--mb-badge-cancelled-bg)', color: 'var(--mb-badge-cancelled-text)', fontSize: 12, fontWeight: 600, cursor: 'pointer', fontFamily: 'var(--font-body)' }}>Reject</button>
                           </>
                         )}
                         {apt.status === 'CONFIRMED' && (
                           <>
-                            <button onClick={() => openCompleteModal(apt.id)} style={{ flex: 1, minHeight: 38, padding: '8px 12px', borderRadius: 6, border: 'none', background: '#DBEAFE', color: '#1E40AF', fontSize: 12, fontWeight: 600, cursor: 'pointer', fontFamily: "'Inter', sans-serif" }}>Complete</button>
-                            <button onClick={() => handleUpdateStatus(apt.id, 'CANCELLED')} style={{ flex: 1, minHeight: 38, padding: '8px 12px', borderRadius: 6, border: 'none', background: '#FEE2E2', color: '#991B1B', fontSize: 12, fontWeight: 600, cursor: 'pointer', fontFamily: "'Inter', sans-serif" }}>Cancel</button>
+                            <button onClick={() => openCompleteModal(apt.id)} style={{ flex: 1, minHeight: 38, padding: '8px 12px', borderRadius: 6, border: '1px solid var(--mb-stat-info-border)', background: 'var(--mb-stat-info-bg)', color: 'var(--mb-stat-info-text)', fontSize: 12, fontWeight: 600, cursor: 'pointer', fontFamily: 'var(--font-body)' }}>Complete</button>
+                            <button onClick={() => handleUpdateStatus(apt.id, 'CANCELLED')} style={{ flex: 1, minHeight: 38, padding: '8px 12px', borderRadius: 6, border: '1px solid var(--mb-danger-soft-border)', background: 'var(--mb-badge-cancelled-bg)', color: 'var(--mb-badge-cancelled-text)', fontSize: 12, fontWeight: 600, cursor: 'pointer', fontFamily: 'var(--font-body)' }}>Cancel</button>
                           </>
                         )}
                         {(apt.status === 'CANCELLED' || apt.status === 'REJECTED' || apt.status === 'COMPLETED') && (
-                          <button onClick={() => handleDeleteAppointment(apt.id)} style={{ minHeight: 36, padding: '7px 12px', borderRadius: 6, border: '1.5px solid #FEE2E2', background: '#FFF5F5', color: '#EF4444', fontSize: 12, fontWeight: 600, cursor: 'pointer', fontFamily: "'Inter', sans-serif" }}>Delete Log</button>
+                          <button onClick={() => handleDeleteAppointment(apt.id)} style={{ minHeight: 36, padding: '7px 12px', borderRadius: 6, border: '1.5px solid var(--mb-danger-soft-border)', background: 'var(--mb-danger-soft-bg)', color: 'var(--mb-danger)', fontSize: 12, fontWeight: 600, cursor: 'pointer', fontFamily: 'var(--font-body)' }}>Delete Log</button>
                         )}
                       </div>
                     </div>
@@ -406,12 +406,12 @@ export default function DoctorDashboard({ navigate }: Props) {
                         >
                           <td style={{ padding: '16px 20px' }}>
                             <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-                              <div style={{ width: 36, height: 36, borderRadius: '50%', background: '#EBF1FD', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 13, fontWeight: 700, color: '#2F6FED', flexShrink: 0 }}>
+                              <div style={{ width: 36, height: 36, borderRadius: '50%', background: 'var(--mb-primary-soft)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 13, fontWeight: 700, color: 'var(--mb-accent)', flexShrink: 0 }}>
                                 {apt.patientName.split(' ').map((n) => n[0]).join('')}
                               </div>
                               <div>
                                 <div style={{ fontSize: 14, fontWeight: 600, color: 'var(--mb-text)' }}>{apt.patientName}</div>
-                                <div style={{ fontSize: 11, color: '#94A3B8' }}>Patient ID: {apt.patientId}</div>
+                                <div style={{ fontSize: 11, color: 'var(--mb-text-muted)' }}>Patient ID: {apt.patientId}</div>
                               </div>
                             </div>
                           </td>
@@ -424,20 +424,20 @@ export default function DoctorDashboard({ navigate }: Props) {
                             <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
                               {apt.status === 'PENDING' && (
                                 <>
-                                  <button onClick={() => handleUpdateStatus(apt.id, 'CONFIRMED')} style={{ padding: '6px 12px', borderRadius: 6, border: 'none', background: '#D1FAE5', color: '#065F46', fontSize: 12, fontWeight: 600, cursor: 'pointer', fontFamily: "'Inter', sans-serif" }}>Confirm</button>
-                                  <button onClick={() => handleUpdateStatus(apt.id, 'REJECTED')} style={{ padding: '6px 12px', borderRadius: 6, border: 'none', background: '#FEE2E2', color: '#991B1B', fontSize: 12, fontWeight: 600, cursor: 'pointer', fontFamily: "'Inter', sans-serif" }}>Reject</button>
+                                  <button onClick={() => handleUpdateStatus(apt.id, 'CONFIRMED')} style={{ padding: '6px 12px', borderRadius: 6, border: '1px solid var(--mb-stat-ok-border)', background: 'var(--mb-stat-ok-bg)', color: 'var(--mb-stat-ok-text)', fontSize: 12, fontWeight: 600, cursor: 'pointer', fontFamily: 'var(--font-body)' }}>Confirm</button>
+                                  <button onClick={() => handleUpdateStatus(apt.id, 'REJECTED')} style={{ padding: '6px 12px', borderRadius: 6, border: '1px solid var(--mb-danger-soft-border)', background: 'var(--mb-badge-cancelled-bg)', color: 'var(--mb-badge-cancelled-text)', fontSize: 12, fontWeight: 600, cursor: 'pointer', fontFamily: 'var(--font-body)' }}>Reject</button>
                                 </>
                               )}
                               {apt.status === 'CONFIRMED' && (
                                 <>
-                                  <button onClick={() => openCompleteModal(apt.id)} style={{ padding: '6px 12px', borderRadius: 6, border: 'none', background: '#DBEAFE', color: '#1E40AF', fontSize: 12, fontWeight: 600, cursor: 'pointer', fontFamily: "'Inter', sans-serif" }}>Complete</button>
-                                  <button onClick={() => handleUpdateStatus(apt.id, 'CANCELLED')} style={{ padding: '6px 12px', borderRadius: 6, border: 'none', background: '#FEE2E2', color: '#991B1B', fontSize: 12, fontWeight: 600, cursor: 'pointer', fontFamily: "'Inter', sans-serif" }}>Cancel</button>
+                                  <button onClick={() => openCompleteModal(apt.id)} style={{ padding: '6px 12px', borderRadius: 6, border: '1px solid var(--mb-stat-info-border)', background: 'var(--mb-stat-info-bg)', color: 'var(--mb-stat-info-text)', fontSize: 12, fontWeight: 600, cursor: 'pointer', fontFamily: 'var(--font-body)' }}>Complete</button>
+                                  <button onClick={() => handleUpdateStatus(apt.id, 'CANCELLED')} style={{ padding: '6px 12px', borderRadius: 6, border: '1px solid var(--mb-danger-soft-border)', background: 'var(--mb-badge-cancelled-bg)', color: 'var(--mb-badge-cancelled-text)', fontSize: 12, fontWeight: 600, cursor: 'pointer', fontFamily: 'var(--font-body)' }}>Cancel</button>
                                 </>
                               )}
                               {(apt.status === 'CANCELLED' || apt.status === 'REJECTED' || apt.status === 'COMPLETED') && (
                                 <button
                                   onClick={() => handleDeleteAppointment(apt.id)}
-                                  style={{ padding: '6px 12px', borderRadius: 6, border: '1.5px solid #FEE2E2', background: '#FFF5F5', color: '#EF4444', fontSize: 11, fontWeight: 600, cursor: 'pointer', fontFamily: "'Inter', sans-serif" }}
+                                  style={{ padding: '6px 12px', borderRadius: 6, border: '1.5px solid var(--mb-danger-soft-border)', background: 'var(--mb-danger-soft-bg)', color: 'var(--mb-danger)', fontSize: 11, fontWeight: 600, cursor: 'pointer', fontFamily: 'var(--font-body)' }}
                                 >
                                   Delete Log
                                 </button>
@@ -461,15 +461,15 @@ export default function DoctorDashboard({ navigate }: Props) {
             <div className="mb-page-header">
               <div>
                 <h1 className="mb-page-title">Manage Availability</h1>
-                <p style={{ fontSize: 14, color: '#64748B', margin: 0 }}>Publish available dates and times for patients to schedule consultations</p>
+                <p style={{ fontSize: 14, color: 'var(--mb-text-muted)', margin: 0 }}>Publish available dates and times for patients to schedule consultations</p>
               </div>
             </div>
 
             <div className="mb-slots-grid">
               {/* Current Published Slots */}
               <div className="mb-panel-card">
-                <h3 style={{ fontFamily: "'Poppins', sans-serif", fontSize: 16, fontWeight: 600, color: 'var(--mb-text)', margin: '0 0 6px' }}>Published Time Slots</h3>
-                <p style={{ fontSize: 13, color: '#64748B', margin: '0 0 20px' }}>Remove any slot currently published on your calendar</p>
+                <h3 style={{ fontFamily: 'var(--font-display)', fontSize: 16, fontWeight: 600, color: 'var(--mb-text)', margin: '0 0 6px' }}>Published Time Slots</h3>
+                <p style={{ fontSize: 13, color: 'var(--mb-text-muted)', margin: '0 0 20px' }}>Remove any slot currently published on your calendar</p>
                 <div className="mb-slots-list">
                   {slotsList.map((slot) => {
                     const isBooked = slot.isBooked || slot.booked
@@ -480,7 +480,7 @@ export default function DoctorDashboard({ navigate }: Props) {
                         style={{
                           background: isBooked ? 'var(--mb-surface-2)' : 'var(--mb-primary-soft)',
                           border: isBooked ? '1.5px solid var(--mb-border)' : '1.5px solid var(--mb-primary-soft-border)',
-                          color: isBooked ? 'var(--mb-text-muted)' : '#3B82F6',
+                          color: isBooked ? 'var(--mb-text-muted)' : 'var(--mb-accent)',
                         }}
                       >
                         <div style={{ minWidth: 0, lineHeight: 1.4 }}>
@@ -488,7 +488,7 @@ export default function DoctorDashboard({ navigate }: Props) {
                           <div style={{ fontSize: 12, opacity: 0.9 }}>{slot.time}</div>
                         </div>
                         {isBooked ? (
-                          <span style={{ fontSize: 11, color: '#10B981', fontWeight: 700, whiteSpace: 'nowrap' }}>Booked</span>
+                          <span style={{ fontSize: 11, color: 'var(--mb-success)', fontWeight: 700, whiteSpace: 'nowrap' }}>Booked</span>
                         ) : (
                           <button
                             type="button"
@@ -506,13 +506,13 @@ export default function DoctorDashboard({ navigate }: Props) {
                   })}
                 </div>
                 {slotsList.length === 0 && (
-                  <p style={{ fontSize: 14, color: '#94A3B8', fontStyle: 'italic', margin: 0 }}>No availability slots published yet.</p>
+                  <p style={{ fontSize: 14, color: 'var(--mb-text-muted)', fontStyle: 'italic', margin: 0 }}>No availability slots published yet.</p>
                 )}
               </div>
 
               {/* Add New Slot form */}
               <form onSubmit={handleAddSlot} className="mb-panel-card mb-slots-form">
-                <h3 style={{ fontFamily: "'Poppins', sans-serif", fontSize: 16, fontWeight: 600, color: 'var(--mb-text)', margin: '0 0 16px' }}>Add Available Slot</h3>
+                <h3 style={{ fontFamily: 'var(--font-display)', fontSize: 16, fontWeight: 600, color: 'var(--mb-text)', margin: '0 0 16px' }}>Add Available Slot</h3>
                 
                 <div style={{ marginBottom: 14 }}>
                   <label style={{ display: 'block', fontSize: 13, fontWeight: 500, color: 'var(--mb-text-secondary)', marginBottom: 6 }}>Date</label>
@@ -555,12 +555,12 @@ export default function DoctorDashboard({ navigate }: Props) {
                     padding: '11px',
                     borderRadius: 8,
                     border: 'none',
-                    background: '#2F6FED',
-                    color: '#fff',
+                    background: 'var(--mb-accent)',
+                    color: 'var(--mb-accent-fg)',
                     fontSize: 14,
                     fontWeight: 600,
                     cursor: 'pointer',
-                    fontFamily: "'Inter', sans-serif",
+                    fontFamily: 'var(--font-body)',
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'center',
@@ -584,7 +584,7 @@ export default function DoctorDashboard({ navigate }: Props) {
                 type="button"
                 onClick={() => setEditingProfile(!editingProfile)}
                 className="mb-btn-mobile-full"
-                style={{ padding: '9px 20px', minHeight: 40, borderRadius: 8, border: '1.5px solid var(--mb-border)', background: 'var(--mb-surface)', fontSize: 13, fontWeight: 600, color: 'var(--mb-text-secondary)', cursor: 'pointer', fontFamily: "'Inter', sans-serif", display: 'inline-flex', alignItems: 'center' }}
+                style={{ padding: '9px 20px', minHeight: 40, borderRadius: 8, border: '1.5px solid var(--mb-border)', background: 'var(--mb-surface)', fontSize: 13, fontWeight: 600, color: 'var(--mb-text-secondary)', cursor: 'pointer', fontFamily: 'var(--font-body)', display: 'inline-flex', alignItems: 'center' }}
               >
                 {editingProfile ? 'Cancel' : 'Edit Credentials'}
               </button>
@@ -683,7 +683,7 @@ export default function DoctorDashboard({ navigate }: Props) {
                   type="submit"
                   disabled={savingProfile}
                   className="mb-btn-mobile-full"
-                  style={{ padding: '12px 24px', minHeight: 44, borderRadius: 8, border: 'none', background: '#2F6FED', color: '#fff', fontSize: 14, fontWeight: 600, cursor: 'pointer', display: 'inline-flex', alignItems: 'center' }}
+                  style={{ padding: '12px 24px', minHeight: 44, borderRadius: 8, border: 'none', background: 'var(--mb-accent)', color: 'var(--mb-accent-fg)', fontSize: 14, fontWeight: 600, cursor: 'pointer', display: 'inline-flex', alignItems: 'center' }}
                 >
                   {savingProfile ? 'Saving...' : 'Save Profile Update'}
                 </button>
@@ -692,15 +692,15 @@ export default function DoctorDashboard({ navigate }: Props) {
               <div className="mb-profile-card">
                 <div className="mb-profile-header">
                   {user?.profile?.photoUrl ? (
-                    <img src={user.profile.photoUrl} alt={user.name} style={{ width: 72, height: 72, borderRadius: '50%', objectFit: 'cover', background: '#EBF1FD' }} />
+                    <img src={user.profile.photoUrl} alt={user.name} style={{ width: 72, height: 72, borderRadius: '50%', objectFit: 'cover', background: 'var(--mb-primary-soft)' }} />
                   ) : (
-                    <div style={{ width: 72, height: 72, borderRadius: '50%', background: '#EBF1FD', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '2rem' }}>👨‍⚕️</div>
+                    <div style={{ width: 72, height: 72, borderRadius: '50%', background: 'var(--mb-primary-soft)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '2rem' }}>👨‍⚕️</div>
                   )}
                   <div>
-                    <div style={{ fontFamily: "'Poppins', sans-serif", fontSize: 20, fontWeight: 700, color: 'var(--mb-text)' }}>{user?.name}</div>
-                    <div style={{ fontSize: 14, color: '#2F6FED', fontWeight: 500 }}>{user?.profile?.specialization} · {user?.profile?.qualification || 'MBBS, MD'}</div>
+                    <div style={{ fontFamily: 'var(--font-display)', fontSize: 20, fontWeight: 700, color: 'var(--mb-text)' }}>{user?.name}</div>
+                    <div style={{ fontSize: 14, color: 'var(--mb-accent)', fontWeight: 500 }}>{user?.profile?.specialization} · {user?.profile?.qualification || 'MBBS, MD'}</div>
                     <div style={{ display: 'inline-flex', alignItems: 'center', gap: 6, fontSize: 12, color: user?.profile?.isApproved ? 'var(--mb-badge-completed-text)' : 'var(--mb-badge-pending-text)', background: user?.profile?.isApproved ? 'var(--mb-badge-completed-bg)' : 'var(--mb-badge-pending-bg)', padding: '3px 10px', borderRadius: 20, marginTop: 6, fontWeight: 500 }}>
-                      <span style={{ width: 6, height: 6, borderRadius: '50%', background: user?.profile?.isApproved ? '#10B981' : '#F59E0B' }} />
+                      <span style={{ width: 6, height: 6, borderRadius: '50%', background: user?.profile?.isApproved ? 'var(--mb-success)' : 'var(--mb-warning)' }} />
                       {user?.profile?.isApproved ? 'Verified & Live' : 'Pending Verification Review'}
                     </div>
                   </div>
@@ -715,7 +715,7 @@ export default function DoctorDashboard({ navigate }: Props) {
                   { label: 'Bio / About', val: user?.profile?.bio || 'N/A' },
                 ].map((f) => (
                   <div key={f.label} className="mb-profile-row">
-                    <span style={{ fontSize: 13, fontWeight: 500, color: '#64748B', minWidth: 130, flexShrink: 0 }}>{f.label}</span>
+                    <span style={{ fontSize: 13, fontWeight: 500, color: 'var(--mb-text-muted)', minWidth: 130, flexShrink: 0 }}>{f.label}</span>
                     <span className="mb-profile-value">{f.val}</span>
                   </div>
                 ))}
@@ -726,7 +726,7 @@ export default function DoctorDashboard({ navigate }: Props) {
       {/* Modal for consultation notes */}
       {noteAppointmentId && (
         <ModalDialog maxWidth={500} onClose={() => setNoteAppointmentId(null)}>
-            <h3 style={{ fontFamily: "'Poppins', sans-serif", fontSize: 18, fontWeight: 700, color: 'var(--mb-text)', marginBottom: 8 }}>Diagnosis & Consultation Notes</h3>
+            <h3 style={{ fontFamily: 'var(--font-display)', fontSize: 18, fontWeight: 700, color: 'var(--mb-text)', marginBottom: 8 }}>Diagnosis & Consultation Notes</h3>
             <p style={{ fontSize: 13, color: 'var(--mb-text-muted)', marginBottom: 20 }}>
               Provide diagnostic summary, prescription detail, and next steps. This notes card will be sent to the patient's record index.
             </p>
@@ -760,7 +760,7 @@ export default function DoctorDashboard({ navigate }: Props) {
                     fontSize: 13,
                     fontWeight: 600,
                     cursor: 'pointer',
-                    fontFamily: "'Inter', sans-serif"
+                    fontFamily: 'var(--font-body)'
                   }}
                 >
                   Cancel
@@ -771,12 +771,12 @@ export default function DoctorDashboard({ navigate }: Props) {
                     padding: '10px 24px',
                     borderRadius: 8,
                     border: 'none',
-                    background: '#10B981',
-                    color: '#fff',
+                    background: 'var(--mb-success)',
+                    color: 'var(--mb-accent-fg)',
                     fontSize: 13,
                     fontWeight: 600,
                     cursor: 'pointer',
-                    fontFamily: "'Inter', sans-serif"
+                    fontFamily: 'var(--font-body)'
                   }}
                 >
                   Complete Consultation

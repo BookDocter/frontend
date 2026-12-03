@@ -79,10 +79,10 @@ export default function DashboardLayout({
             </svg>
           </button>
           <div style={{ display: 'flex', alignItems: 'center', gap: 8, cursor: 'pointer' }} onClick={onLogoClick}>
-            <div style={{ width: 28, height: 28, background: '#2F6FED', borderRadius: 7, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-              <svg width="16" height="16" fill="none" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16" stroke="#fff" strokeWidth="2.5" strokeLinecap="round" /></svg>
+            <div style={{ width: 28, height: 28, background: 'var(--mb-accent)', borderRadius: 7, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+              <svg width="16" height="16" fill="none" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16" stroke="var(--mb-accent-fg)" strokeWidth="2.5" strokeLinecap="round" /></svg>
             </div>
-            <span style={{ fontFamily: "'Poppins', sans-serif", fontWeight: 700, fontSize: 16, color: 'var(--mb-text)' }}>MediBook</span>
+            <span style={{ fontFamily: "var(--font-display)", fontWeight: 700, fontSize: 16, color: 'var(--mb-text)' }}>MediBook</span>
           </div>
         </div>
         <div className="mb-topbar-right">
@@ -103,10 +103,10 @@ export default function DashboardLayout({
               onClick={() => handleNavClick(item.id)}
               className={`mb-mobile-tab-btn${isActive ? ' is-active' : ''}`}
             >
-              <span style={{ display: 'flex', alignItems: 'center', color: isActive ? '#2F6FED' : '#64748B' }}>{item.icon}</span>
+              <span style={{ display: 'flex', alignItems: 'center', color: isActive ? 'var(--mb-accent)' : 'var(--mb-text-muted)' }}>{item.icon}</span>
               <span>{item.label}</span>
               {item.badge !== undefined && item.badge > 0 && (
-                <span style={{ background: item.badgeColor || '#F59E0B', color: '#fff', fontSize: 11, fontWeight: 700, padding: '1px 6px', borderRadius: 20 }}>
+                <span style={{ background: item.badgeColor || 'var(--mb-warning)', color: '#080F1C', fontSize: 11, fontWeight: 700, padding: '1px 6px', borderRadius: 20 }}>
                   {item.badge}
                 </span>
               )}
@@ -124,10 +124,10 @@ export default function DashboardLayout({
           style={{ padding: '20px 24px', borderBottom: '1px solid var(--mb-border)', display: 'flex', alignItems: 'center', gap: 10, cursor: 'pointer' }}
           onClick={onLogoClick}
         >
-          <div style={{ width: 32, height: 32, background: '#2F6FED', borderRadius: 8, display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
-            <svg width="18" height="18" fill="none" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16" stroke="#fff" strokeWidth="2.5" strokeLinecap="round" /></svg>
+          <div style={{ width: 32, height: 32, background: 'var(--mb-accent)', borderRadius: 8, display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+            <svg width="18" height="18" fill="none" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16" stroke="var(--mb-accent-fg)" strokeWidth="2.5" strokeLinecap="round" /></svg>
           </div>
-          <span style={{ fontFamily: "'Poppins', sans-serif", fontWeight: 700, fontSize: 18, color: 'var(--mb-text)' }}>MediBook</span>
+          <span style={{ fontFamily: "var(--font-display)", fontWeight: 700, fontSize: 18, color: 'var(--mb-text)' }}>MediBook</span>
           <button
             type="button"
             className="mb-sidebar-close"
@@ -161,7 +161,7 @@ export default function DashboardLayout({
                 borderRadius: 8,
                 border: 'none',
                 background: activeNav === item.id ? 'var(--mb-primary-soft)' : 'transparent',
-                color: activeNav === item.id ? '#3B82F6' : 'var(--mb-text-secondary)',
+                color: activeNav === item.id ? 'var(--mb-accent)' : 'var(--mb-text-secondary)',
                 fontSize: 14,
                 fontWeight: activeNav === item.id ? 600 : 400,
                 cursor: 'pointer',
@@ -171,10 +171,10 @@ export default function DashboardLayout({
                 transition: 'all 0.15s',
               }}
             >
-              <span style={{ color: activeNav === item.id ? '#3B82F6' : 'var(--mb-text-subtle)', display: 'flex', alignItems: 'center' }}>{item.icon}</span>
+              <span style={{ color: activeNav === item.id ? 'var(--mb-accent)' : 'var(--mb-text-subtle)', display: 'flex', alignItems: 'center' }}>{item.icon}</span>
               <span>{item.label}</span>
               {item.badge !== undefined && item.badge > 0 && (
-                <span style={{ marginLeft: 'auto', background: item.badgeColor || '#F59E0B', color: '#fff', fontSize: 11, fontWeight: 700, padding: '1px 7px', borderRadius: 20 }}>
+                <span style={{ marginLeft: 'auto', background: item.badgeColor || 'var(--mb-warning)', color: '#080F1C', fontSize: 11, fontWeight: 700, padding: '1px 7px', borderRadius: 20 }}>
                   {item.badge}
                 </span>
               )}
@@ -200,7 +200,7 @@ export default function DashboardLayout({
               borderRadius: 8,
               border: 'none',
               background: 'transparent',
-              color: '#EF4444',
+              color: 'var(--mb-danger)',
               fontSize: 14,
               fontWeight: 500,
               cursor: 'pointer',
