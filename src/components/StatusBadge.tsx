@@ -1,11 +1,11 @@
 export type AppointmentStatus = 'PENDING' | 'CONFIRMED' | 'COMPLETED' | 'CANCELLED' | 'REJECTED'
 
 const statusConfig: Record<AppointmentStatus, { label: string; bg: string; color: string; dot: string }> = {
-  PENDING: { label: 'Pending Approval', bg: 'var(--mb-badge-pending-bg)', color: 'var(--mb-badge-pending-text)', dot: '#F59E0B' },
-  CONFIRMED: { label: 'Confirmed', bg: 'var(--mb-badge-confirmed-bg)', color: 'var(--mb-badge-confirmed-text)', dot: '#3B82F6' },
-  COMPLETED: { label: 'Completed', bg: 'var(--mb-badge-completed-bg)', color: 'var(--mb-badge-completed-text)', dot: '#10B981' },
-  CANCELLED: { label: 'Cancelled', bg: 'var(--mb-badge-cancelled-bg)', color: 'var(--mb-badge-cancelled-text)', dot: '#EF4444' },
-  REJECTED: { label: 'Rejected', bg: 'var(--mb-badge-cancelled-bg)', color: 'var(--mb-badge-cancelled-text)', dot: '#EF4444' },
+  PENDING: { label: 'Pending Approval', bg: 'var(--mb-badge-pending-bg)', color: 'var(--mb-badge-pending-text)', dot: 'var(--mb-warning)' },
+  CONFIRMED: { label: 'Confirmed', bg: 'var(--mb-badge-confirmed-bg)', color: 'var(--mb-badge-confirmed-text)', dot: 'var(--mb-accent-secondary)' },
+  COMPLETED: { label: 'Completed', bg: 'var(--mb-badge-completed-bg)', color: 'var(--mb-badge-completed-text)', dot: 'var(--mb-success)' },
+  CANCELLED: { label: 'Cancelled', bg: 'var(--mb-badge-cancelled-bg)', color: 'var(--mb-badge-cancelled-text)', dot: 'var(--mb-danger)' },
+  REJECTED: { label: 'Rejected', bg: 'var(--mb-badge-cancelled-bg)', color: 'var(--mb-badge-cancelled-text)', dot: 'var(--mb-danger)' },
 }
 
 export default function StatusBadge({ status, compact = false }: { status: AppointmentStatus; compact?: boolean }) {
