@@ -3,6 +3,7 @@ import type { Page } from '../App'
 import API from '../services/api'
 import { useAuth, Slot } from '../context/AuthContext'
 import ModalDialog from '../components/ModalDialog'
+import ThemeToggle from '../components/ThemeToggle'
 
 interface Props {
   navigate: (p: Page) => void
@@ -143,23 +144,25 @@ export default function DoctorDetailPage({ navigate, doctorId }: Props) {
   return (
     <div style={{ minHeight: '100vh', background: '#F8FAFC' }}>
       {/* Navbar */}
-      <nav className="mb-nav" style={{ position: 'static' }}>
-        <div style={{ maxWidth: 1280, margin: '0 auto', height: 64, display: 'flex', alignItems: 'center', gap: 16 }}>
+      <nav className="mb-nav">
+        <div className="mb-nav-inner" style={{ height: 64 }}>
           <button
             onClick={() => navigate('doctors')}
-            style={{ display: 'flex', alignItems: 'center', gap: 8, background: 'none', border: 'none', cursor: 'pointer', color: '#475569', fontSize: 14, fontFamily: "'Inter', sans-serif" }}
+            style={{ display: 'inline-flex', alignItems: 'center', gap: 8, background: 'var(--mb-surface-2)', border: '1px solid var(--mb-border)', borderRadius: 8, padding: '7px 12px', cursor: 'pointer', color: 'var(--mb-text-secondary)', fontSize: 13, fontWeight: 600, fontFamily: "'Inter', sans-serif" }}
           >
-            <svg width="16" height="16" fill="none" viewBox="0 0 24 24">
+            <svg width="15" height="15" fill="none" viewBox="0 0 24 24">
               <path d="M19 12H5M12 5l-7 7 7 7" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
             </svg>
-            Back to Doctors
+            <span>Doctors</span>
           </button>
-          <div style={{ flex: 1 }} />
-          <div style={{ display: 'flex', alignItems: 'center', gap: 10, cursor: 'pointer' }} onClick={() => navigate('landing')}>
-            <div style={{ width: 32, height: 32, background: '#2F6FED', borderRadius: 8, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-              <svg width="18" height="18" fill="none" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16" stroke="#fff" strokeWidth="2.5" strokeLinecap="round" /></svg>
+          <div className="mb-topbar-right" style={{ gap: 12 }}>
+            <ThemeToggle compact />
+            <div style={{ display: 'flex', alignItems: 'center', gap: 8, cursor: 'pointer' }} onClick={() => navigate('landing')}>
+              <div style={{ width: 32, height: 32, background: '#2F6FED', borderRadius: 8, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                <svg width="18" height="18" fill="none" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16" stroke="#fff" strokeWidth="2.5" strokeLinecap="round" /></svg>
+              </div>
+              <span style={{ fontFamily: "'Poppins', sans-serif", fontWeight: 700, fontSize: 17, color: 'var(--mb-text)' }}>MediBook</span>
             </div>
-            <span style={{ fontFamily: "'Poppins', sans-serif", fontWeight: 700, fontSize: 18, color: '#0F172A' }}>MediBook</span>
           </div>
         </div>
       </nav>
