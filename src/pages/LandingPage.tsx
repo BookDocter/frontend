@@ -617,7 +617,7 @@ export default function LandingPage({ navigate }: Props) {
       </section>
 
       {/* How it works */}
-      <section id="how-it-works" className="mb-section" style={{ background: '#F8FAFC' }}>
+      <section id="how-it-works" className="mb-section" style={{ background: 'var(--mb-bg)' }}>
         <div style={{ maxWidth: 1280, margin: '0 auto' }}>
           <div style={{ textAlign: 'center', marginBottom: 64 }}>
             <p style={{ fontSize: 13, fontWeight: 500, color: '#2F6FED', textTransform: 'uppercase', letterSpacing: '1.5px', marginBottom: 12 }}>
@@ -628,7 +628,7 @@ export default function LandingPage({ navigate }: Props) {
                 fontFamily: "'Poppins', sans-serif",
                 fontSize: 'clamp(28px, 4vw, 42px)',
                 fontWeight: 700,
-                color: '#0F172A',
+                color: 'var(--mb-text)',
                 margin: 0,
                 letterSpacing: '-0.5px',
               }}
@@ -648,7 +648,7 @@ export default function LandingPage({ navigate }: Props) {
                     width: 64,
                     height: 64,
                     borderRadius: 20,
-                    background: '#EBF1FD',
+                    background: 'var(--mb-primary-soft)',
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'center',
@@ -662,7 +662,7 @@ export default function LandingPage({ navigate }: Props) {
                     fontFamily: "'Poppins', sans-serif",
                     fontSize: 13,
                     fontWeight: 700,
-                    color: '#CBD5E1',
+                    color: 'var(--mb-text-subtle)',
                     letterSpacing: '1px',
                     marginBottom: 8,
                   }}
@@ -674,13 +674,13 @@ export default function LandingPage({ navigate }: Props) {
                     fontFamily: "'Poppins', sans-serif",
                     fontSize: 20,
                     fontWeight: 700,
-                    color: '#0F172A',
+                    color: 'var(--mb-text)',
                     margin: '0 0 12px',
                   }}
                 >
                   {step.title}
                 </h3>
-                <p style={{ fontSize: 14, lineHeight: 1.65, color: '#64748B', margin: 0 }}>
+                <p style={{ fontSize: 14, lineHeight: 1.65, color: 'var(--mb-text-muted)', margin: 0 }}>
                   {step.desc}
                 </p>
               </div>
