@@ -245,7 +245,7 @@ export default function DoctorDashboard({ navigate }: Props) {
             <div style={{ width: 44, height: 44, borderRadius: '50%', background: '#EBF1FD', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '1.25rem', flexShrink: 0 }}>👨‍⚕️</div>
           )}
           <div style={{ minWidth: 0, flex: 1 }}>
-            <div style={{ fontSize: 14, fontWeight: 600, color: '#0F172A', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{user?.name || 'Doctor'}</div>
+            <div style={{ fontSize: 14, fontWeight: 600, color: 'var(--mb-text)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{user?.name || 'Doctor'}</div>
             <div style={{ fontSize: 12, color: user?.profile?.isApproved ? '#10B981' : '#F59E0B', fontWeight: 500 }}>
               {user?.profile?.isApproved ? '● Active Partner' : '● Awaiting Approval'}
             </div>
@@ -302,7 +302,7 @@ export default function DoctorDashboard({ navigate }: Props) {
                       setStatusFilter('')
                       setDateFilter('')
                     }}
-                    style={{ padding: '8px 14px', borderRadius: 8, border: '1.5px solid #E2E8F0', background: '#fff', color: '#475569', fontSize: 13, fontWeight: 600, cursor: 'pointer', fontFamily: "'Inter', sans-serif", whiteSpace: 'nowrap' }}
+                    style={{ padding: '8px 14px', borderRadius: 8, border: '1.5px solid var(--mb-border)', background: 'var(--mb-surface)', color: 'var(--mb-text-secondary)', fontSize: 13, fontWeight: 600, cursor: 'pointer', fontFamily: "'Inter', sans-serif", whiteSpace: 'nowrap' }}
                   >
                     Clear
                   </button>
@@ -313,9 +313,9 @@ export default function DoctorDashboard({ navigate }: Props) {
             {/* Stats */}
             <div className="mb-stats-3">
               {[
-                { label: 'Pending Bookings', val: counts.pending, bg: '#FEF3C7', color: '#92400E', border: '#FDE68A' },
-                { label: 'Confirmed Schedule', val: counts.confirmed, bg: '#DBEAFE', color: '#1E40AF', border: '#BFDBFE' },
-                { label: 'Completed Diagnosis', val: counts.completed, bg: '#D1FAE5', color: '#065F46', border: '#A7F3D0' },
+                { label: 'Pending Bookings', val: counts.pending, bg: 'var(--mb-stat-warn-bg)', color: 'var(--mb-stat-warn-text)', border: 'var(--mb-stat-warn-border)' },
+                { label: 'Confirmed Schedule', val: counts.confirmed, bg: 'var(--mb-stat-info-bg)', color: 'var(--mb-stat-info-text)', border: 'var(--mb-stat-info-border)' },
+                { label: 'Completed Diagnosis', val: counts.completed, bg: 'var(--mb-stat-ok-bg)', color: 'var(--mb-stat-ok-text)', border: 'var(--mb-stat-ok-border)' },
               ].map((card) => (
                 <div key={card.label} style={{ background: card.bg, border: `1px solid ${card.border}`, borderRadius: 12, padding: '16px 20px' }}>
                   <div style={{ fontFamily: "'Poppins', sans-serif", fontSize: 28, fontWeight: 700, color: card.color }}>{card.val}</div>
