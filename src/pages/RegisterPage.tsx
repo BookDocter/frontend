@@ -1,6 +1,7 @@
 import React, { useState } from 'react'
 import type { Page } from '../App'
 import { useAuth } from '../context/AuthContext'
+import ThemeToggle from '../components/ThemeToggle'
 
 interface Props {
   navigate: (p: Page) => void
@@ -71,12 +72,11 @@ export default function RegisterPage({ navigate }: Props) {
     width: '100%',
     padding: '12px 14px',
     borderRadius: 8,
-    border: `1.5px solid ${isFocused ? '#2F6FED' : '#E2E8F0'}`,
+    border: `1.5px solid ${isFocused ? '#3B82F6' : 'var(--mb-border)'}`,
     outline: 'none',
-    fontSize: 14,
     fontFamily: "'Inter', sans-serif",
-    color: '#0F172A',
-    background: '#fff',
+    color: 'var(--mb-text)',
+    background: 'var(--mb-surface-2)',
     boxSizing: 'border-box',
     boxShadow: isFocused ? '0 0 0 3px rgba(47,111,237,0.1)' : 'none',
     transition: 'all 0.15s',
@@ -84,17 +84,20 @@ export default function RegisterPage({ navigate }: Props) {
 
   return (
     <div className="mb-auth-page">
-      {/* Logo */}
-      <div
-        style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 32, cursor: 'pointer' }}
-        onClick={() => navigate('landing')}
-      >
-        <div style={{ width: 36, height: 36, background: '#2F6FED', borderRadius: 10, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-          <svg width="20" height="20" fill="none" viewBox="0 0 24 24">
-            <path d="M12 4v16M4 12h16" stroke="#fff" strokeWidth="2.5" strokeLinecap="round" />
-          </svg>
+      {/* Top bar */}
+      <div className="mb-auth-topbar">
+        <div
+          style={{ display: 'flex', alignItems: 'center', gap: 10, cursor: 'pointer' }}
+          onClick={() => navigate('landing')}
+        >
+          <div style={{ width: 36, height: 36, background: '#2F6FED', borderRadius: 10, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+            <svg width="20" height="20" fill="none" viewBox="0 0 24 24">
+              <path d="M12 4v16M4 12h16" stroke="#fff" strokeWidth="2.5" strokeLinecap="round" />
+            </svg>
+          </div>
+          <span style={{ fontFamily: "'Poppins', sans-serif", fontWeight: 700, fontSize: 20, color: 'var(--mb-text)' }}>MediBook</span>
         </div>
-        <span style={{ fontFamily: "'Poppins', sans-serif", fontWeight: 700, fontSize: 20, color: '#0F172A' }}>MediBook</span>
+        <ThemeToggle />
       </div>
 
       {/* Card */}
@@ -105,14 +108,14 @@ export default function RegisterPage({ navigate }: Props) {
               fontFamily: "'Poppins', sans-serif",
               fontSize: 'clamp(22px, 4vw, 26px)',
               fontWeight: 700,
-              color: '#0F172A',
+              color: 'var(--mb-text)',
               margin: '0 0 6px',
               letterSpacing: '-0.3px',
             }}
           >
             Create your account
           </h1>
-          <p style={{ fontSize: 14, color: '#64748B', margin: 0 }}>
+          <p style={{ fontSize: 14, color: 'var(--mb-text-muted)', margin: 0 }}>
             Already have an account?{' '}
             <button
               type="button"
@@ -128,7 +131,8 @@ export default function RegisterPage({ navigate }: Props) {
         <div
           style={{
             display: 'flex',
-            background: '#F1F5F9',
+            background: 'var(--mb-surface-2)',
+            border: '1px solid var(--mb-border)',
             borderRadius: 10,
             padding: 4,
             marginBottom: 28,
@@ -145,8 +149,8 @@ export default function RegisterPage({ navigate }: Props) {
                 padding: '10px 8px',
                 borderRadius: 8,
                 border: 'none',
-                background: role === r ? '#fff' : 'transparent',
-                color: role === r ? '#0F172A' : '#64748B',
+                background: role === r ? 'var(--mb-surface)' : 'transparent',
+                color: role === r ? 'var(--mb-text)' : 'var(--mb-text-muted)',
                 fontSize: 13,
                 fontWeight: role === r ? 600 : 500,
                 cursor: 'pointer',
@@ -182,7 +186,7 @@ export default function RegisterPage({ navigate }: Props) {
           <div className="mb-auth-name-grid">
             {['firstName', 'lastName'].map((field) => (
               <div key={field}>
-                <label style={{ display: 'block', fontSize: 13, fontWeight: 500, color: '#374151', marginBottom: 6 }}>
+                <label style={{ display: 'block', fontSize: 13, fontWeight: 500, color: 'var(--mb-text-secondary)', marginBottom: 6 }}>
                   {field === 'firstName' ? 'First Name' : 'Last Name'}
                 </label>
                 <input
@@ -202,7 +206,7 @@ export default function RegisterPage({ navigate }: Props) {
 
           {/* Email */}
           <div style={{ marginBottom: 14 }}>
-            <label style={{ display: 'block', fontSize: 13, fontWeight: 500, color: '#374151', marginBottom: 6 }}>Email Address</label>
+            <label style={{ display: 'block', fontSize: 13, fontWeight: 500, color: 'var(--mb-text-secondary)', marginBottom: 6 }}>Email Address</label>
             <input
               type="email"
               placeholder="jane@example.com"
@@ -218,7 +222,7 @@ export default function RegisterPage({ navigate }: Props) {
 
           {/* Phone */}
           <div style={{ marginBottom: 14 }}>
-            <label style={{ display: 'block', fontSize: 13, fontWeight: 500, color: '#374151', marginBottom: 6 }}>Phone Number</label>
+            <label style={{ display: 'block', fontSize: 13, fontWeight: 500, color: 'var(--mb-text-secondary)', marginBottom: 6 }}>Phone Number</label>
             <input
               type="tel"
               placeholder="+1 (555) 000-0000"
@@ -236,7 +240,7 @@ export default function RegisterPage({ navigate }: Props) {
           {role === 'doctor' && (
             <>
               <div style={{ marginBottom: 14 }}>
-                <label style={{ display: 'block', fontSize: 13, fontWeight: 500, color: '#374151', marginBottom: 6 }}>Specialization</label>
+                <label style={{ display: 'block', fontSize: 13, fontWeight: 500, color: 'var(--mb-text-secondary)', marginBottom: 6 }}>Specialization</label>
                 <select
                   value={formData.specialty}
                   onChange={(e) => handleChange('specialty', e.target.value)}
@@ -253,7 +257,7 @@ export default function RegisterPage({ navigate }: Props) {
 
           {/* Password */}
           <div style={{ marginBottom: 14 }}>
-            <label style={{ display: 'block', fontSize: 13, fontWeight: 500, color: '#374151', marginBottom: 6 }}>Password</label>
+            <label style={{ display: 'block', fontSize: 13, fontWeight: 500, color: 'var(--mb-text-secondary)', marginBottom: 6 }}>Password</label>
             <input
               type="password"
               placeholder="Min. 6 characters"
@@ -269,7 +273,7 @@ export default function RegisterPage({ navigate }: Props) {
           </div>
 
           <div style={{ marginBottom: 24 }}>
-            <label style={{ display: 'block', fontSize: 13, fontWeight: 500, color: '#374151', marginBottom: 6 }}>Confirm Password</label>
+            <label style={{ display: 'block', fontSize: 13, fontWeight: 500, color: 'var(--mb-text-secondary)', marginBottom: 6 }}>Confirm Password</label>
             <input
               type="password"
               placeholder="Repeat password"
@@ -312,7 +316,8 @@ export default function RegisterPage({ navigate }: Props) {
             style={{
               marginTop: 16,
               padding: '12px 14px',
-              background: '#FEF3C7',
+              background: 'var(--mb-stat-warn-bg)',
+              border: '1px solid var(--mb-stat-warn-border)',
               borderRadius: 8,
               display: 'flex',
               gap: 10,
@@ -322,7 +327,7 @@ export default function RegisterPage({ navigate }: Props) {
             <svg width="16" height="16" fill="none" viewBox="0 0 24 24" style={{ flexShrink: 0, marginTop: 1 }}>
               <path d="M12 8v4m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z" stroke="#F59E0B" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
             </svg>
-            <p style={{ fontSize: 12, color: '#92400E', margin: 0, lineHeight: 1.5, wordBreak: 'break-word' }}>
+            <p style={{ fontSize: 12, color: 'var(--mb-stat-warn-text)', margin: 0, lineHeight: 1.5, wordBreak: 'break-word' }}>
               Doctor accounts require admin verification before going live. A default admin will review and approve the request.
             </p>
           </div>

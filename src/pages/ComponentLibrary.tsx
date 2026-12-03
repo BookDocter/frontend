@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import type { Page } from '../App'
+import ThemeToggle from '../components/ThemeToggle'
 
 interface Props {
   navigate: (p: Page) => void
@@ -33,7 +34,7 @@ function StatusBadge({ status }: { status: Status }) {
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <section style={{ marginBottom: 48 }}>
-      <h2 style={{ fontFamily: "'Poppins', sans-serif", fontSize: 18, fontWeight: 700, color: '#0F172A', margin: '0 0 6px', letterSpacing: '-0.2px' }}>{title}</h2>
+      <h2 style={{ fontFamily: "'Poppins', sans-serif", fontSize: 18, fontWeight: 700, color: 'var(--mb-text)', margin: '0 0 6px', letterSpacing: '-0.2px' }}>{title}</h2>
       <div style={{ height: 2, width: 40, background: '#2F6FED', borderRadius: 1, marginBottom: 20 }} />
       {children}
     </section>
@@ -59,18 +60,18 @@ export default function ComponentLibrary({ navigate }: Props) {
     maxWidth: 240,
     padding: '10px 12px',
     borderRadius: 8,
-    border: `1.5px solid ${error ? '#EF4444' : focused === field ? '#2F6FED' : '#E2E8F0'}`,
+    border: `1.5px solid ${error ? '#EF4444' : focused === field ? '#3B82F6' : 'var(--mb-border)'}`,
     outline: 'none',
     fontSize: 14,
     fontFamily: "'Inter', sans-serif",
-    color: '#0F172A',
-    background: '#fff',
+    color: 'var(--mb-text)',
+    background: 'var(--mb-surface)',
     boxShadow: focused === field ? '0 0 0 3px rgba(47,111,237,0.1)' : error ? '0 0 0 3px rgba(239,68,68,0.1)' : 'none',
     transition: 'all 0.15s',
   })
 
   return (
-    <div style={{ minHeight: '100vh', background: '#F8FAFC' }}>
+    <div style={{ minHeight: '100vh', background: 'var(--mb-bg)' }}>
       {/* Header */}
       <div className="mb-comp-header">
         <div style={{ maxWidth: 1200, margin: '0 auto', height: 64, display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
@@ -78,16 +79,19 @@ export default function ComponentLibrary({ navigate }: Props) {
             <div style={{ width: 32, height: 32, background: '#2F6FED', borderRadius: 8, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
               <svg width="18" height="18" fill="none" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16" stroke="#fff" strokeWidth="2.5" strokeLinecap="round" /></svg>
             </div>
-            <span style={{ fontFamily: "'Poppins', sans-serif", fontWeight: 700, fontSize: 18, color: '#0F172A' }}>MediBook</span>
+            <span style={{ fontFamily: "'Poppins', sans-serif", fontWeight: 700, fontSize: 18, color: 'var(--mb-text)' }}>MediBook</span>
           </div>
-          <span style={{ fontSize: 13, background: '#EBF1FD', color: '#2F6FED', padding: '4px 12px', borderRadius: 20, fontWeight: 600 }}>Component Library</span>
+          <div className="mb-topbar-right">
+            <ThemeToggle />
+            <span style={{ fontSize: 13, background: 'var(--mb-primary-soft)', color: '#3B82F6', padding: '4px 12px', borderRadius: 20, fontWeight: 600 }}>Component Library</span>
+          </div>
         </div>
       </div>
 
       <div className="mb-comp-main">
         <div style={{ marginBottom: 48 }}>
-          <h1 style={{ fontFamily: "'Poppins', sans-serif", fontSize: 32, fontWeight: 800, color: '#0F172A', margin: '0 0 8px', letterSpacing: '-0.5px' }}>MediBook Design System</h1>
-          <p style={{ fontSize: 16, color: '#64748B', margin: 0 }}>Reusable components, tokens, and patterns for the MediBook platform.</p>
+          <h1 style={{ fontFamily: "'Poppins', sans-serif", fontSize: 'clamp(24px, 4.5vw, 32px)', fontWeight: 800, color: 'var(--mb-text)', margin: '0 0 8px', letterSpacing: '-0.5px' }}>MediBook Design System</h1>
+          <p style={{ fontSize: 16, color: 'var(--mb-text-muted)', margin: 0 }}>Reusable components, tokens, and patterns for the MediBook platform.</p>
         </div>
 
         {/* Color Palette */}
@@ -109,10 +113,10 @@ export default function ComponentLibrary({ navigate }: Props) {
               { name: 'Border', hex: '#E2E8F0', text: '#475569' },
               { name: 'Surface', hex: '#F8FAFC', text: '#475569' },
             ].map((c) => (
-              <div key={c.name} style={{ borderRadius: 10, overflow: 'hidden', border: '1px solid #E2E8F0' }}>
+              <div key={c.name} style={{ borderRadius: 10, overflow: 'hidden', border: '1px solid var(--mb-border)' }}>
                 <div style={{ height: 56, background: c.hex }} />
-                <div style={{ padding: '10px 12px', background: '#fff' }}>
-                  <div style={{ fontSize: 12, fontWeight: 600, color: '#0F172A', marginBottom: 2 }}>{c.name}</div>
+                <div style={{ padding: '10px 12px', background: 'var(--mb-surface)' }}>
+                  <div style={{ fontSize: 12, fontWeight: 600, color: 'var(--mb-text)', marginBottom: 2 }}>{c.name}</div>
                   <div style={{ fontSize: 11, color: '#94A3B8', fontFamily: 'monospace' }}>{c.hex}</div>
                 </div>
               </div>
@@ -122,13 +126,13 @@ export default function ComponentLibrary({ navigate }: Props) {
 
         {/* Typography */}
         <Section title="Typography">
-          <div style={{ background: '#fff', borderRadius: 12, padding: '28px', border: '1px solid #E2E8F0', display: 'flex', flexDirection: 'column', gap: 16 }}>
+          <div style={{ background: 'var(--mb-surface)', borderRadius: 12, padding: '28px', border: '1px solid var(--mb-border)', display: 'flex', flexDirection: 'column', gap: 16 }}>
             {[
-              { label: 'Display / H1', style: { fontFamily: "'Poppins', sans-serif", fontSize: 'clamp(28px, 6vw, 48px)', fontWeight: 800, color: '#0F172A', letterSpacing: '-1px', lineHeight: 1.1 } },
-              { label: 'H2 Heading', style: { fontFamily: "'Poppins', sans-serif", fontSize: 'clamp(22px, 4.5vw, 32px)', fontWeight: 700, color: '#0F172A', letterSpacing: '-0.5px', lineHeight: 1.2 } },
-              { label: 'H3 Section', style: { fontFamily: "'Poppins', sans-serif", fontSize: 22, fontWeight: 600, color: '#0F172A', lineHeight: 1.3 } },
-              { label: 'Body Large', style: { fontSize: 16, color: '#475569', lineHeight: 1.7 } },
-              { label: 'Body', style: { fontSize: 14, color: '#475569', lineHeight: 1.65 } },
+              { label: 'Display / H1', style: { fontFamily: "'Poppins', sans-serif", fontSize: 'clamp(28px, 6vw, 48px)', fontWeight: 800, color: 'var(--mb-text)', letterSpacing: '-1px', lineHeight: 1.1 } },
+              { label: 'H2 Heading', style: { fontFamily: "'Poppins', sans-serif", fontSize: 'clamp(22px, 4.5vw, 32px)', fontWeight: 700, color: 'var(--mb-text)', letterSpacing: '-0.5px', lineHeight: 1.2 } },
+              { label: 'H3 Section', style: { fontFamily: "'Poppins', sans-serif", fontSize: 22, fontWeight: 600, color: 'var(--mb-text)', lineHeight: 1.3 } },
+              { label: 'Body Large', style: { fontSize: 16, color: 'var(--mb-text-secondary)', lineHeight: 1.7 } },
+              { label: 'Body', style: { fontSize: 14, color: 'var(--mb-text-secondary)', lineHeight: 1.65 } },
               { label: 'Caption', style: { fontSize: 12, color: '#94A3B8', lineHeight: 1.5 } },
               { label: 'Label', style: { fontSize: 12, fontWeight: 600, color: '#374151', textTransform: 'uppercase' as const, letterSpacing: '0.5px' } },
             ].map((t) => (
@@ -234,7 +238,7 @@ export default function ComponentLibrary({ navigate }: Props) {
         <Section title="Doctor Card">
           <ShowBox label="Card with photo, specialty, rating, fee, CTA">
             <div
-              style={{ background: '#fff', borderRadius: 14, border: '1px solid #E2E8F0', overflow: 'hidden', width: '100%', maxWidth: 280, boxShadow: '0 1px 3px rgba(0,0,0,0.05)' }}
+              style={{ background: 'var(--mb-surface)', borderRadius: 14, border: '1px solid var(--mb-border)', overflow: 'hidden', width: '100%', maxWidth: 280, boxShadow: 'var(--mb-shadow-sm)' }}
             >
               <div style={{ position: 'relative' }}>
                 <img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?w=400&h=300&fit=crop&auto=format" alt="Dr. Sarah Mitchell" style={{ width: '100%', height: 180, objectFit: 'cover', display: 'block', background: '#EBF1FD' }} />
@@ -263,7 +267,7 @@ export default function ComponentLibrary({ navigate }: Props) {
         {/* Appointment Card */}
         <Section title="Appointment Card">
           <ShowBox label="List card with doctor, date, time, status badge, actions">
-            <div style={{ background: '#fff', borderRadius: 14, border: '1px solid #E2E8F0', padding: '18px 22px', width: '100%', display: 'flex', alignItems: 'center', gap: 16, boxShadow: '0 1px 3px rgba(0,0,0,0.04)', flexWrap: 'wrap' }}>
+            <div style={{ background: 'var(--mb-surface)', borderRadius: 14, border: '1px solid var(--mb-border)', padding: '18px 22px', width: '100%', display: 'flex', alignItems: 'center', gap: 16, boxShadow: 'var(--mb-shadow-sm)', flexWrap: 'wrap' }}>
               <img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?w=100&h=100&fit=crop&auto=format" alt="" style={{ width: 52, height: 52, borderRadius: 12, objectFit: 'cover', flexShrink: 0, background: '#EBF1FD' }} />
               <div style={{ flex: 1, minWidth: 140 }}>
                 <div style={{ fontSize: 14, fontWeight: 700, color: '#0F172A', fontFamily: "'Poppins', sans-serif" }}>Dr. Sarah Mitchell</div>
@@ -285,7 +289,7 @@ export default function ComponentLibrary({ navigate }: Props) {
         {/* Modal */}
         <Section title="Modal / Dialog">
           <ShowBox label="Confirmation modal with header, body, action buttons">
-            <div style={{ background: '#fff', borderRadius: 16, padding: '24px', width: '100%', maxWidth: 400, boxShadow: '0 8px 32px rgba(0,0,0,0.12)', border: '1px solid #E2E8F0' }}>
+            <div style={{ background: 'var(--mb-surface)', borderRadius: 16, padding: '24px', width: '100%', maxWidth: 400, boxShadow: 'var(--mb-shadow-md)', border: '1px solid var(--mb-border)' }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: 16 }}>
                 <div>
                   <h3 style={{ fontFamily: "'Poppins', sans-serif", fontSize: 18, fontWeight: 700, color: '#0F172A', margin: '0 0 4px' }}>Confirm Appointment</h3>
@@ -307,7 +311,7 @@ export default function ComponentLibrary({ navigate }: Props) {
         {/* Navbar */}
         <Section title="Navbar">
           <ShowBox label="Sticky top navigation with logo, links, auth buttons">
-            <div style={{ background: '#fff', border: '1px solid #E2E8F0', borderRadius: 12, padding: '12px 20px', width: '100%', minHeight: 60, display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 12, boxShadow: '0 1px 4px rgba(0,0,0,0.06)' }}>
+            <div style={{ background: 'var(--mb-surface)', border: '1px solid var(--mb-border)', borderRadius: 12, padding: '12px 20px', width: '100%', minHeight: 60, display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 12, boxShadow: 'var(--mb-shadow-sm)' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
                 <div style={{ width: 30, height: 30, background: '#2F6FED', borderRadius: 8, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                   <svg width="16" height="16" fill="none" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16" stroke="#fff" strokeWidth="2.5" strokeLinecap="round" /></svg>
@@ -330,7 +334,7 @@ export default function ComponentLibrary({ navigate }: Props) {
         {/* Sidebar */}
         <Section title="Sidebar Navigation">
           <ShowBox label="Dashboard sidebar with nav items and active state">
-            <div style={{ background: '#fff', border: '1px solid #E2E8F0', borderRadius: 12, width: '100%', maxWidth: 220, overflow: 'hidden' }}>
+            <div style={{ background: 'var(--mb-surface)', border: '1px solid var(--mb-border)', borderRadius: 12, width: '100%', maxWidth: 220, overflow: 'hidden' }}>
               <div style={{ padding: '16px', borderBottom: '1px solid #E2E8F0', display: 'flex', alignItems: 'center', gap: 8 }}>
                 <div style={{ width: 28, height: 28, background: '#2F6FED', borderRadius: 6, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                   <svg width="16" height="16" fill="none" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16" stroke="#fff" strokeWidth="2" strokeLinecap="round" /></svg>
