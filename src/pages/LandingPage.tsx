@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react'
 import type { Page } from '../App'
 import { useAuth } from '../context/AuthContext'
 import API from '../services/api'
+import ThemeToggle from '../components/ThemeToggle'
 
 interface Props {
   navigate: (p: Page, extraParams?: { doctorId?: string }) => void
@@ -194,6 +195,7 @@ export default function LandingPage({ navigate }: Props) {
 
           {/* Auth buttons */}
           <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+            <ThemeToggle />
             <div className="mb-nav-actions">
             {token && user ? (
               <>
