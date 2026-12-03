@@ -224,11 +224,14 @@ export default function DoctorDetailPage({ navigate, doctorId }: Props) {
         </div>
 
         {/* Right column: Scheduling */}
-        <div className="mb-detail-card mb-detail-booking">
-          <h3 style={{ fontFamily: "'Poppins', sans-serif", fontSize: 18, fontWeight: 700, color: '#0F172A', marginBottom: 16 }}>Select Date & Time</h3>
+        <div id="booking-panel" className="mb-detail-card mb-detail-booking">
+          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12, marginBottom: 16, paddingBottom: 14, borderBottom: '1px solid var(--mb-border)' }}>
+            <h3 style={{ fontFamily: "'Poppins', sans-serif", fontSize: 18, fontWeight: 700, color: 'var(--mb-text)', margin: 0 }}>Select Date & Time</h3>
+            <span style={{ fontFamily: "'Poppins', sans-serif", fontSize: 18, fontWeight: 700, color: '#3B82F6', whiteSpace: 'nowrap' }}>${doctor.consultationFee}<span style={{ fontSize: 12, fontWeight: 400, color: 'var(--mb-text-muted)' }}>/visit</span></span>
+          </div>
           
           {/* Unique Date Chips */}
-          <label style={{ display: 'block', fontSize: 13, fontWeight: 600, color: '#475569', marginBottom: 8 }}>Available Dates</label>
+          <label style={{ display: 'block', fontSize: 13, fontWeight: 600, color: 'var(--mb-text-secondary)', marginBottom: 8 }}>Available Dates</label>
           {availableDates.length === 0 ? (
             <p style={{ fontSize: 13, color: '#F59E0B', fontStyle: 'italic', marginBottom: 20 }}>No consultation slots published by doctor.</p>
           ) : (
@@ -240,11 +243,12 @@ export default function DoctorDetailPage({ navigate, doctorId }: Props) {
                     type="button"
                     onClick={() => { setSelectedDate(d); setSelectedSlot(null); }}
                     style={{
-                      padding: '8px 12px',
+                      padding: '9px 14px',
+                      minHeight: 40,
                       borderRadius: 8,
-                      border: `1.5px solid ${selectedDate === d ? '#2F6FED' : '#E2E8F0'}`,
-                      background: selectedDate === d ? '#EBF1FD' : '#fff',
-                      color: selectedDate === d ? '#2F6FED' : '#64748B',
+                      border: `1.5px solid ${selectedDate === d ? '#3B82F6' : 'var(--mb-border)'}`,
+                      background: selectedDate === d ? 'var(--mb-primary-soft)' : 'var(--mb-surface-2)',
+                      color: selectedDate === d ? '#3B82F6' : 'var(--mb-text-secondary)',
                       fontSize: 13,
                       fontWeight: 600,
                       cursor: 'pointer',
@@ -258,7 +262,7 @@ export default function DoctorDetailPage({ navigate, doctorId }: Props) {
               </div>
 
               {/* Time Slots grid for selected date */}
-              <label style={{ display: 'block', fontSize: 13, fontWeight: 600, color: '#475569', marginBottom: 10 }}>Select Time Slot</label>
+              <label style={{ display: 'block', fontSize: 13, fontWeight: 600, color: 'var(--mb-text-secondary)', marginBottom: 10 }}>Select Time Slot</label>
               <div className="mb-slot-grid">
                 {activeSlots.map((s) => {
                   const isSlotBooked = s.isBooked || s.booked
@@ -269,11 +273,12 @@ export default function DoctorDetailPage({ navigate, doctorId }: Props) {
                       disabled={isSlotBooked}
                       onClick={() => setSelectedSlot(s)}
                       style={{
-                        padding: '10px',
+                        padding: '11px 10px',
+                        minHeight: 44,
                         borderRadius: 8,
-                        border: `1.5px solid ${selectedSlot?.slotId === s.slotId ? '#2F6FED' : '#E2E8F0'}`,
-                        background: isSlotBooked ? '#F1F5F9' : (selectedSlot?.slotId === s.slotId ? '#EBF1FD' : '#fff'),
-                        color: isSlotBooked ? '#94A3B8' : (selectedSlot?.slotId === s.slotId ? '#2F6FED' : '#0F172A'),
+                        border: `1.5px solid ${selectedSlot?.slotId === s.slotId ? '#3B82F6' : 'var(--mb-border)'}`,
+                        background: isSlotBooked ? 'var(--mb-surface-3)' : (selectedSlot?.slotId === s.slotId ? 'var(--mb-primary-soft)' : 'var(--mb-surface-2)'),
+                        color: isSlotBooked ? 'var(--mb-text-subtle)' : (selectedSlot?.slotId === s.slotId ? '#3B82F6' : 'var(--mb-text)'),
                         fontSize: 13,
                         fontWeight: selectedSlot?.slotId === s.slotId ? 600 : 500,
                         cursor: isSlotBooked ? 'not-allowed' : 'pointer',
