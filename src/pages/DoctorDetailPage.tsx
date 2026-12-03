@@ -112,16 +112,16 @@ export default function DoctorDetailPage({ navigate, doctorId }: Props) {
 
   if (loading) {
     return (
-      <div style={{ minHeight: '100vh', display: 'flex', justifyContent: 'center', alignItems: 'center', background: '#F8FAFC', fontFamily: "'Inter', sans-serif" }}>
-        <div style={{ color: '#64748B', fontSize: 15 }}>Retrieving schedule options...</div>
+      <div style={{ minHeight: '100vh', display: 'flex', justifyContent: 'center', alignItems: 'center', background: 'var(--mb-bg)', fontFamily: "'Inter', sans-serif" }}>
+        <div style={{ color: 'var(--mb-text-muted)', fontSize: 15 }}>Retrieving schedule options...</div>
       </div>
     )
   }
 
   if (!doctor) {
     return (
-      <div style={{ minHeight: '100vh', background: '#F8FAFC', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', padding: 24 }}>
-        <h2 style={{ fontFamily: "'Poppins', sans-serif", color: '#0F172A', marginBottom: 12 }}>Doctor Profile Not Found</h2>
+      <div style={{ minHeight: '100vh', background: 'var(--mb-bg)', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', padding: 24 }}>
+        <h2 style={{ fontFamily: "'Poppins', sans-serif", color: 'var(--mb-text)', marginBottom: 12 }}>Doctor Profile Not Found</h2>
         <button onClick={() => navigate('doctors')} style={{ padding: '10px 20px', borderRadius: 8, background: '#2F6FED', color: '#fff', border: 'none', fontWeight: 600, cursor: 'pointer' }}>
           Back to Listing
         </button>
@@ -142,7 +142,7 @@ export default function DoctorDetailPage({ navigate, doctorId }: Props) {
   const activeSlots = selectedDate ? (groupedSlots[selectedDate] || []) : []
 
   return (
-    <div style={{ minHeight: '100vh', background: '#F8FAFC' }}>
+    <div style={{ minHeight: '100vh', background: 'var(--mb-bg)' }}>
       {/* Navbar */}
       <nav className="mb-nav">
         <div className="mb-nav-inner" style={{ height: 64 }}>
