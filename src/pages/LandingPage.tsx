@@ -733,7 +733,7 @@ export default function LandingPage({ navigate }: Props) {
                 fontFamily: "'Inter', sans-serif",
               }}
               onMouseOver={(e) => {
-                e.currentTarget.style.background = '#EBF1FD'
+                e.currentTarget.style.background = 'var(--mb-primary-soft)'
               }}
               onMouseOut={(e) => {
                 e.currentTarget.style.background = 'transparent'
@@ -966,7 +966,7 @@ export default function LandingPage({ navigate }: Props) {
                   MediBook
                 </span>
               </div>
-              <p style={{ fontSize: 14, lineHeight: 1.65, color: '#94A3B8', margin: '0 0 20px', maxWidth: 280 }}>
+              <p style={{ fontSize: 14, lineHeight: 1.65, color: '#94A3B8', margin: '0 0 20px', maxWidth: 320 }}>
                 Connecting patients with the right doctors, at the right time. Healthcare made simple, accessible, and trustworthy.
               </p>
             </div>
