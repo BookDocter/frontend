@@ -11,21 +11,22 @@ export default function ToastContainer() {
         <div
           key={t.id}
           style={{
-            background: t.type === 'success' ? '#10B981' : '#EF4444',
-            color: '#fff',
-            padding: '12px 20px',
-            borderRadius: 10,
+            background: 'var(--mb-surface)',
+            color: 'var(--mb-text)',
+            padding: '12px 18px',
+            borderRadius: 12,
             fontSize: 14,
             fontWeight: 500,
             fontFamily: "'Inter', sans-serif",
             boxShadow: 'var(--mb-shadow-md)',
-            border: '1px solid rgba(255,255,255,0.15)',
+            border: '1px solid var(--mb-border)',
+            borderLeft: `4px solid ${t.type === 'success' ? 'var(--mb-success)' : 'var(--mb-danger)'}`,
             display: 'flex',
             alignItems: 'center',
             gap: 10,
           }}
         >
-          <span style={{ flexShrink: 0 }}>{t.type === 'success' ? '✓' : '⚠️'}</span>
+          <span style={{ flexShrink: 0, color: t.type === 'success' ? 'var(--mb-success)' : 'var(--mb-danger)', fontWeight: 700 }}>{t.type === 'success' ? '✓' : '⚠️'}</span>
           <span style={{ wordBreak: 'break-word', lineHeight: 1.4 }}>{t.message}</span>
         </div>
       ))}

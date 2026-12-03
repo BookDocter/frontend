@@ -31,11 +31,11 @@ const specialties = ['All', 'General Medicine', 'Cardiology', 'Dermatology', 'Or
 function StarRating({ rating }: { rating: number }) {
   return (
     <div style={{ display: 'flex', alignItems: 'center', gap: 4 }}>
-      <svg width="14" height="14" viewBox="0 0 24 24" fill="#F59E0B">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="var(--mb-warning)">
         <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
       </svg>
       <span style={{ fontSize: 13, fontWeight: 600, color: 'var(--mb-text)' }}>{rating ? rating.toFixed(1) : '5.0'}</span>
-      <span style={{ fontSize: 12, color: '#94A3B8' }}>(Verified)</span>
+      <span style={{ fontSize: 12, color: 'var(--mb-text-muted)' }}>(Verified)</span>
     </div>
   )
 }
@@ -101,17 +101,17 @@ export default function DoctorListingPage({ navigate }: Props) {
       <div className="mb-listing-bar">
         <div className="mb-listing-bar-inner">
           <div style={{ display: 'flex', alignItems: 'center', gap: 10, cursor: 'pointer' }} onClick={() => navigate('landing')}>
-            <div style={{ width: 32, height: 32, background: '#2F6FED', borderRadius: 8, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-              <svg width="18" height="18" fill="none" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16" stroke="#fff" strokeWidth="2.5" strokeLinecap="round" /></svg>
+            <div style={{ width: 32, height: 32, background: 'var(--mb-accent)', borderRadius: 8, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+              <svg width="18" height="18" fill="none" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16" stroke="var(--mb-accent-fg)" strokeWidth="2.5" strokeLinecap="round" /></svg>
             </div>
-            <span style={{ fontFamily: "'Poppins', sans-serif", fontWeight: 700, fontSize: 18, color: 'var(--mb-text)' }}>MediBook</span>
+            <span style={{ fontFamily: 'var(--font-display)', fontWeight: 700, fontSize: 18, color: 'var(--mb-text)' }}>MediBook</span>
           </div>
 
           {/* Search */}
           <div className="mb-listing-search">
             <svg width="16" height="16" fill="none" viewBox="0 0 24 24">
-              <circle cx="11" cy="11" r="7" stroke="#94A3B8" strokeWidth="2" />
-              <path d="M20 20l-3-3" stroke="#94A3B8" strokeWidth="2" strokeLinecap="round" />
+              <circle cx="11" cy="11" r="7" stroke="var(--mb-text-muted)" strokeWidth="2" />
+              <path d="M20 20l-3-3" stroke="var(--mb-text-muted)" strokeWidth="2" strokeLinecap="round" />
             </svg>
             <input
               type="text"
@@ -132,9 +132,9 @@ export default function DoctorListingPage({ navigate }: Props) {
                   className="mb-listing-auth-btn"
                   style={{
                     border: 'none',
-                    background: '#2F6FED',
+                    background: 'var(--mb-accent)',
                     fontWeight: 600,
-                    color: '#fff',
+                    color: 'var(--mb-accent-fg)',
                   }}
                 >
                   Dashboard
@@ -155,7 +155,7 @@ export default function DoctorListingPage({ navigate }: Props) {
             ) : (
               <>
                 <button onClick={() => navigate('login')} className="mb-listing-auth-btn" style={{ border: '1.5px solid var(--mb-border)', background: 'transparent', fontWeight: 500, color: 'var(--mb-text-secondary)' }}>Login</button>
-                <button onClick={() => navigate('register')} className="mb-listing-auth-btn" style={{ border: 'none', background: '#2F6FED', fontWeight: 600, color: '#fff' }}>Register</button>
+                <button onClick={() => navigate('register')} className="mb-listing-auth-btn" style={{ border: 'none', background: 'var(--mb-accent)', fontWeight: 600, color: 'var(--mb-accent-fg)' }}>Register</button>
               </>
             )}
           </div>
@@ -165,7 +165,7 @@ export default function DoctorListingPage({ navigate }: Props) {
       <div className="mb-page-main">
         {/* Heading */}
         <div style={{ marginBottom: 24 }}>
-          <h1 style={{ fontFamily: "'Poppins', sans-serif", fontSize: 'clamp(22px, 4vw, 28px)', fontWeight: 700, color: 'var(--mb-text)', margin: '0 0 4px', letterSpacing: '-0.3px' }}>Find a Doctor</h1>
+          <h1 style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(22px, 4vw, 28px)', fontWeight: 700, color: 'var(--mb-text)', margin: '0 0 4px', letterSpacing: '-0.3px' }}>Find a Doctor</h1>
           <p style={{ fontSize: 14, color: 'var(--mb-text-muted)', margin: 0 }}>{doctors.length} verified practitioners available</p>
         </div>
 
@@ -178,13 +178,13 @@ export default function DoctorListingPage({ navigate }: Props) {
               style={{
                 padding: '8px 16px',
                 borderRadius: 20,
-                border: `1.5px solid ${activeSpecialty === s ? '#3B82F6' : 'var(--mb-border)'}`,
+                border: `1.5px solid ${activeSpecialty === s ? 'var(--mb-accent)' : 'var(--mb-border)'}`,
                 background: activeSpecialty === s ? 'var(--mb-primary-soft)' : 'var(--mb-surface)',
-                color: activeSpecialty === s ? '#3B82F6' : 'var(--mb-text-muted)',
+                color: activeSpecialty === s ? 'var(--mb-accent)' : 'var(--mb-text-muted)',
                 fontSize: 13,
                 fontWeight: activeSpecialty === s ? 600 : 400,
                 cursor: 'pointer',
-                fontFamily: "'Inter', sans-serif",
+                fontFamily: 'var(--font-body)',
                 transition: 'all 0.15s',
               }}
             >
@@ -210,23 +210,23 @@ export default function DoctorListingPage({ navigate }: Props) {
             </select>
           </div>
 
-          <div style={{ fontSize: 13, color: '#94A3B8' }}>
+          <div style={{ fontSize: 13, color: 'var(--mb-text-muted)' }}>
             Showing {doctors.length} doctors
           </div>
         </div>
 
         {/* Loading State */}
         {loading ? (
-          <div style={{ textAlign: 'center', padding: '80px 24px', color: '#64748B' }}>
+          <div style={{ textAlign: 'center', padding: '80px 24px', color: 'var(--mb-text-muted)' }}>
             <div style={{ fontSize: '1.1rem', fontWeight: 500 }}>Searching schedule registries...</div>
           </div>
         ) : sortedDoctors.length === 0 ? (
-          <div style={{ textAlign: 'center', padding: '80px 24px', color: '#94A3B8' }}>
+          <div style={{ textAlign: 'center', padding: '80px 24px', color: 'var(--mb-text-muted)' }}>
             <svg width="48" height="48" fill="none" viewBox="0 0 24 24" style={{ margin: '0 auto 16px', display: 'block' }}>
-              <circle cx="11" cy="11" r="7" stroke="#CBD5E1" strokeWidth="2" />
-              <path d="M20 20l-3-3" stroke="#CBD5E1" strokeWidth="2" strokeLinecap="round" />
+              <circle cx="11" cy="11" r="7" stroke="var(--mb-border)" strokeWidth="2" />
+              <path d="M20 20l-3-3" stroke="var(--mb-border)" strokeWidth="2" strokeLinecap="round" />
             </svg>
-            <p style={{ fontFamily: "'Poppins', sans-serif", fontSize: 18, fontWeight: 600, color: 'var(--mb-text-secondary)', margin: '0 0 8px' }}>No doctors found</p>
+            <p style={{ fontFamily: 'var(--font-display)', fontSize: 18, fontWeight: 600, color: 'var(--mb-text-secondary)', margin: '0 0 8px' }}>No doctors found</p>
             <p style={{ fontSize: 14, margin: 0 }}>Try adjusting your search filters</p>
           </div>
         ) : (
@@ -248,7 +248,7 @@ export default function DoctorListingPage({ navigate }: Props) {
                 onMouseOver={(e) => {
                   e.currentTarget.style.boxShadow = 'var(--mb-shadow-md)'
                   e.currentTarget.style.transform = 'translateY(-3px)'
-                  e.currentTarget.style.borderColor = 'var(--mb-primary-soft-border)'
+                  e.currentTarget.style.borderColor = 'var(--mb-accent)'
                 }}
                 onMouseOut={(e) => {
                   e.currentTarget.style.boxShadow = 'var(--mb-shadow-sm)'
@@ -277,14 +277,14 @@ export default function DoctorListingPage({ navigate }: Props) {
                         width: 14,
                         height: 14,
                         borderRadius: '50%',
-                        background: (doc.availableSlots && doc.availableSlots.some(s => !s.isBooked)) ? '#10B981' : '#94A3B8',
-                        border: '2px solid #fff',
+                        background: (doc.availableSlots && doc.availableSlots.some(s => !s.isBooked)) ? 'var(--mb-success)' : 'var(--mb-text-muted)',
+                        border: '2px solid var(--mb-surface)',
                       }}
                     />
                   </div>
                   <div style={{ flex: 1, minWidth: 0, paddingLeft: 14 }}>
-                    <h3 style={{ fontFamily: "'Poppins', sans-serif", fontSize: 15, fontWeight: 700, color: 'var(--mb-text)', margin: '0 0 3px' }}>{doc.name}</h3>
-                    <p style={{ fontSize: 13, color: '#3B82F6', fontWeight: 500, margin: '0 0 6px' }}>{doc.specialization}</p>
+                    <h3 style={{ fontFamily: 'var(--font-display)', fontSize: 15, fontWeight: 700, color: 'var(--mb-text)', margin: '0 0 3px' }}>{doc.name}</h3>
+                    <p style={{ fontSize: 13, color: 'var(--mb-accent)', fontWeight: 500, margin: '0 0 6px' }}>{doc.specialization}</p>
                     <div style={{ display: 'flex', gap: 4, flexWrap: 'wrap' }}>
                       <span style={{ fontSize: 11, background: 'var(--mb-surface-2)', color: 'var(--mb-text-secondary)', padding: '2px 8px', borderRadius: 4, fontWeight: 500 }}>
                         {doc.experience} yrs exp
@@ -299,7 +299,7 @@ export default function DoctorListingPage({ navigate }: Props) {
                 <div style={{ padding: '14px 20px' }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: 4, marginBottom: 6 }}>
                     <svg width="13" height="13" fill="none" viewBox="0 0 24 24">
-                      <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z" fill="#94A3B8" />
+                      <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z" fill="var(--mb-text-muted)" />
                     </svg>
                     <span style={{ fontSize: 12, color: 'var(--mb-text-muted)', wordBreak: 'break-word' }}>{doc.clinicAddress || 'Clinic Address'}</span>
                   </div>
@@ -308,20 +308,20 @@ export default function DoctorListingPage({ navigate }: Props) {
 
                 <div style={{ padding: '14px 20px', borderTop: '1px solid var(--mb-border-soft)', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 10, flexWrap: 'wrap' }}>
                   <div>
-                    <span style={{ fontSize: 20, fontWeight: 700, color: 'var(--mb-text)', fontFamily: "'Poppins', sans-serif" }}>${doc.consultationFee}</span>
-                    <span style={{ fontSize: 12, color: '#94A3B8', marginLeft: 3 }}>/visit</span>
+                    <span style={{ fontSize: 20, fontWeight: 700, color: 'var(--mb-text)', fontFamily: 'var(--font-display)' }}>${doc.consultationFee}</span>
+                    <span style={{ fontSize: 12, color: 'var(--mb-text-muted)', marginLeft: 3 }}>/visit</span>
                   </div>
                   <button
                     style={{
                       padding: '9px 20px',
                       borderRadius: 8,
                       border: 'none',
-                      background: '#2F6FED',
-                      color: '#fff',
+                      background: 'var(--mb-accent)',
+                      color: 'var(--mb-accent-fg)',
                       fontSize: 13,
                       fontWeight: 600,
                       cursor: 'pointer',
-                      fontFamily: "'Inter', sans-serif",
+                      fontFamily: 'var(--font-body)',
                     }}
                   >
                     Book Consult
