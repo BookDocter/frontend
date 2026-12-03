@@ -603,7 +603,7 @@ img {
 
 .mb-auth-page {
   min-height: 100vh;
-  background: linear-gradient(135deg, #EBF1FD 0%, #F0F9FF 50%, #F8FAFC 100%);
+  background: var(--mb-hero-bg);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -612,12 +612,12 @@ img {
 }
 
 .mb-auth-card {
-  background: #fff;
+  background: var(--mb-surface);
   border-radius: 20px;
   padding: 40px 44px;
   width: 100%;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06), 0 16px 40px rgba(0, 0, 0, 0.06);
-  border: 1px solid #E2E8F0;
+  box-shadow: var(--mb-shadow-md);
+  border: 1px solid var(--mb-border);
 }
 
 .mb-auth-card input,
@@ -650,8 +650,9 @@ img {
 }
 
 .mb-listing-bar {
-  background: #fff;
-  border-bottom: 1px solid #E2E8F0;
+  background: var(--mb-nav-bg);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--mb-border);
   padding: 0 24px;
   position: sticky;
   top: 0;
@@ -698,8 +699,8 @@ img {
   max-width: 480px;
   display: flex;
   align-items: center;
-  background: #F8FAFC;
-  border: 1.5px solid #E2E8F0;
+  background: var(--mb-surface-2);
+  border: 1.5px solid var(--mb-border);
   border-radius: 10px;
   padding: 0 12px;
   overflow: hidden;
@@ -784,11 +785,11 @@ img {
 }
 
 .mb-detail-card {
-  background: #fff;
+  background: var(--mb-surface);
   border-radius: 16px;
   padding: 28px;
-  border: 1px solid #E2E8F0;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+  border: 1px solid var(--mb-border);
+  box-shadow: var(--mb-shadow-sm);
 }
 
 .mb-detail-booking {
