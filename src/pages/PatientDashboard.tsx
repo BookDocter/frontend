@@ -121,7 +121,7 @@ export default function PatientDashboard({ navigate }: Props) {
             {initials}
           </div>
           <div style={{ minWidth: 0 }}>
-            <div style={{ fontSize: 14, fontWeight: 600, color: '#0F172A', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{user?.name || 'User'}</div>
+            <div style={{ fontSize: 14, fontWeight: 600, color: 'var(--mb-text)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{user?.name || 'User'}</div>
             <div style={{ fontSize: 12, color: '#64748B' }}>Patient Account</div>
           </div>
         </div>
@@ -163,9 +163,9 @@ export default function PatientDashboard({ navigate }: Props) {
         {activePage === 'appointments' && (
           <div>
             {/* Header */}
-            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 28, flexWrap: 'wrap', gap: 12 }}>
+            <div className="mb-page-header">
               <div>
-                <h1 style={{ fontFamily: "'Poppins', sans-serif", fontSize: 26, fontWeight: 700, color: '#0F172A', margin: '0 0 4px', letterSpacing: '-0.3px' }}>My Appointments</h1>
+                <h1 className="mb-page-title">My Appointments</h1>
                 <p style={{ fontSize: 14, color: '#64748B', margin: 0 }}>Manage and track your healthcare visits</p>
               </div>
             </div>
@@ -173,10 +173,10 @@ export default function PatientDashboard({ navigate }: Props) {
             {/* Summary cards */}
             <div className="mb-stats-4">
               {[
-                { label: 'Total Visits', val: counts.all, bg: '#F8FAFC', color: '#0F172A', border: '#E2E8F0' },
-                { label: 'Pending Approval', val: counts.pending, bg: '#FEF3C7', color: '#92400E', border: '#FDE68A' },
-                { label: 'Confirmed', val: counts.confirmed, bg: '#DBEAFE', color: '#1E40AF', border: '#BFDBFE' },
-                { label: 'Completed Visits', val: counts.completed, bg: '#D1FAE5', color: '#065F46', border: '#A7F3D0' },
+                { label: 'Total Visits', val: counts.all, bg: 'var(--mb-stat-all-bg)', color: 'var(--mb-stat-all-text)', border: 'var(--mb-stat-all-border)' },
+                { label: 'Pending Approval', val: counts.pending, bg: 'var(--mb-stat-warn-bg)', color: 'var(--mb-stat-warn-text)', border: 'var(--mb-stat-warn-border)' },
+                { label: 'Confirmed', val: counts.confirmed, bg: 'var(--mb-stat-info-bg)', color: 'var(--mb-stat-info-text)', border: 'var(--mb-stat-info-border)' },
+                { label: 'Completed Visits', val: counts.completed, bg: 'var(--mb-stat-ok-bg)', color: 'var(--mb-stat-ok-text)', border: 'var(--mb-stat-ok-border)' },
               ].map((card) => (
                 <div key={card.label} style={{ background: card.bg, border: `1px solid ${card.border}`, borderRadius: 12, padding: '16px 20px' }}>
                   <div style={{ fontFamily: "'Poppins', sans-serif", fontSize: 28, fontWeight: 700, color: card.color }}>{card.val}</div>
@@ -201,8 +201,8 @@ export default function PatientDashboard({ navigate }: Props) {
                     padding: '7px 16px',
                     borderRadius: 8,
                     border: 'none',
-                    background: activeTab === tab.key ? '#fff' : 'transparent',
-                    color: activeTab === tab.key ? '#0F172A' : '#64748B',
+                    background: activeTab === tab.key ? 'var(--mb-surface)' : 'transparent',
+                    color: activeTab === tab.key ? 'var(--mb-text)' : 'var(--mb-text-muted)',
                     fontSize: 13,
                     fontWeight: activeTab === tab.key ? 600 : 400,
                     cursor: 'pointer',
@@ -225,12 +225,12 @@ export default function PatientDashboard({ navigate }: Props) {
                 <span style={{ fontSize: 14 }}>Retrieving your appointment history logs...</span>
               </div>
             ) : filtered.length === 0 ? (
-              <div style={{ textAlign: 'center', padding: '60px 24px', background: '#fff', borderRadius: 14, border: '1px solid #E2E8F0' }}>
+              <div style={{ textAlign: 'center', padding: '60px 24px', background: 'var(--mb-surface)', borderRadius: 14, border: '1px solid var(--mb-border)' }}>
                 <svg width="48" height="48" fill="none" viewBox="0 0 24 24" style={{ margin: '0 auto 16px', display: 'block' }}>
                   <rect x="3" y="4" width="18" height="17" rx="3" stroke="#CBD5E1" strokeWidth="2"/>
                   <path d="M3 9h18M8 2v4M16 2v4" stroke="#CBD5E1" strokeWidth="2" strokeLinecap="round"/>
                 </svg>
-                <p style={{ fontFamily: "'Poppins', sans-serif", fontSize: 16, fontWeight: 600, color: '#475569', margin: '0 0 8px' }}>No appointments</p>
+                <p style={{ fontFamily: "'Poppins', sans-serif", fontSize: 16, fontWeight: 600, color: 'var(--mb-text-secondary)', margin: '0 0 8px' }}>No appointments</p>
                 <p style={{ fontSize: 14, color: '#94A3B8', margin: '0 0 20px' }}>No appointments found under the selected category.</p>
                 <button onClick={() => navigate('doctors')} style={{ padding: '10px 24px', borderRadius: 8, border: 'none', background: '#2F6FED', color: '#fff', fontSize: 14, fontWeight: 600, cursor: 'pointer', fontFamily: "'Inter', sans-serif" }}>
                   Book Appointment
@@ -241,24 +241,24 @@ export default function PatientDashboard({ navigate }: Props) {
               <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
                 {filtered.map((apt) => (
                   <div key={apt.id} className="mb-appt-card">
-                    <div style={{ width: 56, height: 56, borderRadius: 12, background: '#EBF1FD', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '1.5rem', flexShrink: 0 }}>
+                    <div style={{ width: 56, height: 56, borderRadius: 12, background: 'var(--mb-primary-soft)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '1.5rem', flexShrink: 0 }}>
                       👨‍⚕️
                     </div>
 
                     <div style={{ flex: '1 1 180px', minWidth: 0 }}>
-                      <div style={{ fontSize: 15, fontWeight: 700, color: '#0F172A', marginBottom: 2, fontFamily: "'Poppins', sans-serif" }}>{apt.doctorName}</div>
-                      <div style={{ fontSize: 13, color: '#2F6FED', fontWeight: 500, marginBottom: 6 }}>{apt.doctorSpecialization}</div>
-                      <div style={{ fontSize: 13, color: '#64748B' }}>"{apt.reason}"</div>
+                      <div style={{ fontSize: 15, fontWeight: 700, color: 'var(--mb-text)', marginBottom: 2, fontFamily: "'Poppins', sans-serif" }}>{apt.doctorName}</div>
+                      <div style={{ fontSize: 13, color: '#3B82F6', fontWeight: 500, marginBottom: 6 }}>{apt.doctorSpecialization}</div>
+                      <div style={{ fontSize: 13, color: 'var(--mb-text-muted)' }}>"{apt.reason}"</div>
                     </div>
 
                     <div style={{ display: 'flex', flexDirection: 'column', gap: 4, minWidth: 140 }}>
                       <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
                         <svg width="13" height="13" fill="none" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="3" stroke="#94A3B8" strokeWidth="2"/><path d="M3 9h18" stroke="#94A3B8" strokeWidth="2"/></svg>
-                        <span style={{ fontSize: 13, color: '#475569', fontWeight: 500 }}>{apt.date}</span>
+                        <span style={{ fontSize: 13, color: 'var(--mb-text-secondary)', fontWeight: 500 }}>{apt.date}</span>
                       </div>
                       <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
                         <svg width="13" height="13" fill="none" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" stroke="#94A3B8" strokeWidth="2"/><path d="M12 7v5l3 3" stroke="#94A3B8" strokeWidth="2" strokeLinecap="round"/></svg>
-                        <span style={{ fontSize: 13, color: '#475569', fontWeight: 500 }}>{apt.timeSlot}</span>
+                        <span style={{ fontSize: 13, color: 'var(--mb-text-secondary)', fontWeight: 500 }}>{apt.timeSlot}</span>
                       </div>
                     </div>
 
@@ -268,9 +268,9 @@ export default function PatientDashboard({ navigate }: Props) {
                         {(apt.status === 'PENDING' || apt.status === 'CONFIRMED') && (
                           <button
                             onClick={() => cancelAppointment(apt.id)}
-                            style={{ padding: '7px 16px', borderRadius: 8, border: '1.5px solid #FCA5A5', background: '#FFF5F5', color: '#EF4444', fontSize: 12, fontWeight: 600, cursor: 'pointer', fontFamily: "'Inter', sans-serif" }}
-                            onMouseOver={(e) => { e.currentTarget.style.background = '#FEE2E2' }}
-                            onMouseOut={(e) => { e.currentTarget.style.background = '#FFF5F5' }}
+                            style={{ minHeight: 38, padding: '7px 16px', borderRadius: 8, border: '1.5px solid var(--mb-danger-soft-border)', background: 'var(--mb-danger-soft-bg)', color: '#EF4444', fontSize: 12, fontWeight: 600, cursor: 'pointer', fontFamily: "'Inter', sans-serif" }}
+                            onMouseOver={(e) => { e.currentTarget.style.background = 'var(--mb-danger-soft-hover)' }}
+                            onMouseOut={(e) => { e.currentTarget.style.background = 'var(--mb-danger-soft-bg)' }}
                           >
                             Cancel
                           </button>
@@ -278,7 +278,7 @@ export default function PatientDashboard({ navigate }: Props) {
                         {apt.status === 'COMPLETED' && (
                           <button
                             onClick={() => navigate('doctors')}
-                            style={{ padding: '7px 16px', borderRadius: 8, border: '1.5px solid #A7F3D0', background: '#D1FAE5', color: '#065F46', fontSize: 12, fontWeight: 600, cursor: 'pointer', fontFamily: "'Inter', sans-serif" }}
+                            style={{ minHeight: 38, padding: '7px 16px', borderRadius: 8, border: '1.5px solid var(--mb-stat-ok-border)', background: 'var(--mb-stat-ok-bg)', color: 'var(--mb-stat-ok-text)', fontSize: 12, fontWeight: 600, cursor: 'pointer', fontFamily: "'Inter', sans-serif" }}
                           >
                             Rebook
                           </button>
@@ -287,9 +287,9 @@ export default function PatientDashboard({ navigate }: Props) {
                     </div>
 
                     {apt.notes && (
-                      <div style={{ width: '100%', marginTop: 14, padding: 14, background: '#F8FAFC', borderRadius: 8, borderLeft: '4px solid #2F6FED', fontSize: 13 }}>
-                        <strong style={{ display: 'block', color: '#0F172A', marginBottom: 4 }}>Prescription Notes:</strong>
-                        <p style={{ color: '#475569', whiteSpace: 'pre-line', margin: 0 }}>{apt.notes}</p>
+                      <div style={{ width: '100%', marginTop: 14, padding: 14, background: 'var(--mb-surface-2)', borderRadius: 8, borderLeft: '4px solid #3B82F6', fontSize: 13 }}>
+                        <strong style={{ display: 'block', color: 'var(--mb-text)', marginBottom: 4 }}>Prescription Notes:</strong>
+                        <p style={{ color: 'var(--mb-text-secondary)', whiteSpace: 'pre-line', margin: 0 }}>{apt.notes}</p>
                       </div>
                     )}
                   </div>
@@ -301,14 +301,14 @@ export default function PatientDashboard({ navigate }: Props) {
 
         {activePage === 'profile' && (
           <div>
-            <h1 style={{ fontFamily: "'Poppins', sans-serif", fontSize: 26, fontWeight: 700, color: '#0F172A', margin: '0 0 28px', letterSpacing: '-0.3px' }}>My Profile</h1>
+            <h1 className="mb-page-title" style={{ marginBottom: 24 }}>My Profile</h1>
             <div className="mb-profile-card">
               <div className="mb-profile-header">
                 <div style={{ width: 72, height: 72, borderRadius: '50%', background: 'linear-gradient(135deg, #2F6FED, #1E56C8)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 24, fontWeight: 700, color: '#fff' }}>
                   {initials}
                 </div>
                 <div>
-                  <div style={{ fontFamily: "'Poppins', sans-serif", fontSize: 20, fontWeight: 700, color: '#0F172A' }}>{user?.name || 'User'}</div>
+                  <div style={{ fontFamily: "'Poppins', sans-serif", fontSize: 20, fontWeight: 700, color: 'var(--mb-text)' }}>{user?.name || 'User'}</div>
                   <div style={{ fontSize: 14, color: '#64748B' }}>Patient Account · Registered User</div>
                 </div>
               </div>
@@ -320,7 +320,7 @@ export default function PatientDashboard({ navigate }: Props) {
                 { label: 'Registered On', val: user?.createdAt ? new Date(user.createdAt).toLocaleDateString() : 'N/A' },
               ].map((field) => (
                 <div key={field.label} className="mb-profile-row">
-                  <span style={{ fontSize: 13, fontWeight: 500, color: '#64748B', width: 160, flexShrink: 0 }}>{field.label}</span>
+                  <span style={{ fontSize: 13, fontWeight: 500, color: '#64748B', minWidth: 130, flexShrink: 0 }}>{field.label}</span>
                   <span className="mb-profile-value">{field.val}</span>
                 </div>
               ))}
