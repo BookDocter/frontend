@@ -252,7 +252,7 @@ export default function AdminDashboard({ navigate }: Props) {
               </div>
               <div className="mb-filter-group">
                 {/* Search */}
-                <div style={{ flex: '1 1 200px', minWidth: 0, display: 'flex', alignItems: 'center', gap: 8, background: '#fff', border: '1.5px solid #E2E8F0', borderRadius: 8, padding: '0 12px' }}>
+                <div style={{ flex: '1 1 200px', minWidth: 0, display: 'flex', alignItems: 'center', gap: 8, background: 'var(--mb-surface)', border: '1.5px solid var(--mb-border)', borderRadius: 8, padding: '0 12px' }}>
                   <svg width="15" height="15" fill="none" viewBox="0 0 24 24" style={{ flexShrink: 0 }}><circle cx="11" cy="11" r="7" stroke="#94A3B8" strokeWidth="2"/><path d="M20 20l-3-3" stroke="#94A3B8" strokeWidth="2" strokeLinecap="round"/></svg>
                   <input
                     type="text"
@@ -269,7 +269,7 @@ export default function AdminDashboard({ navigate }: Props) {
                     <button
                       key={roleVal}
                       onClick={() => setUserRoleFilter(roleVal)}
-                      style={{ padding: '6px 12px', borderRadius: 6, border: 'none', background: userRoleFilter === roleVal ? '#fff' : 'transparent', color: userRoleFilter === roleVal ? '#0F172A' : '#64748B', fontSize: 12, fontWeight: userRoleFilter === roleVal ? 600 : 400, cursor: 'pointer', fontFamily: "'Inter', sans-serif" }}
+                      style={{ padding: '6px 12px', borderRadius: 6, border: 'none', background: userRoleFilter === roleVal ? 'var(--mb-surface)' : 'transparent', color: userRoleFilter === roleVal ? 'var(--mb-text)' : 'var(--mb-text-muted)', fontSize: 12, fontWeight: userRoleFilter === roleVal ? 600 : 400, cursor: 'pointer', fontFamily: "'Inter', sans-serif" }}
                     >
                       {roleVal.charAt(0).toUpperCase() + roleVal.slice(1)}
                     </button>
@@ -278,24 +278,24 @@ export default function AdminDashboard({ navigate }: Props) {
               </div>
             </div>
 
-            <div style={{ background: '#fff', borderRadius: 14, border: '1px solid #E2E8F0', overflow: 'hidden', boxShadow: '0 1px 3px rgba(0,0,0,0.04)' }}>
+            <div style={{ background: 'var(--mb-surface)', borderRadius: 14, border: '1px solid var(--mb-border)', overflow: 'hidden', boxShadow: 'var(--mb-shadow-sm)' }}>
               <div className="mb-cards-mobile">
                 {filteredUsers.map((item) => (
-                  <div key={item.id} style={{ border: '1px solid #E2E8F0', borderRadius: 12, padding: 14, display: 'flex', flexDirection: 'column', gap: 10 }}>
+                  <div key={item.id} style={{ border: '1px solid var(--mb-border)', background: 'var(--mb-surface-2)', borderRadius: 12, padding: 14, display: 'flex', flexDirection: 'column', gap: 10 }}>
                     <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 10, flexWrap: 'wrap' }}>
                       <div style={{ display: 'flex', alignItems: 'center', gap: 10, minWidth: 0 }}>
                         <div style={{ width: 36, height: 36, borderRadius: '50%', background: item.role === 'doctor' ? '#EBF1FD' : '#F0FDF4', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 13, fontWeight: 700, color: item.role === 'doctor' ? '#2F6FED' : '#065F46', flexShrink: 0 }}>
                           {item.name.split(' ').map((n) => n[0]).join('').slice(0, 2)}
                         </div>
                         <div style={{ minWidth: 0 }}>
-                          <div style={{ fontSize: 14, fontWeight: 600, color: '#0F172A' }}>{item.name}</div>
+                          <div style={{ fontSize: 14, fontWeight: 600, color: 'var(--mb-text)' }}>{item.name}</div>
                           {item.specialty && <div style={{ fontSize: 12, color: '#94A3B8' }}>{item.specialty}</div>}
                         </div>
                       </div>
                       <span style={{ display: 'inline-block', padding: '3px 10px', borderRadius: 20, background: item.role === 'doctor' ? '#EBF1FD' : '#F0FDF4', color: item.role === 'doctor' ? '#2F6FED' : '#065F46', fontSize: 12, fontWeight: 600, textTransform: 'capitalize' }}>{item.role}</span>
                     </div>
-                    <div style={{ fontSize: 13, color: '#475569', wordBreak: 'break-word' }}>{item.email}</div>
-                    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8, flexWrap: 'wrap', paddingTop: 6, borderTop: '1px solid #F1F5F9' }}>
+                    <div style={{ fontSize: 13, color: 'var(--mb-text-secondary)', wordBreak: 'break-word' }}>{item.email}</div>
+                    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8, flexWrap: 'wrap', paddingTop: 6, borderTop: '1px solid var(--mb-border)' }}>
                       <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5, padding: '3px 10px', borderRadius: 20, background: item.isApproved ? '#D1FAE5' : '#FEF3C7', color: item.isApproved ? '#065F46' : '#92400E', fontSize: 12, fontWeight: 600 }}>
                         <span style={{ width: 6, height: 6, borderRadius: '50%', background: item.isApproved ? '#10B981' : '#F59E0B' }} />
                         {item.isApproved ? 'Verified & Active' : 'Pending Verification'}
@@ -320,16 +320,16 @@ export default function AdminDashboard({ navigate }: Props) {
               <div className="mb-table-desktop mb-table-scroll">
                 <table style={{ width: '100%', borderCollapse: 'collapse' }}>
                   <thead>
-                    <tr style={{ background: '#F8FAFC' }}>
+                    <tr style={{ background: 'var(--mb-surface-2)' }}>
                       {['User', 'Role', 'Email Address', 'Verification Status', 'Actions'].map((h) => (
-                        <th key={h} style={{ padding: '12px 20px', fontSize: 12, fontWeight: 600, color: '#64748B', textAlign: 'left', textTransform: 'uppercase', letterSpacing: '0.5px', borderBottom: '1px solid #E2E8F0', whiteSpace: 'nowrap' }}>{h}</th>
+                        <th key={h} style={{ padding: '12px 20px', fontSize: 12, fontWeight: 600, color: 'var(--mb-text-muted)', textAlign: 'left', textTransform: 'uppercase', letterSpacing: '0.5px', borderBottom: '1px solid var(--mb-border)', whiteSpace: 'nowrap' }}>{h}</th>
                       ))}
                     </tr>
                   </thead>
                   <tbody>
                     {filteredUsers.map((item, idx) => (
-                      <tr key={item.id} style={{ borderBottom: idx < filteredUsers.length - 1 ? '1px solid #F1F5F9' : 'none' }}
-                        onMouseOver={(e) => { e.currentTarget.style.background = '#FAFAFA' }}
+                      <tr key={item.id} style={{ borderBottom: idx < filteredUsers.length - 1 ? '1px solid var(--mb-border-soft)' : 'none' }}
+                        onMouseOver={(e) => { e.currentTarget.style.background = 'var(--mb-row-hover)' }}
                         onMouseOut={(e) => { e.currentTarget.style.background = 'transparent' }}
                       >
                         <td style={{ padding: '16px 20px' }}>
@@ -338,7 +338,7 @@ export default function AdminDashboard({ navigate }: Props) {
                               {item.name.split(' ').map((n) => n[0]).join('').slice(0, 2)}
                             </div>
                             <div>
-                              <div style={{ fontSize: 14, fontWeight: 600, color: '#0F172A' }}>{item.name}</div>
+                              <div style={{ fontSize: 14, fontWeight: 600, color: 'var(--mb-text)' }}>{item.name}</div>
                               {item.specialty && <div style={{ fontSize: 12, color: '#94A3B8' }}>{item.specialty}</div>}
                             </div>
                           </div>
@@ -346,7 +346,7 @@ export default function AdminDashboard({ navigate }: Props) {
                         <td style={{ padding: '16px 20px' }}>
                           <span style={{ display: 'inline-block', padding: '3px 10px', borderRadius: 20, background: item.role === 'doctor' ? '#EBF1FD' : '#F0FDF4', color: item.role === 'doctor' ? '#2F6FED' : '#065F46', fontSize: 12, fontWeight: 600, textTransform: 'capitalize' }}>{item.role}</span>
                         </td>
-                        <td style={{ padding: '16px 20px', fontSize: 13, color: '#475569' }}>{item.email}</td>
+                        <td style={{ padding: '16px 20px', fontSize: 13, color: 'var(--mb-text-secondary)' }}>{item.email}</td>
                         <td style={{ padding: '16px 20px' }}>
                           <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5, padding: '3px 10px', borderRadius: 20, background: item.isApproved ? '#D1FAE5' : '#FEF3C7', color: item.isApproved ? '#065F46' : '#92400E', fontSize: 12, fontWeight: 600 }}>
                             <span style={{ width: 6, height: 6, borderRadius: '50%', background: item.isApproved ? '#10B981' : '#F59E0B' }} />
