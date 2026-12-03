@@ -121,7 +121,7 @@ export default function PatientDashboard({ navigate }: Props) {
             {initials}
           </div>
           <div style={{ minWidth: 0 }}>
-            <div style={{ fontSize: 14, fontWeight: 600, color: '#0F172A', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{user?.name || 'User'}</div>
+            <div style={{ fontSize: 14, fontWeight: 600, color: 'var(--mb-text)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{user?.name || 'User'}</div>
             <div style={{ fontSize: 12, color: '#64748B' }}>Patient Account</div>
           </div>
         </div>
@@ -308,7 +308,7 @@ export default function PatientDashboard({ navigate }: Props) {
                   {initials}
                 </div>
                 <div>
-                  <div style={{ fontFamily: "'Poppins', sans-serif", fontSize: 20, fontWeight: 700, color: '#0F172A' }}>{user?.name || 'User'}</div>
+                  <div style={{ fontFamily: "'Poppins', sans-serif", fontSize: 20, fontWeight: 700, color: 'var(--mb-text)' }}>{user?.name || 'User'}</div>
                   <div style={{ fontSize: 14, color: '#64748B' }}>Patient Account · Registered User</div>
                 </div>
               </div>
