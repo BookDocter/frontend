@@ -154,6 +154,8 @@ body {
 ::-webkit-scrollbar-track { background: transparent; }
 ::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 3px; opacity: 0; }
 ::-webkit-scrollbar-thumb:hover { background: #94A3B8; }
+:root[data-theme='dark'] ::-webkit-scrollbar-thumb { background: #334155; }
+:root[data-theme='dark'] ::-webkit-scrollbar-thumb:hover { background: #475569; }
 
 /* Smooth transitions for interactive elements */
 button, a, input, select, textarea {
@@ -1441,4 +1443,33 @@ img {
   .mb-auth-card input, .mb-auth-card select {
     font-size: 16px;
   }
+}
+
+.mb-theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 38px;
+  padding: 0 12px;
+  border-radius: 10px;
+  border: 1.5px solid var(--mb-border);
+  background: var(--mb-surface);
+  color: var(--mb-text);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: 'Inter', sans-serif;
+  flex-shrink: 0;
+}
+
+.mb-theme-toggle:hover {
+  border-color: #2F6FED;
+  background: var(--mb-primary-soft);
+  color: #2F6FED;
+}
+
+.mb-theme-toggle-compact {
+  width: 38px;
+  padding: 0;
 }
