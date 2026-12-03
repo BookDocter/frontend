@@ -1565,3 +1565,22 @@ img {
     flex: 1;
   }
 }
+
+@media (max-width: 400px) {
+  .mb-theme-toggle-label {
+    display: none;
+  }
+  .mb-theme-toggle {
+    width: 38px;
+    padding: 0;
+  }
+  .mb-mobile-topbar {
+    padding: 0 12px;
+  }
+  .mb-mobile-tabs {
+    padding: 8px 12px;
+  }
+  .mb-dashboard-main {
+    padding: 16px 12px 44px;
+  }
+}
