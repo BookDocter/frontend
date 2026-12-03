@@ -10,6 +10,7 @@ import AdminDashboard from './pages/AdminDashboard'
 import ComponentLibrary from './pages/ComponentLibrary'
 
 import { AuthProvider, useAuth } from './context/AuthContext'
+import { ThemeProvider } from './context/ThemeContext'
 import ToastContainer from './components/ToastContainer'
 
 class AppErrorBoundary extends Component<
@@ -25,10 +26,10 @@ class AppErrorBoundary extends Component<
   render() {
     if (this.state.hasError) {
       return (
-        <div style={{ minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 16, fontFamily: "'Inter', sans-serif" }}>
-          <div style={{ textAlign: 'center', padding: 24, maxWidth: 420, width: '100%' }}>
-            <h2 style={{ margin: 0, color: '#1F2937' }}>Something went wrong.</h2>
-            <p style={{ marginTop: 12, color: '#64748B' }}>Please refresh the app and try again.</p>
+        <div style={{ minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 16, background: 'var(--mb-bg)', fontFamily: "'Inter', sans-serif" }}>
+          <div style={{ textAlign: 'center', padding: 24, maxWidth: 420, width: '100%', background: 'var(--mb-surface)', borderRadius: 16, border: '1px solid var(--mb-border)' }}>
+            <h2 style={{ margin: 0, color: 'var(--mb-text)' }}>Something went wrong.</h2>
+            <p style={{ marginTop: 12, color: 'var(--mb-text-muted)' }}>Please refresh the app and try again.</p>
           </div>
         </div>
       )
@@ -87,17 +88,17 @@ function AppContent() {
 
   if (loading) {
     return (
-      <div style={{ minHeight: '100vh', display: 'flex', justifyContent: 'center', alignItems: 'center', padding: 20, background: '#F8FAFC', fontFamily: "'Inter', sans-serif" }}>
+      <div style={{ minHeight: '100vh', display: 'flex', justifyContent: 'center', alignItems: 'center', padding: 20, background: 'var(--mb-bg)', fontFamily: "'Inter', sans-serif" }}>
         <div style={{ textAlign: 'center', maxWidth: 360 }}>
           <div style={{ fontSize: '1.5rem', fontWeight: 600, color: '#2F6FED', marginBottom: 12 }}>MediBook</div>
-          <div style={{ color: '#64748B', fontSize: 14 }}>Retrieving secure session context...</div>
+          <div style={{ color: 'var(--mb-text-muted)', fontSize: 14 }}>Retrieving secure session context...</div>
         </div>
       </div>
     )
   }
 
   return (
-    <div style={{ minHeight: '100vh', fontFamily: "'Inter', sans-serif", overflowX: 'hidden', width: '100%' }}>
+    <div style={{ minHeight: '100vh', fontFamily: "'Inter', sans-serif", overflowX: 'hidden', width: '100%', background: 'var(--mb-page-bg)', color: 'var(--mb-text)' }}>
 
 
       {page === 'landing' && <LandingPage navigate={navigate} />}
@@ -117,10 +118,12 @@ function AppContent() {
 
 export default function App() {
   return (
-    <AppErrorBoundary>
-      <AuthProvider>
-        <AppContent />
-      </AuthProvider>
-    </AppErrorBoundary>
+    <ThemeProvider>
+      <AppErrorBoundary>
+        <AuthProvider>
+          <AppContent />
+        </AuthProvider>
+      </AppErrorBoundary>
+    </ThemeProvider>
   )
 }
