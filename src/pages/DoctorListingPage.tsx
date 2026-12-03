@@ -226,7 +226,7 @@ export default function DoctorListingPage({ navigate }: Props) {
               <circle cx="11" cy="11" r="7" stroke="#CBD5E1" strokeWidth="2" />
               <path d="M20 20l-3-3" stroke="#CBD5E1" strokeWidth="2" strokeLinecap="round" />
             </svg>
-            <p style={{ fontFamily: "'Poppins', sans-serif", fontSize: 18, fontWeight: 600, color: '#475569', margin: '0 0 8px' }}>No doctors found</p>
+            <p style={{ fontFamily: "'Poppins', sans-serif", fontSize: 18, fontWeight: 600, color: 'var(--mb-text-secondary)', margin: '0 0 8px' }}>No doctors found</p>
             <p style={{ fontSize: 14, margin: 0 }}>Try adjusting your search filters</p>
           </div>
         ) : (
@@ -236,24 +236,24 @@ export default function DoctorListingPage({ navigate }: Props) {
               <div
                 key={doc.userId}
                 style={{
-                  background: '#fff',
+                  background: 'var(--mb-surface)',
                   borderRadius: 14,
-                  border: '1px solid #E2E8F0',
+                  border: '1px solid var(--mb-border)',
                   overflow: 'hidden',
-                  boxShadow: '0 1px 3px rgba(0,0,0,0.05)',
+                  boxShadow: 'var(--mb-shadow-sm)',
                   cursor: 'pointer',
                   transition: 'all 0.2s',
                 }}
                 onClick={() => navigate('doctor-detail', { doctorId: doc.userId })}
                 onMouseOver={(e) => {
-                  e.currentTarget.style.boxShadow = '0 4px 12px rgba(0,0,0,0.08), 0 16px 40px rgba(47,111,237,0.08)'
+                  e.currentTarget.style.boxShadow = 'var(--mb-shadow-md)'
                   e.currentTarget.style.transform = 'translateY(-3px)'
-                  e.currentTarget.style.borderColor = '#BFDBFE'
+                  e.currentTarget.style.borderColor = 'var(--mb-primary-soft-border)'
                 }}
                 onMouseOut={(e) => {
-                  e.currentTarget.style.boxShadow = '0 1px 3px rgba(0,0,0,0.05)'
+                  e.currentTarget.style.boxShadow = 'var(--mb-shadow-sm)'
                   e.currentTarget.style.transform = 'translateY(0)'
-                  e.currentTarget.style.borderColor = '#E2E8F0'
+                  e.currentTarget.style.borderColor = 'var(--mb-border)'
                 }}
               >
                 <div style={{ display: 'flex', gap: 0, padding: '20px 20px 0' }}>
@@ -283,13 +283,13 @@ export default function DoctorListingPage({ navigate }: Props) {
                     />
                   </div>
                   <div style={{ flex: 1, minWidth: 0, paddingLeft: 14 }}>
-                    <h3 style={{ fontFamily: "'Poppins', sans-serif", fontSize: 15, fontWeight: 700, color: '#0F172A', margin: '0 0 3px' }}>{doc.name}</h3>
-                    <p style={{ fontSize: 13, color: '#2F6FED', fontWeight: 500, margin: '0 0 6px' }}>{doc.specialization}</p>
+                    <h3 style={{ fontFamily: "'Poppins', sans-serif", fontSize: 15, fontWeight: 700, color: 'var(--mb-text)', margin: '0 0 3px' }}>{doc.name}</h3>
+                    <p style={{ fontSize: 13, color: '#3B82F6', fontWeight: 500, margin: '0 0 6px' }}>{doc.specialization}</p>
                     <div style={{ display: 'flex', gap: 4, flexWrap: 'wrap' }}>
-                      <span style={{ fontSize: 11, background: '#F1F5F9', color: '#475569', padding: '2px 8px', borderRadius: 4, fontWeight: 500 }}>
+                      <span style={{ fontSize: 11, background: 'var(--mb-surface-2)', color: 'var(--mb-text-secondary)', padding: '2px 8px', borderRadius: 4, fontWeight: 500 }}>
                         {doc.experience} yrs exp
                       </span>
-                      <span style={{ fontSize: 11, background: (doc.availableSlots && doc.availableSlots.some(s => !s.isBooked)) ? '#D1FAE5' : '#F1F5F9', color: (doc.availableSlots && doc.availableSlots.some(s => !s.isBooked)) ? '#065F46' : '#64748B', padding: '2px 8px', borderRadius: 4, fontWeight: 500 }}>
+                      <span style={{ fontSize: 11, background: (doc.availableSlots && doc.availableSlots.some(s => !s.isBooked)) ? 'var(--mb-badge-completed-bg)' : 'var(--mb-surface-2)', color: (doc.availableSlots && doc.availableSlots.some(s => !s.isBooked)) ? 'var(--mb-badge-completed-text)' : 'var(--mb-text-muted)', padding: '2px 8px', borderRadius: 4, fontWeight: 500 }}>
                         {(doc.availableSlots && doc.availableSlots.some(s => !s.isBooked)) ? 'Slots Open' : 'Fully Booked'}
                       </span>
                     </div>
@@ -301,14 +301,14 @@ export default function DoctorListingPage({ navigate }: Props) {
                     <svg width="13" height="13" fill="none" viewBox="0 0 24 24">
                       <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z" fill="#94A3B8" />
                     </svg>
-                    <span style={{ fontSize: 12, color: '#64748B', wordBreak: 'break-word' }}>{doc.clinicAddress || 'Clinic Address'}</span>
+                    <span style={{ fontSize: 12, color: 'var(--mb-text-muted)', wordBreak: 'break-word' }}>{doc.clinicAddress || 'Clinic Address'}</span>
                   </div>
                   <StarRating rating={doc.rating} />
                 </div>
 
-                <div style={{ padding: '14px 20px', borderTop: '1px solid #F1F5F9', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 10, flexWrap: 'wrap' }}>
+                <div style={{ padding: '14px 20px', borderTop: '1px solid var(--mb-border-soft)', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 10, flexWrap: 'wrap' }}>
                   <div>
-                    <span style={{ fontSize: 20, fontWeight: 700, color: '#0F172A', fontFamily: "'Poppins', sans-serif" }}>${doc.consultationFee}</span>
+                    <span style={{ fontSize: 20, fontWeight: 700, color: 'var(--mb-text)', fontFamily: "'Poppins', sans-serif" }}>${doc.consultationFee}</span>
                     <span style={{ fontSize: 12, color: '#94A3B8', marginLeft: 3 }}>/visit</span>
                   </div>
                   <button
