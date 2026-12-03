@@ -1,6 +1,7 @@
 import React, { useState } from 'react'
 import type { Page } from '../App'
 import { useAuth } from '../context/AuthContext'
+import ThemeToggle from '../components/ThemeToggle'
 
 interface Props {
   navigate: (p: Page) => void
@@ -83,17 +84,20 @@ export default function RegisterPage({ navigate }: Props) {
 
   return (
     <div className="mb-auth-page">
-      {/* Logo */}
-      <div
-        style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 32, cursor: 'pointer' }}
-        onClick={() => navigate('landing')}
-      >
-        <div style={{ width: 36, height: 36, background: '#2F6FED', borderRadius: 10, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-          <svg width="20" height="20" fill="none" viewBox="0 0 24 24">
-            <path d="M12 4v16M4 12h16" stroke="#fff" strokeWidth="2.5" strokeLinecap="round" />
-          </svg>
+      {/* Top bar */}
+      <div className="mb-auth-topbar">
+        <div
+          style={{ display: 'flex', alignItems: 'center', gap: 10, cursor: 'pointer' }}
+          onClick={() => navigate('landing')}
+        >
+          <div style={{ width: 36, height: 36, background: '#2F6FED', borderRadius: 10, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+            <svg width="20" height="20" fill="none" viewBox="0 0 24 24">
+              <path d="M12 4v16M4 12h16" stroke="#fff" strokeWidth="2.5" strokeLinecap="round" />
+            </svg>
+          </div>
+          <span style={{ fontFamily: "'Poppins', sans-serif", fontWeight: 700, fontSize: 20, color: 'var(--mb-text)' }}>MediBook</span>
         </div>
-        <span style={{ fontFamily: "'Poppins', sans-serif", fontWeight: 700, fontSize: 20, color: '#0F172A' }}>MediBook</span>
+        <ThemeToggle />
       </div>
 
       {/* Card */}
