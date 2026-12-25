@@ -17,6 +17,7 @@ interface DashboardLayoutProps {
   onSelectNav: (id: string) => void
   onLogout: () => void
   sidebarFooter?: ReactNode
+  //node
   mobileHeaderAction?: ReactNode
   children: ReactNode
 }
